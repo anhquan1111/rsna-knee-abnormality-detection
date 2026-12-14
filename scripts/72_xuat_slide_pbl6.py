@@ -181,20 +181,23 @@ def slide_web(anh: Path) -> str:
 
 
 def slide_web_kien_truc() -> str:
+    # thoi gian chay 5 CNN: do lai tren RTX 4060 boi scripts/71 (reports/pbl6/do_web.json), khong go tay
+    w = json.loads((REPO / "reports" / "pbl6" / "do_web.json").read_text(encoding="utf-8"))
+    giay = f"{w['ms_mo_hinh_trung_vi'] / 1000:.2f}".replace(".", ",")
     the = [("01 · Giao diện", "Trang HTML tĩnh", "Chọn ca mẫu có nhãn bác sĩ hoặc kéo thả zip DICOM; hiện 12 xác suất và lát mô hình chú ý."),
            ("02 · Máy chủ", "FastAPI ở 127.0.0.1:8790", "Chỉ máy này gọi được; nhận ca mẫu hoặc zip tối đa 400 MB, trả JSON."),
            ("03 · Suy luận", "5 CNN nạp sẵn trên GPU", "Gọi lại đúng hàm tiền xử lý lúc huấn luyện, để ảnh vào mô hình giống hệt.")]
     o = "".join(f'<div class="b"><span class="so">{s}</span><b>{h.escape(t)}</b><span>{h.escape(m)}</span></div>' for s, t, m in the)
     # Mot luot du doan (hinh trinh tu web cua bao cao, muc 4.5.2)
     luot = [("Gửi ca", "<code>POST /api/du-doan</code>, ca mẫu hoặc zip"), ("Suy mặt phẳng", "từ header DICOM; chọn series nhạy dịch"),
-            ("Chuẩn hoá", "3 × 24 × 256², 72 cửa sổ 2.5D"), ("Chạy 5 CNN", "trung bình xác suất; khoảng 0,2 giây"),
+            ("Chuẩn hoá", "3 × 24 × 256², 72 cửa sổ 2.5D"), ("Chạy 5 CNN", f"trung bình xác suất; khoảng {giay} giây"),
             ("Trả về", "12 xác suất, lát chú ý; xoá thư mục tạm")]
     o2 = "".join(f'<div class="b"><b>{t}</b><span>{m}</span></div>' for t, m in luot)
     ghi_chu = ("Web demo có ba lớp, chạy hoàn toàn trên máy. Giao diện là một trang HTML tĩnh. Máy chủ FastAPI chỉ nghe ở "
                "127.0.0.1, cổng 8790, nên máy khác trong mạng không gọi được. Lớp suy luận nạp sẵn 5 mô hình CNN lên GPU; "
                "với ca tải lên, nó tự suy mặt phẳng từ header DICOM rồi gọi lại đúng hàm tiền xử lý của lúc huấn luyện, "
                "để ảnh vào mô hình giống hệt lúc huấn luyện. Kết quả là trung bình xác suất của 5 mô hình, vì một ca đơn "
-               "lẻ thì không gộp theo hạng được; mất khoảng 0,2 giây mỗi ca. Web chạy 5 chứ không phải 6 mô hình vì trọng "
+               f"lẻ thì không gộp theo hạng được; mất khoảng {giay} giây mỗi ca. Web chạy 5 chứ không phải 6 mô hình vì trọng "
                "số mô hình số 6 bị ghi đè trên máy chủ đám mây; dự đoán của nó đã tải về trước nên vẫn được chấm.")
     return f'''<section class="slide" data-ghi-chu="{h.escape(ghi_chu)}" data-k="web_kien_truc">
   <span class="eyebrow">{MUC_WEB} · Web demo</span>
