@@ -51,6 +51,8 @@ MUC_LUC = [("Bài toán", "12 bất thường, nghiên cứu liên quan"), ("D�
 
 # Sua chu trong slide cu cho dung voi bao cao PBL6 (tim -> thay, moi cap phai khop dung 1 lan)
 SUA = [
+    # slide CNN 2.5D cu ghi "96,9% chon dung" khong co nguon (14/12): thay bang so do duoc tu train_series.csv
+    ("96,9% chọn đúng · 0 ca lỗi", "90,6% ca đủ nhạy dịch cả 3 mặt phẳng · 0 ca lỗi"),
     # tieu de, cau ket: noi thang so lieu thay vi an du; "don bay lon nhat" khong dung (nhan +0.12, CNN +0.12)
     ("<h2>Mười hai câu hỏi cho mỗi ca chụp, gần như không có đáp án mẫu</h2>",
      "<h2>12 xác suất cho mỗi ca chụp, chỉ 1,3% số ca có nhãn bác sĩ</h2>"),
