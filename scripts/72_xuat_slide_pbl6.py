@@ -43,7 +43,6 @@ NGUOI_NOI = ((1, range(1, 13), "giai đoạn 2, web demo và kết luận"), (0,
 # Muc lon tren dong eyebrow: so cu -> so moi (them muc 2 Du lieu, 3 Quy trinh nen danh lai)
 MUC = {"1": "1", "2": "4", "3": "5", "4": "6", "7": "7"}   # slide cu muc 5, 6, 8, 9 khong giu
 MUC_WEB = "8"
-CHON_SERIES = "96,9"   # % ca du series nhay dich o ca 3 mat phang (SO_NHAT_KY cua scripts/71)
 MUC_LUC = [("Bài toán", "12 bất thường, nghiên cứu liên quan"), ("Dữ liệu và phân tích", "4.407 ca, ảnh và báo cáo"),
            ("Quy trình, tiền xử lý", "8 bước, DICOM → khối ảnh"), ("Giai đoạn 1", "DINOv2 đóng băng"),
            ("Nhãn từ báo cáo", "từ điển, LLM"), ("Hành trình và đo lại", "0,811 → 0,764"),
@@ -349,7 +348,7 @@ def slide_tien_xu_ly(T: dict) -> str:
   <h2>Tiền xử lý: từ DICOM thô tới khối 3 × 24 × 256 × 256</h2>
   <div style="display:grid; gap:26px; min-height:0; align-content:start">
     <div class="bon-anh">{o}</div>
-    <p style="font-size:25px; color:var(--muc-2)">Chọn series <b style="color:var(--muc)">nhạy dịch</b> theo cờ trong train_series.csv; <b style="color:var(--muc)">{CHON_SERIES}%</b> số ca đủ cả ba mặt phẳng. Web demo gọi lại đúng hàm đọc ảnh lúc huấn luyện.</p>
+    <p style="font-size:25px; color:var(--muc-2)">Chọn series <b style="color:var(--muc)">nhạy dịch</b> theo cờ trong train_series.csv; <b style="color:var(--muc)">{f"{100 * T['nhay_3_mp']:.1f}".replace(".", ",")}%</b> số ca có series nhạy dịch ở cả ba mặt phẳng. Web demo gọi lại đúng hàm đọc ảnh lúc huấn luyện.</p>
   </div>
   {chan()}
 </section>'''
@@ -798,6 +797,13 @@ def main() -> None:
         raise SystemExit("Chua co anh web demo: chay scripts/71_xuat_word_pbl6.py truoc (web demo dang chay)")
     tt = json.loads(THONG_TIN.read_text(encoding="utf-8"))
     goc = NGUON.read_text(encoding="utf-8")
+    # AUC tu dien thong nhat voi bao cao (0,731, day15_nhan_llm.json, bo tu dien ban cuoi); slide.html cua
+    # scripts/70 lay 0,736 tu day10a (ban tu dien som hon) - thay trong khoi D truoc khi JS dien vao slide 11
+    m_d = re.search(r"const D = (\{.*?\});\n", goc, re.DOTALL)
+    D_goc = json.loads(m_d.group(1))
+    D_goc["nguon_nhan"]["auc_tu_dien"] = json.loads(
+        (REPO / "reports" / "day15_nhan_llm.json").read_text(encoding="utf-8"))["nguon"]["tu_dien"]["macro_auc"]
+    goc = goc[:m_d.start(1)] + json.dumps(D_goc, ensure_ascii=False) + goc[m_d.end(1):]
 
     khoi = list(re.finditer(r'<section class="slide[^"]*".*?</section>', goc, re.S))
     if len(khoi) != 21:

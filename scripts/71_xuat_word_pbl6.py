@@ -46,18 +46,16 @@ WEB = "http://127.0.0.1:8790/?mau=mau1"
 # So do trong nhat ky va README (khong co trong file ket qua JSON)
 SO_NHAT_KY = {
     "dung_luong_gb": 569,          # README.vi.md: toan bo DICOM cua cuoc thi
-    "chon_series": "96,9",         # % ca co series nhay dich o ca 3 mat phang (cache notebook 81)
+    "cache_gb": 13,                # scripts/81 (ghi chu cache): output notebook tien xu ly 13 GB, 4.407 file
     "n_val_llm": 212,              # ca nhan LLM giu lai lam val trong notebook 81 (5%)
     "dp_giay": "10,7", "mot_gpu_giay": "0,47",   # kernel chan doan nn.DataParallel (ngay 14)
     "gio_kaggle": "3,1",           # lan chay 2 model song song
     "hang_may": "82,8",            # dac trung DINOv2 doan dung hang may (ngay 10)
     "auc_journey_1mp": 0.5256,     # day8_experiment.csv: DINOv2, 58 ca, 1 mat phang
     "n_test": 116,                 # uv run pytest --co
-    "web_giay": "0,2",             # thoi gian suy luan mot ca tren GPU (web demo)
     "n_file_tai": "1.500",         # README.vi.md: tai thu ~1.500 file .dcm + >4.000 request liet ke ...
     "n_lenh_liet_ke": "4.000",
     "giay_cho_429": "179.280",     # ... thi bi HTTP 429, retry-after 179280 s (~50 gio)
-    "chi_dung_tap": "96,9",        # = chon_series (cache notebook 81)
 }
 
 TEN_VI = {
@@ -79,9 +77,6 @@ TAI_LIEU = {
     "snorkel": 'A. Ratner, S. H. Bach, H. Ehrenberg, J. Fries, S. Wu, and C. Ré, "Snorkel: Rapid '
                'training data creation with weak supervision," Proc. VLDB Endowment, vol. 11, no. 3, '
                "pp. 269–282, 2017.",
-    "llmlabels": 'stevenleehans, "RSNA Knee LLM Report Labels," Kaggle dataset. [Online]. Available: '
-                 "https://www.kaggle.com/datasets/stevenleehans/rsna-knee-llm-report-labels. "
-                 "[Accessed: Nov. 2026].",
     "gemini": 'Gemini Team, Google, "Gemini: A family of highly capable multimodal models," '
               "arXiv:2312.11805, 2023.",
     "dinov2": 'M. Oquab et al., "DINOv2: Learning robust visual features without supervision," '
@@ -92,8 +87,6 @@ TAI_LIEU = {
               'networks," in Proc. 36th Int. Conf. Machine Learning (ICML), 2019, pp. 6105–6114.',
     "effv2": 'M. Tan and Q. V. Le, "EfficientNetV2: Smaller models and faster training," in Proc. '
              "38th Int. Conf. Machine Learning (ICML), 2021, pp. 10096–10106.",
-    "timm": 'R. Wightman, "PyTorch Image Models," GitHub repository, 2019. [Online]. Available: '
-            "https://github.com/huggingface/pytorch-image-models",
     "hanley": 'J. A. Hanley and B. J. McNeil, "The meaning and use of the area under a receiver '
               'operating characteristic (ROC) curve," Radiology, vol. 143, no. 1, pp. 29–36, 1982.',
     "efron": "B. Efron and R. J. Tibshirani, An Introduction to the Bootstrap. New York, NY, USA: "
@@ -107,7 +100,6 @@ TAI_LIEU = {
                "Learning Research, vol. 12, pp. 2825–2830, 2011.",
     "adamw": 'I. Loshchilov and F. Hutter, "Decoupled weight decay regularization," in Proc. Int. '
              "Conf. Learning Representations (ICLR), 2019.",
-    "fastapi": 'S. Ramírez, "FastAPI," 2018. [Online]. Available: https://fastapi.tiangolo.com',
     # 6 muc duoi da doi chieu tac gia, noi dang, trang voi trang xuat ban/PubMed/arXiv (25/11/2026)
     "kneemri": 'I. Štajduhar, M. Mamula, D. Miletić, and G. Ünal, "Semi-automated detection of anterior '
                'cruciate ligament injury from MRI," Computer Methods and Programs in Biomedicine, vol. 140, '
@@ -127,6 +119,70 @@ TAI_LIEU = {
     "gpt4bc": 'L. C. Adams et al., "Leveraging GPT-4 for post hoc transformation of free-text radiology reports '
               'into structured reporting: A multilingual feasibility study," Radiology, vol. 307, no. 4, '
               "Art. no. e230725, 2023.",
+    # 20 muc duoi: doi chieu tac gia, ten, noi dang, so trang qua Crossref / arXiv / PubMed (14/12/2026);
+    # muc nao khong ghi so trang la vi nguon goc (ky yeu ICLR, ICML, NeurIPS) khong danh so trang
+    "imagenet": 'J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei, "ImageNet: A large-scale hierarchical '
+                'image database," in Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR), 2009, pp. 248–255.',
+    "vit": 'A. Dosovitskiy et al., "An image is worth 16x16 words: Transformers for image recognition at scale," in '
+           "Proc. Int. Conf. Learning Representations (ICLR), 2021.",
+    "bert": 'J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, "BERT: Pre-training of deep bidirectional transformers '
+            'for language understanding," in Proc. Conf. North American Chapter of the Association for Computational '
+            "Linguistics (NAACL-HLT), 2019, pp. 4171–4186.",
+    "adam": 'D. P. Kingma and J. Ba, "Adam: A method for stochastic optimization," in Proc. Int. Conf. Learning '
+            "Representations (ICLR), 2015.",
+    "sgdr": 'I. Loshchilov and F. Hutter, "SGDR: Stochastic gradient descent with warm restarts," in Proc. Int. Conf. '
+            "Learning Representations (ICLR), 2017.",
+    "mixed": 'P. Micikevicius et al., "Mixed precision training," in Proc. Int. Conf. Learning Representations '
+             "(ICLR), 2018.",
+    "polyak": 'B. T. Polyak and A. B. Juditsky, "Acceleration of stochastic approximation by averaging," SIAM Journal '
+              "on Control and Optimization, vol. 30, no. 4, pp. 838–855, 1992.",
+    "fawcett": 'T. Fawcett, "An introduction to ROC analysis," Pattern Recognition Letters, vol. 27, no. 8, '
+               "pp. 861–874, 2006.",
+    "guo": 'C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, "On calibration of modern neural networks," in Proc. '
+           "34th Int. Conf. Machine Learning (ICML), 2017.",
+    "kaufman": 'S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, "Leakage in data mining: Formulation, detection, '
+               'and avoidance," ACM Transactions on Knowledge Discovery from Data, vol. 6, no. 4, pp. 1–21, 2012.',
+    "varoquaux": 'G. Varoquaux and V. Cheplygina, "Machine learning for medical imaging: Methodological failures and '
+                 'recommendations for the future," npj Digital Medicine, vol. 5, Art. no. 48, 2022.',
+    "dietterich": 'T. G. Dietterich, R. H. Lathrop, and T. Lozano-Pérez, "Solving the multiple instance problem with '
+                  'axis-parallel rectangles," Artificial Intelligence, vol. 89, no. 1–2, pp. 31–71, 1997.',
+    "roth": 'H. R. Roth et al., "A new 2.5D representation for lymph node detection using random sets of deep '
+            'convolutional neural network observations," in Medical Image Computing and Computer-Assisted '
+            "Intervention (MICCAI), LNCS, vol. 8673, 2014, pp. 520–527.",
+    "shorten": 'C. Shorten and T. M. Khoshgoftaar, "A survey on image data augmentation for deep learning," Journal '
+               "of Big Data, vol. 6, Art. no. 60, 2019.",
+    "ensemble": 'B. Lakshminarayanan, A. Pritzel, and C. Blundell, "Simple and scalable predictive uncertainty '
+                'estimation using deep ensembles," in Advances in Neural Information Processing Systems 30 (NIPS), '
+                "2017.",
+    "nyul": 'L. G. Nyúl and J. K. Udupa, "On standardizing the MR image intensity scale," Magnetic Resonance in '
+            "Medicine, vol. 42, no. 6, pp. 1072–1081, 1999.",
+    "worms": 'C. G. Peterfy et al., "Whole-Organ Magnetic Resonance Imaging Score (WORMS) of the knee in '
+             'osteoarthritis," Osteoarthritis and Cartilage, vol. 12, no. 3, pp. 177–190, 2004.',
+    "nhieu": 'H. Song, M. Kim, D. Park, Y. Shin, and J.-G. Lee, "Learning from noisy labels with deep neural '
+             'networks: A survey," IEEE Transactions on Neural Networks and Learning Systems, vol. 34, no. 11, '
+             "pp. 8135–8153, 2023.",
+    "liu2018": 'F. Liu et al., "Deep learning approach for evaluating knee MR images: Achieving high diagnostic '
+               'performance for cartilage lesion detection," Radiology, vol. 289, no. 1, pp. 160–169, 2018.',
+    "pedoia": 'V. Pedoia, B. Norman, S. N. Mehany, M. D. Bucknor, T. M. Link, and S. Majumdar, "3D convolutional '
+              "neural networks for detection and severity staging of meniscus and PFJ cartilage morphological "
+              'degenerative changes in osteoarthritis and anterior cruciate ligament subjects," Journal of Magnetic '
+              "Resonance Imaging, vol. 49, no. 2, pp. 400–410, 2019.",
+}
+
+# Website: muc rieng theo khuon khoa, trich bang {r:khoa} nhu tai lieu, so [W1], [W2]...
+WEBSITE = {
+    "llmlabels": 'stevenleehans, "RSNA Knee LLM Report Labels," Kaggle dataset. [Online]. Available: '
+                 "https://www.kaggle.com/datasets/stevenleehans/rsna-knee-llm-report-labels. "
+                 "[Accessed: Nov. 2026].",
+    "timm": 'R. Wightman, "PyTorch Image Models," GitHub repository, 2019. [Online]. Available: '
+            "https://github.com/huggingface/pytorch-image-models. [Accessed: Dec. 2026].",
+    "fastapi": 'S. Ramírez, "FastAPI," 2018. [Online]. Available: https://fastapi.tiangolo.com. [Accessed: Dec. 2026].',
+    "uv": 'Astral, "uv," tài liệu chính thức. [Online]. Available: https://docs.astral.sh/uv/. '
+          "[Accessed: Dec. 2026].",
+    "dataparallel": 'PyTorch, "torch.nn.DataParallel," tài liệu PyTorch 2.15. [Online]. Available: '
+                    "https://docs.pytorch.org/docs/2.15/generated/torch.nn.DataParallel.html. [Accessed: Dec. 2026].",
+    "dicom": 'NEMA, "DICOM: Digital Imaging and Communications in Medicine – About DICOM: Overview." [Online]. '
+             "Available: https://www.dicomstandard.org/about-home. [Accessed: Dec. 2026].",
 }
 
 
@@ -266,23 +322,6 @@ def hinh_hanh_trinh(plt, D, ra: Path):
     fig.savefig(ra), plt.close(fig)
 
 
-def hinh_epoch(plt, D, ra: Path):
-    fig, ax = plt.subplots(figsize=(6.2, 2.75))
-    ten = {"efficientnet_b3": "EfficientNet-B3", "tf_efficientnetv2_b2": "EfficientNetV2-B2"}
-    for mh, mau in zip(D["cnn"]["mo_hinh"], (XANH, LUC)):
-        x = range(1, len(mh["gold"]) + 1)
-        ax.plot(x, mh["gold"], color=mau, lw=1.6, label=f"{ten[mh['backbone']]}: 58 ca bác sĩ")
-        ax.plot(x, mh["val_llm"], color=mau, lw=1.3, ls="--",
-                label=f"{ten[mh['backbone']]}: {SO_NHAT_KY['n_val_llm']} ca nhãn LLM")
-    ax.axvline(12, color="#999", lw=0.8, ls=":")
-    ax.text(11.85, 0.70, "epoch chốt (cuối)", ha="right", fontsize=8, color="#555")
-    ax.set_xlabel("Epoch", fontsize=9), ax.set_ylabel("Macro AUC (trọng số EMA)", fontsize=9)
-    ax.set_xticks(range(1, 13)), ax.tick_params(labelsize=8)
-    ax.yaxis.set_major_formatter(lambda x, _: f(x, 2))
-    ax.legend(fontsize=8, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
-    fig.savefig(ra), plt.close(fig)
-
-
 def hinh_tung_benh(plt, D, ra: Path):
     dino = {r["nhan"]: r["dino"] for r in D["cnn"]["tung_nhan"]}
     cuoi = D["cuoi"]["tung_benh"]
@@ -325,6 +364,7 @@ def thong_ke_du_lieu() -> dict:
     llm = llm[~llm.StudyInstanceUID.isin(gold.StudyInstanceUID)]
     tt = s.groupby("StudyInstanceUID").size()
     tu = hd.MagneticFieldStrength.round(1)
+    nd = s.groupby(["StudyInstanceUID", "Anatomical_Plane"]).Fluid_Sensitive.max().unstack()
     return {
         "series_moi_ca": tt.value_counts().sort_index().to_dict(), "series_mode_ti_le": float((tt == 5).mean()),
         "series_min": int(tt.min()), "series_max": int(tt.max()),
@@ -332,6 +372,8 @@ def thong_ke_du_lieu() -> dict:
                            "nhay": int(((s.Anatomical_Plane == pl) & (s.Fluid_Sensitive == 1)).sum())}
                       for pl in ("Sagittal", "Coronal", "Axial")},
         "nhay_dich": float(s.Fluid_Sensitive.mean()),
+        "du_3_mp": float(nd.notna().all(axis=1).mean()), "nhay_3_mp": float((nd == 1).all(axis=1).mean()),
+        "nhay_tung_mp": {pl: float((nd[pl] == 1).mean()) for pl in ("Sagittal", "Coronal", "Axial")},
         "hang": pd.read_csv(dl / "manifest" / "study_manufacturer.csv").manufacturer_norm.value_counts().to_dict(),
         "n_header": len(hd), "tu_truong": tu.value_counts().to_dict(),
         "rows": hd.Rows.to_numpy(), "day_lat": hd.SliceThickness.to_numpy(),
@@ -378,14 +420,15 @@ def nap_ca_mau(k: int = 7):
 def hinh_quy_trinh(plt, ra: Path):
     fig, ax = plt.subplots(figsize=(6.4, 3.05))
     ax.set_xlim(0, 10), ax.set_ylim(0, 4.5), ax.axis("off")
-    buoc = [("Thu thập dữ liệu", "4.407 ca, 569 GB;\nđọc header DICOM", "Mục 2.1–2.2"),
-            ("Phân tích dữ liệu", "ảnh, báo cáo, nhãn;\nrút ra hướng xử lý", "Mục 2.3–2.6"),
-            ("Tiền xử lý ảnh", "chọn series nhạy dịch,\nchuẩn hoá 3 × 24 × 256²", "Mục 4.2"),
-            ("Rút nhãn yếu", "từ điển luật, LLM\ncho 4.349 báo cáo", "Mục 3.2, 4.4"),
-            ("Giai đoạn 1", "DINOv2 đóng băng\n+ head attention", "Mục 3.3"),
-            ("Đánh giá, đo lại", "macro AUC, bootstrap;\nsửa chọn epoch", "Mục 5.2"),
-            ("Giai đoạn 2", "CNN 2.5D huấn luyện\ntoàn mạng, 6 mô hình", "Mục 3.4, 4.3"),
-            ("Gộp và triển khai", "gộp theo hạng,\nweb demo cục bộ", "Mục 4.5, 5.5")]
+    m = MUC_TREN_HINH
+    buoc = [("Thu thập dữ liệu", "4.407 ca, 569 GB;\nđọc header DICOM", f"Mục {m['dulieu']}"),
+            ("Phân tích dữ liệu", "ảnh, báo cáo, nhãn;\nrút ra hướng xử lý", f"Mục {m['dulieu']}"),
+            ("Tiền xử lý ảnh", "chọn series nhạy dịch,\nchuẩn hoá 3 × 24 × 256²", f"Mục {m['tienxuly']}"),
+            ("Rút nhãn yếu", "từ điển luật, LLM\ncho 4.349 báo cáo", f"Mục {m['tienxuly']}, {m['huanluyen']}"),
+            ("Giai đoạn 1", "DINOv2 đóng băng\n+ head attention", f"Mục {m['kientruc']}, {m['huanluyen']}"),
+            ("Đánh giá, đo lại", "macro AUC, bootstrap;\nsửa chọn epoch", f"Mục {m['thucnghiem']}"),
+            ("Giai đoạn 2", "CNN 2.5D huấn luyện\ntoàn mạng, 6 mô hình", f"Mục {m['kientruc']}, {m['huanluyen']}"),
+            ("Gộp và triển khai", "gộp theo hạng,\nweb demo cục bộ", f"Mục {m['kientruc']}; chương {m['thiet_ke']}–{m['he_thong']}")]
     w, h, xs = 2.2, 1.75, [0.05, 2.6, 5.15, 7.7]
     vi_tri = [(xs[i], 2.6) for i in range(4)] + [(xs[3 - i], 0.2) for i in range(4)]
     for i, ((ten, ct, muc), (x, y)) in enumerate(zip(buoc, vi_tri)):
@@ -807,13 +850,245 @@ def chup_web(ra: Path) -> None:
     tam.replace(ra)
 
 
+# ------------------------------------------------------------ nhat ky huan luyen, nguong 0,5, web (ban sua 14/12)
+THU_MUC_KERNEL = {"rsna-knee-train-25d": "kaggle_cnn", "rsna-knee-train-25d-seed-moi": "kaggle_cnn_seed_moi",
+                  "rsna-knee-train-25d-nhan-minh": "kaggle_cnn_nhan_minh"}
+THAM_SO_CHUNG = ("PRETRAINED", "EPOCHS", "BS", "ACCUM", "T_TRAIN", "LR_ENC", "LR_HEAD", "WD", "WARMUP", "EMA_DECAY",
+                 "VAL_FRAC", "SEED", "SIZE", "DEPTH")
+TEN_MH = {"efficientnet_b3": "EfficientNet-B3", "tf_efficientnetv2_b2": "EfficientNetV2-B2"}
+BENH_NHAM_LAN = ["ACL", "Effusion", "MCL", "Synovitis"]   # khu tru AUC cao; pho bien nhat; hiem nhat; AUC thap nhat
+
+
+def nap_nhat_ky(D) -> list[dict]:
+    """6 lan chay CNN cua ban cuoi: nhat_ky.json (loss, AUC moi epoch, cau hinh) theo thu tu #1-#6.
+    Kiem: AUC epoch 12 trung file ket qua, cau hinh chung giong nhau, cung so ca train/val."""
+    tm = {m["so"]: m for m in D["cuoi"]["tung_model"]}
+    ra = []
+    for m in D["cuoi_day"]["danh_sach"]:
+        f_ = REPO / "data" / THU_MUC_KERNEL[m["kernel"]] / m["mo_hinh"] / "nhat_ky.json"
+        nk = json.loads(f_.read_text(encoding="utf-8"))
+        if abs(nk["epoch"][-1]["gold_ema"] - tm[m["so"]]["auc"]) > 5e-4:
+            raise SystemExit(f"{f_}: AUC epoch cuoi lech day15_model_cuoi.json")
+        bb, seed = m["mo_hinh"].rsplit("_s", 1)
+        ra.append({**m, **nk, "backbone": bb, "seed_mh": int(seed), "auc": tm[m["so"]]["auc"], "ci": tm[m["so"]]["ci"]})
+    for r in ra[1:]:
+        for k in THAM_SO_CHUNG:
+            if r["cau_hinh"][k] != ra[0]["cau_hinh"][k]:
+                raise SystemExit(f"Tham so {k} khac nhau giua cac lan chay")
+        for k in ("n_train", "n_val", "n_gold", "n_bo_trung_bao_cao", "n_bo_khong_anh"):
+            if r[k] != ra[0][k]:
+                raise SystemExit(f"{k} khac nhau giua cac lan chay")
+    return ra
+
+
+def hinh_huan_luyen(plt, NK, ra: Path):
+    mau = [XANH, LUC, "#6f9fe6", "#62c49a", CAM, "#b0612e"]
+    fig, axs = plt.subplots(1, 3, figsize=(6.6, 2.55))
+    for r, c in zip(NK, mau):
+        x = [e["epoch"] for e in r["epoch"]]
+        ls = "-" if r["nhan"] == "cong_khai" else "--"
+        nhan = f"#{r['so']} {TEN_MH[r['backbone']]}, seed {r['seed_mh']}" + (" (nhãn tự gán)" if r["nhan"] == "tu_gan" else "")
+        axs[0].plot(x, [e["loss"] for e in r["epoch"]], color=c, lw=1.2, ls=ls, label=nhan)
+        axs[1].plot(x, [e["val_llm_ema"] for e in r["epoch"]], color=c, lw=1.2, ls=ls)
+        axs[2].plot(x, [e["gold_ema"] for e in r["epoch"]], color=c, lw=1.2, ls=ls)
+    for a, t in zip(axs, ("a) Loss huấn luyện (BCE)", f"b) AUC {NK[0]['n_val']} ca nhãn LLM giữ lại",
+                          f"c) AUC {NK[0]['n_gold']} ca bác sĩ (chỉ ghi lại)")):
+        a.set_title(t, fontsize=8.5), a.set_xlabel("Epoch", fontsize=8)
+        a.set_xticks([1, 4, 8, 12]), a.tick_params(labelsize=7.5)
+        a.yaxis.set_major_formatter(lambda v, _: f(v, 2))
+    axs[1].set_ylim(0.55, 0.92), axs[2].set_ylim(0.55, 0.92)
+    fig.legend(*axs[0].get_legend_handles_labels(), fontsize=7.5, frameon=False, loc="lower center", ncol=2,
+               bbox_to_anchor=(0.5, -0.17))
+    fig.tight_layout(w_pad=0.8)
+    fig.savefig(ra), plt.close(fig)
+
+
+def do_nguong(D) -> dict:
+    """Do nhay, do dac hieu, ma tran nham lan o nguong minh hoa 0,5 tren xac suat TRUNG BINH 6 CNN (sigmoid
+    cua logit trong day15_model_cuoi_du_doan.npz), va macro AUC cua trung binh 6 / 5 CNN (web dung 5)
+    de doi chieu voi gop hang. Bootstrap dung ham lay mau cua scripts/93."""
+    import importlib.util
+
+    import numpy as np
+    sys.path.insert(0, str(REPO / "src"))
+    from rsna_knee.oof import gold_theo_fold, ma_thu_tu
+    sp = importlib.util.spec_from_file_location("cham93", REPO / "scripts" / "93_cham_model_cuoi.py")
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    y, _, uid = gold_theo_fold()
+    z = np.load(REPO / "reports" / "day15_model_cuoi_du_doan.npz")
+    if str(z["uid_md5"]) != ma_thu_tu(uid):
+        raise SystemExit("Thu tu ca trong day15_model_cuoi_du_doan.npz khac thu tu gold hien tai")
+    lg = [z[f"model_{s}"].astype(float) for s in range(1, 7)]
+    sig = lambda a: 1 / (1 + np.exp(-a))
+    p6, p5, hang6 = np.mean([sig(a) for a in lg], 0), np.mean([sig(a) for a in lg[:5]], 0), m.gop(lg)
+    if abs(m._macro(y, hang6) - D["cuoi"]["nhom"]["gop_6_cnn"]["auc"]) > 5e-4:
+        raise SystemExit("Gop hang 6 CNN tinh lai lech file ket qua")
+    ra = {"n": len(y), "tb6": {"auc": m._macro(y, p6), "ci": m.ktc(y, p6)},
+          "tb5": {"auc": m._macro(y, p5), "ci": m.ktc(y, p5), "chenh_ci": m.ktc_cap(y, hang6, p5)}}
+    du = p6 >= 0.5
+    ra["benh"] = {}
+    for j, k in enumerate(m.L):
+        tp, fn = int((du[:, j] & (y[:, j] == 1)).sum()), int((~du[:, j] & (y[:, j] == 1)).sum())
+        tn, fp = int((~du[:, j] & (y[:, j] == 0)).sum()), int((du[:, j] & (y[:, j] == 0)).sum())
+        ra["benh"][k] = {"tp": tp, "fn": fn, "tn": tn, "fp": fp, "nhay": tp / (tp + fn), "dac_hieu": tn / (tn + fp)}
+    b = ra["benh"].values()
+    ra["tong"] = {k: sum(x[k] for x in b) for k in ("tp", "fn", "tn", "fp")}
+    ra["tb_nhay"] = float(np.mean([x["nhay"] for x in b]))
+    ra["tb_dac_hieu"] = float(np.mean([x["dac_hieu"] for x in b]))
+    ra["p_max"], ra["p_min"] = float(p6.max()), float(p6.min())
+    return ra
+
+
+def hinh_nham_lan(plt, NG, ra: Path):
+    import numpy as np
+    fig, axs = plt.subplots(1, 4, figsize=(6.6, 1.95))
+    for a, k in zip(axs, BENH_NHAM_LAN):
+        b = NG["benh"][k]
+        M = np.array([[b["tn"], b["fp"]], [b["fn"], b["tp"]]])
+        a.imshow(M, cmap="Blues", vmin=0, vmax=NG["n"])
+        for i in range(2):
+            for j in range(2):
+                a.text(j, i, str(M[i, j]), ha="center", va="center", fontsize=10,
+                       color="white" if M[i, j] > NG["n"] * 0.55 else "#111")
+        a.set_title(TEN_VI[k].split(" (")[0], fontsize=8.5)
+        a.set_xticks([0, 1], ["Âm", "Dương"], fontsize=7.5), a.set_yticks([0, 1], ["Âm", "Dương"], fontsize=7.5)
+        a.set_xlabel("Mô hình (≥ 0,5)", fontsize=7.5)
+        a.spines[:].set_visible(False)
+    axs[0].set_ylabel("Bác sĩ", fontsize=8)
+    fig.tight_layout(w_pad=0.6)
+    fig.savefig(ra), plt.close(fig)
+
+
+def do_web() -> dict:
+    """Thoi gian mot luot du doan tren web demo (RTX 4060): moi ca mau chay 3 lan, ghi
+    reports/pbl6/do_web.json. Web khong chay thi doc lai file da do (khong co thi dung)."""
+    import time
+    import urllib.request
+    f_ = RA / "do_web.json"
+    goc = "http://127.0.0.1:8790"
+    try:
+        ca = json.loads(urllib.request.urlopen(goc + "/api/ca-mau", timeout=3).read())
+    except OSError:
+        if f_.exists():
+            print("  web demo khong chay - dung so do cu", f_.name)
+            return json.loads(f_.read_text(encoding="utf-8"))
+        raise SystemExit("Web demo chua chay: uv run --extra demo python scripts/95_web_demo.py")
+    ms, tong, tb = [], [], None
+    for c in ca:
+        for _ in range(3):
+            t0 = time.perf_counter()
+            kq = json.loads(urllib.request.urlopen(urllib.request.Request(
+                f"{goc}/api/du-doan?mau={c['id']}", method="POST"), timeout=120).read())
+            tong.append(time.perf_counter() - t0)
+            ms.append(kq["ms"])
+            tb = kq["thiet_bi"]
+    import numpy as np
+    gpu = subprocess.run(["nvidia-smi", "--query-gpu=name", "--format=csv,noheader"], capture_output=True,
+                         text=True).stdout.strip()
+    ra = {"n_ca": len(ca), "n_luot": len(ms), "thiet_bi": tb, "gpu": gpu, "n_model": len(kq["model"]),
+          "ms_mo_hinh_trung_vi": float(np.median(ms)), "ms_mo_hinh_min": float(min(ms)), "ms_mo_hinh_max": float(max(ms)),
+          "giay_ca_luot_trung_vi": float(np.median(tong)), "giay_ca_luot_max": float(max(tong))}
+    f_.write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8")
+    return ra
+
+
+def hinh_xu_ly_nhan(plt, D, ra: Path):
+    fig, ax = plt.subplots(figsize=(6.4, 2.7))
+    ax.set_xlim(0, 10), ax.set_ylim(0, 4.2), ax.axis("off")
+    so = lambda n: f"{n:,}".replace(",", ".")
+    ve_hop(ax, 0.05, 1.5, 1.9, 1.2, f"Báo cáo\nchẩn đoán\n{so(D['du_lieu']['n_study'])} ca,\n9 ngôn ngữ", co=7.5)
+    ve_hop(ax, 2.3, 1.5, 2.1, 1.2, "Chuẩn hoá chữ:\nchữ thường, gộp\nkhoảng trắng\n→ mã MD5", co=7.5)
+    ve_hop(ax, 4.75, 2.7, 2.5, 1.35, "Từ điển luật:\ntừ khoá 9 ngôn ngữ,\nphủ định trong 60 ký tự\nđứng trước",
+           mau="#f1f2f4", vien=XAM, co=7.5)
+    ve_hop(ax, 4.75, 0.15, 2.5, 1.35, "LLM đọc báo cáo,\ncho điểm 0–100 mỗi\nbệnh (JSON); sai định\ndạng thì gửi lại",
+           mau="#e8f6ef", vien=LUC, co=7.5)
+    ve_hop(ax, 7.6, 2.7, 2.35, 1.35, "Nhãn cứng 1 / 0 /\n\"chưa rõ\" (ô chưa rõ\nbỏ khỏi hàm\nmất mát)",
+           mau="#f1f2f4", vien=XAM, co=7.5)
+    ve_hop(ax, 7.6, 0.15, 2.35, 1.35, "Chia 100 →\nnhãn mềm 0–1\ncho 12 bệnh\n(nhãn huấn luyện)",
+           mau="#e8f6ef", vien=LUC, dam=True, co=7.5)
+    mui_ten(ax, 1.95, 2.1, 2.3, 2.1)
+    mui_ten(ax, 4.4, 2.1, 4.75, 3.35), mui_ten(ax, 4.4, 2.1, 4.75, 0.85)
+    mui_ten(ax, 7.25, 3.37, 7.6, 3.37), mui_ten(ax, 7.25, 0.82, 7.6, 0.82)
+    ax.text(3.35, 1.35, "mã trùng → phát hiện\nbáo cáo trùng\n(chặn rò rỉ)", ha="center", va="top", fontsize=7,
+            style="italic", color="#555")
+    fig.savefig(ra), plt.close(fig)
+
+
+def hinh_chia_tap(plt, D, NK, ra: Path):
+    fig, ax = plt.subplots(figsize=(6.4, 2.45))
+    ax.set_xlim(0, 10), ax.set_ylim(0, 3.7), ax.axis("off")
+    so = lambda n: f"{n:,}".replace(",", ".")
+    du, r = D["du_lieu"], NK[0]
+    ngoai = du["n_study"] - du["n_gold"]
+    ve_hop(ax, 0.05, 1.3, 1.9, 1.1, f"Toàn bộ dữ liệu\n{so(du['n_study'])} ca", dam=True, co=8)
+    ve_hop(ax, 2.5, 2.45, 2.6, 1.05, f"{du['n_gold']} ca có nhãn bác sĩ\nchỉ dùng để chấm (GĐ 2)",
+           mau="#fdf1ea", vien=CAM, co=8)
+    ve_hop(ax, 2.5, 0.25, 2.6, 1.05, f"{so(ngoai)} ca chỉ có báo cáo\n→ nhãn LLM", co=8)
+    ve_hop(ax, 5.6, 1.45, 1.9, 0.85, f"Loại {r['n_bo_trung_bao_cao']} ca trùng\nbáo cáo với ca chấm",
+           mau="#f1f2f4", vien=XAM, co=7.5)
+    ve_hop(ax, 7.95, 1.05, 2.0, 0.85, f"Huấn luyện\n{so(r['n_train'])} ca", mau="#e8f6ef", vien=LUC, co=8)
+    ve_hop(ax, 7.95, 0.05, 2.0, 0.85, f"Theo dõi (val)\n{r['n_val']} ca, {pt(r['cau_hinh']['VAL_FRAC'], 0)}",
+           mau="#e8f6ef", vien=LUC, co=8)
+    mui_ten(ax, 1.95, 1.85, 2.5, 2.95), mui_ten(ax, 1.95, 1.85, 2.5, 0.78)
+    mui_ten(ax, 5.1, 0.78, 5.6, 1.85)
+    mui_ten(ax, 7.5, 1.85, 7.95, 1.47), mui_ten(ax, 7.5, 1.85, 7.95, 0.47)
+    ax.text(7.0, 3.0, "Chia theo ca, không theo series;\nkhông ca bác sĩ nào vào huấn luyện\n"
+            f"Ca bị loại vì không đọc được ảnh: {r['n_bo_khong_anh']}", ha="center", va="center", fontsize=7.5,
+            style="italic", color="#444")
+    fig.savefig(ra), plt.close(fig)
+
+
+def hinh_use_case(plt, ra: Path):
+    from matplotlib.patches import Ellipse, Rectangle
+    fig, ax = plt.subplots(figsize=(6.4, 4.1))
+    ax.set_xlim(0, 10), ax.set_ylim(0, 6.4), ax.axis("off"), ax.set_aspect("equal")
+    # tac nhan: nguoi que
+    x0, y0 = 0.8, 3.1
+    ax.add_patch(plt.Circle((x0, y0 + 0.85), 0.2, fill=False, lw=1.2))
+    ax.plot([x0, x0], [y0 + 0.65, y0 + 0.05], color="#222", lw=1.2)
+    ax.plot([x0 - 0.35, x0 + 0.35], [y0 + 0.45, y0 + 0.45], color="#222", lw=1.2)
+    ax.plot([x0, x0 - 0.3], [y0 + 0.05, y0 - 0.45], color="#222", lw=1.2)
+    ax.plot([x0, x0 + 0.3], [y0 + 0.05, y0 - 0.45], color="#222", lw=1.2)
+    ax.text(x0, y0 - 0.75, "Người dùng\n(sinh viên,\ngiảng viên)", ha="center", va="top", fontsize=8)
+    ax.add_patch(Rectangle((2.05, 0.1), 7.85, 6.2, fill=False, ec="#555", lw=1.0))
+    ax.text(5.97, 5.98, "Web demo phát hiện bất thường đầu gối", ha="center", fontsize=8.5, fontweight="bold")
+    R = 1.175   # nua truc ngang elip
+    trai = {"ds": (3.45, 5.15, "Xem danh sách\nca mẫu"), "mau": (3.45, 3.95, "Dự đoán\nca mẫu"),
+            "tai": (3.45, 2.6, "Tải lên ca\nDICOM (zip)"), "kq": (3.45, 1.0, "Xem 12 xác suất\n(và nhãn bác sĩ)")}
+    phai = {"xl": (7.75, 4.65, "Đọc, chuẩn hoá ảnh,\nchạy 5 CNN"), "mp": (7.75, 3.35, "Suy mặt phẳng,\nseries nhạy dịch"),
+            "cb": (7.75, 2.05, "Cảnh báo thiếu\nmặt phẳng"), "lat": (7.75, 0.75, "Xem lát cắt được\nchú ý theo bệnh")}
+    for d_, mau, vien in ((trai, "#eef3fb", XANH), (phai, "#e8f6ef", LUC)):
+        for x, y, chu in d_.values():
+            ax.add_patch(Ellipse((x, y), 2 * R, 0.95, fc=mau, ec=vien, lw=1.1))
+            ax.text(x, y, chu, ha="center", va="center", fontsize=7.5, linespacing=1.2)
+    for x, y, _ in trai.values():
+        ax.plot([x0 + 0.4, x - R], [y0 + 0.4, y], color="#333", lw=0.9)
+
+    def quan_he(a, b, chu, ve_trai=False):
+        (xa, ya, _), (xb, yb, _) = trai[a], phai[b]
+        p_t, p_p = (xa + R, ya), (xb - R, yb)
+        dau, cuoi = (p_p, p_t) if ve_trai else (p_t, p_p)
+        ax.annotate("", xy=cuoi, xytext=dau, arrowprops=dict(arrowstyle="-|>", ls="--", color="#555", lw=0.9))
+        ax.text((p_t[0] + p_p[0]) / 2, (p_t[1] + p_p[1]) / 2 + 0.12, chu, ha="center", va="bottom", fontsize=6.8,
+                color="#444", rotation=0, bbox={"fc": "white", "ec": "none", "pad": 0.2})
+    quan_he("mau", "xl", "«include»")
+    quan_he("tai", "xl", "«include»")
+    quan_he("tai", "mp", "«include»")
+    quan_he("tai", "cb", "«extend»", ve_trai=True)
+    quan_he("kq", "lat", "«extend»", ve_trai=True)
+    fig.savefig(ra), plt.close(fig)
+
+
 def ve_hinh(D) -> dict[str, Path]:
     HINH.mkdir(parents=True, exist_ok=True)
     plt = chuan_bi_matplotlib()
-    h = {k: HINH / f"{k}.png" for k in ("tong_quan", "kien_truc", "hanh_trinh", "epoch", "tung_benh", "web",
+    h = {k: HINH / f"{k}.png" for k in ("tong_quan", "kien_truc", "hanh_trinh", "huan_luyen", "tung_benh", "web",
                                          "quy_trinh", "cau_truc", "eda_anh", "eda_bao_cao", "ty_le_nhan",
                                          "mri", "tien_xu_ly", "roc", "web_kien_truc", "web_tuan_tu",
-                                         "phan_tich_ca")}
+                                         "phan_tich_ca", "xu_ly_nhan", "chia_tap", "nham_lan", "use_case")}
+    for cu in ("epoch.png",):   # hinh cua ban truoc, nay thay bang huan_luyen.png
+        (HINH / cu).unlink(missing_ok=True)
     import numpy as np
     (HINH / "slide").mkdir(parents=True, exist_ok=True)
     T = thong_ke_du_lieu()
@@ -823,7 +1098,14 @@ def ve_hinh(D) -> dict[str, Path]:
     hinh_tong_quan(plt, D, h["tong_quan"])
     hinh_kien_truc(plt, h["kien_truc"])
     hinh_hanh_trinh(plt, D, h["hanh_trinh"])
-    hinh_epoch(plt, D, h["epoch"])
+    T["nk"] = nap_nhat_ky(D)
+    hinh_huan_luyen(plt, T["nk"], h["huan_luyen"])
+    T["nguong"] = do_nguong(D)
+    hinh_nham_lan(plt, T["nguong"], h["nham_lan"])
+    T["web"] = do_web()
+    hinh_xu_ly_nhan(plt, D, h["xu_ly_nhan"])
+    hinh_chia_tap(plt, D, T["nk"], h["chia_tap"])
+    hinh_use_case(plt, h["use_case"])
     hinh_tung_benh(plt, D, h["tung_benh"])
     hinh_quy_trinh(plt, h["quy_trinh"])
     hinh_cau_truc(plt, D, h["cau_truc"])
@@ -847,7 +1129,8 @@ def ve_hinh(D) -> dict[str, Path]:
     anh_slide(M, HINH / "slide")
     T.update(n_lat_mau={pl: M[pl]["n"] for pl in M})
     (HINH / "slide" / "thong_ke.json").write_text(json.dumps({
-        k: v for k, v in T.items() if k not in ("rows", "day_lat", "lat", "so_tu", "pt", "ktc_benh")} | {
+        k: v for k, v in T.items() if k not in ("rows", "day_lat", "lat", "so_tu", "pt", "ktc_benh", "nk", "nguong",
+                                                "web")} | {
         "lat_trung_vi": float(np.median(T["lat"])),
         "rows_min": int(T["rows"].min()), "rows_max": int(T["rows"].max()),
         "so_tu_trung_vi": float(np.median(T["so_tu"]))}, ensure_ascii=False, indent=1,
@@ -856,8 +1139,47 @@ def ve_hinh(D) -> dict[str, Path]:
 
 
 # ============================================================ noi dung
+def kiem_nguon(tep: str, doan: list[str]) -> None:
+    """Gia tri tham so viet trong bai phai con dung trong ma nguon (khong co trong file ket qua)."""
+    chu = (REPO / tep).read_text(encoding="utf-8")
+    thieu = [d for d in doan if d not in chu]
+    if thieu:
+        raise SystemExit(f"{tep} khong con {thieu} - sua lai bang tham so trong bao cao")
+
+
+def kiem_bo_cuc(K) -> None:
+    """(1) Muc co muc con phai co doan mo dau (khong de tieu de tron); (2) moi hinh/bang duoc nhac trong bai
+    TRUOC khi xuat hien, va moi hinh/bang deu duoc nhac."""
+    for a, b in zip(K, K[1:]):
+        if a[0] == "h2" and b[0] == "h3":
+            raise SystemExit(f"Muc '{a[1]}' chi co tieu de, thieu doan mo dau truoc muc con")
+        if a[0] in ("h1", "h2", "h3") and b[0] in ("h1", "dm"):
+            raise SystemExit(f"Muc '{a[1]}' khong co noi dung")
+    da_nhac = set()
+    for k in K:
+        chu = " ".join(k[1]) if k[0] == "ul" else (k[1] if k[0] == "p" else
+              (k[2] if k[0] == "bang" else (k[4] if k[0] == "hinh" else "")))
+        if k[0] in ("bang", "hinh"):
+            loai = "b" if k[0] == "bang" else "h"
+            if (loai, k[1]) not in da_nhac:
+                raise SystemExit(f"{k[0]} '{k[1]}' xuat hien truoc khi duoc nhac trong bai")
+        for loai, khoa in re.findall(r"\{([hb]):(\w+)\}", chu if isinstance(chu, str) else ""):
+            da_nhac.add((loai, khoa))
+        if k[0] == "bang":   # o trong bang cung co the nhac hinh/bang khac
+            for hang in k[4]:
+                for o in hang:
+                    da_nhac.update(re.findall(r"\{([hb]):(\w+)\}", o))
+
+
+# So muc ghi tren hinh quy trinh (hinh ve truoc khi danh so) - noi_dung kiem lai voi so muc that
+MUC_TREN_HINH = {"dulieu": "2.2", "tienxuly": "2.3", "huanluyen": "2.4", "kientruc": "2.1", "thucnghiem": "2.5",
+                 "thiet_ke": "3", "he_thong": "4"}
+
+
 def noi_dung(D, H, T) -> list:
-    """Danh sach khoi: (loai, ...). Loai: h1 h2 h3 p ul hinh bang."""
+    """Danh sach khoi: (loai, ...). Loai: h1 h2 h3 p ul ct hinh bang dm.
+    Tieu de: ("h1", ten, khoa, co_so); so muc tu danh, trong bai viet {m:khoa}."""
+    import numpy as np
     du = D["du_lieu"]
     n_khong = du["n_study"] - du["n_gold"]
     nhom = D["cuoi"]["nhom"]
@@ -867,6 +1189,8 @@ def noi_dung(D, H, T) -> list:
     cn = D["cnn"]
     ce = D["chon_epoch"]
     nk = SO_NHAT_KY
+    NK, NG, W = T["nk"], T["nguong"], T["web"]
+    ch = NK[0]["cau_hinh"]
     so = lambda n: f"{n:,}".replace(",", ".")
     ti_le_gold = f(100 * du["n_gold"] / du["n_study"], 2)
     duong = {r["nhan"]: r["n"] for r in du["nhan_duong"]}
@@ -874,33 +1198,178 @@ def noi_dung(D, H, T) -> list:
     cnn2 = {r["nhan"]: r["cnn"] for r in cn["tung_nhan"]}
     tm = {m["so"]: m for m in D["cuoi"]["tung_model"]}
     hk = D["llm"]["hai_bo_llm_ngoai_gold"]
+    mp, hg, tt = T["mat_phang"], T["hang"], T["tu_truong"]
+    tong_hang = sum(hg.values())
+    lat, so_tu, kt = T["lat"], T["so_tu"], T["rows"]
+    tu_tong = sum(tt.values())
+    nn_ = {r["ma"]: r for r in du["ngon_ngu"]}
+    vd = T["vi_du"]
+    tb = D["cuoi"]["tung_benh"]
 
     K = []
-    h1 = lambda t: K.append(("h1", t))
-    h2 = lambda t: K.append(("h2", t))
-    h3 = lambda t: K.append(("h3", t))
+    h1 = lambda t, k=None, so_=True: K.append(("h1", t, k, so_))
+    h2 = lambda t, k=None: K.append(("h2", t, k))
+    h3 = lambda t, k=None: K.append(("h3", t, k))
     p = lambda t: K.append(("p", t))
     ul = lambda *t: K.append(("ul", list(t)))
-    ct = lambda t, so: K.append(("ct", t, so))      # cong thuc dong rieng, so (chuong.thu tu) can phai
+    ct = lambda t, so_: K.append(("ct", t, so_))      # cong thuc dong rieng, so (chuong.thu tu) can phai
 
-    # ------------------------------------------------ chuong 1
-    h1("CHƯƠNG 1. GIỚI THIỆU")
-    h2("1.1. Bối cảnh và bài toán")
-    p("Chụp cộng hưởng từ (MRI) là phương tiện chính để đánh giá tổn thương mô mềm ở khớp gối như dây chằng, "
-      "sụn chêm và sụn khớp. Một ca chụp gồm nhiều chuỗi ảnh (series) ở ba mặt phẳng Sagittal, Coronal và Axial, "
-      "mỗi series vài chục lát cắt, nên việc đọc ảnh tốn thời gian của bác sĩ chẩn đoán hình ảnh. Các nghiên cứu "
+    K.append(("dm", "ChuThichBang", "DANH MỤC BẢNG BIỂU"))
+    K.append(("dm", "ChuThichHinh", "DANH MỤC HÌNH ẢNH"))
+
+    # ================================================= MO DAU
+    h1("MỞ ĐẦU", so_=False)
+    h2("Tính cấp thiết của đề tài")
+    p("Chụp cộng hưởng từ (Magnetic Resonance Imaging, MRI) là phương tiện chính để đánh giá tổn thương mô mềm ở "
+      "khớp gối như dây chằng, sụn chêm và sụn khớp. Một ca chụp gồm nhiều chuỗi ảnh (series) ở ba mặt phẳng, mỗi "
+      "series vài chục lát cắt, nên việc đọc ảnh tốn nhiều thời gian của bác sĩ chẩn đoán hình ảnh. Các nghiên cứu "
       "như MRNet {r:mrnet} đã cho thấy mạng học sâu có thể phát hiện bất thường, rách dây chằng chéo trước và rách "
-      "sụn chêm trên MRI gối, khi được huấn luyện trên 1.370 ca có nhãn đầy đủ.")
+      "sụn chêm trên MRI gối khi được huấn luyện trên 1.370 ca có nhãn đầy đủ.")
+    p(f"Trong thực tế, nhãn do bác sĩ gán cho từng ca rất đắt, còn báo cáo chẩn đoán viết tự do thì ca nào cũng có. "
+      f"Bộ dữ liệu của đồ án phản ánh đúng tình huống này: chỉ {du['n_gold']} trên {so(du['n_study'])} ca "
+      f"({ti_le_gold}%) có nhãn bác sĩ, các ca còn lại chỉ kèm báo cáo viết bằng 9 ngôn ngữ. Tận dụng được phần "
+      "báo cáo này để huấn luyện mô hình là điều kiện để dùng học sâu trên những bộ dữ liệu y khoa tương tự.")
+    h2("Mục tiêu của đề tài")
+    p("Mục tiêu của đồ án là xây dựng trọn vẹn quy trình từ file DICOM thô tới 12 xác suất bệnh, tự viết toàn bộ mã "
+      "và chỉ dùng trọng số tiền huấn luyện công khai (ImageNet, DINOv2), không dùng mô hình người khác đã huấn luyện "
+      "cho bài toán này; đạt macro AUC cao nhất có thể trên tập có nhãn bác sĩ với cách đo trung thực; và có một web "
+      "demo để minh hoạ mô hình trên ca thật.")
+    h2("Đối tượng và phạm vi của đề tài")
+    p("Đối tượng nghiên cứu là ảnh MRI khớp gối (ba mặt phẳng, định dạng DICOM) cùng báo cáo chẩn đoán đi kèm, các "
+      "phương pháp rút nhãn yếu từ báo cáo, và các mô hình học sâu phân loại đa nhãn trên ảnh ba chiều.")
+    p(f"Phạm vi: hệ thống là sản phẩm học tập ở mức chứng minh ý tưởng, không phải công cụ chẩn đoán lâm sàng. Kết quả "
+      f"được đánh giá trên {du['n_gold']} ca có nhãn bác sĩ của bộ dữ liệu. Web demo chỉ chạy trên máy cục bộ; dữ "
+      "liệu gốc không được phát tán lại.")
+    h2("Nội dung thực hiện")
+    ul("Tìm hiểu cơ sở lý thuyết: ảnh MRI gối, mạng tích chập và Vision Transformer, học đa thể hiện, học với nhãn "
+       "yếu và các thước đo đánh giá.",
+       "Thu thập và phân tích dữ liệu ảnh, báo cáo và nhãn; tiền xử lý ảnh và rút nhãn yếu từ báo cáo.",
+       "Huấn luyện mô hình qua hai giai đoạn (DINOv2 đóng băng, rồi CNN 2.5D), đánh giá bằng macro AUC kèm khoảng "
+       "tin cậy bootstrap.",
+       "Phân tích, thiết kế và xây dựng web demo chạy cục bộ; viết kiểm thử tự động cho các bước dễ sai.")
+    h2("Cấu trúc báo cáo")
+    p("Ngoài phần mở đầu và kết luận, báo cáo gồm bốn chương. Chương {m:ly_thuyet} trình bày cơ sở lý thuyết và các "
+      "nghiên cứu liên quan. Chương {m:phuong_phap} đề xuất phương pháp: kiến trúc mô hình, dữ liệu, tiền xử lý, "
+      "huấn luyện và các kết quả thực nghiệm. Chương {m:thiet_ke} phân tích và thiết kế web demo. Chương "
+      "{m:he_thong} giới thiệu môi trường, công cụ, giao diện và kiểm thử của hệ thống.")
+
+    # ================================================= CHUONG 1
+    h1("CƠ SỞ LÝ THUYẾT", "ly_thuyet")
+    h2("Giới thiệu về đề tài", "gioithieu")
     p(f"Đồ án sử dụng bộ dữ liệu MRI khớp gối do Hội Điện quang Bắc Mỹ (Radiological Society of North America, "
       f"RSNA) công bố {{r:rsna}}. Đầu vào là một ca MRI gối, trung bình {f(du['series_moi_study'], 2)} series mỗi "
       f"ca; toàn bộ tập dữ liệu gồm {so(du['n_study'])} ca, {so(du['n_series'])} series, khoảng "
-      f"{nk['dung_luong_gb']} GB file DICOM (chương 2). Đầu ra là 12 xác suất, mỗi xác suất ứng với một bất thường "
-      "trong {b:benh} (phần sau gọi ngắn là \"bệnh\"). Đây là bài toán đa nhãn: một ca có thể mắc nhiều bệnh cùng "
-      "lúc. Thước đo là trung bình AUC của 12 nhãn (macro AUC).")
+      f"{nk['dung_luong_gb']} GB file DICOM (mục {{m:dulieu}}). Đầu ra là 12 xác suất, mỗi xác suất ứng với một bất "
+      "thường trong {b:benh} (phần sau gọi ngắn là \"bệnh\"). Đây là bài toán đa nhãn: một ca có thể mắc nhiều bệnh "
+      "cùng lúc. Thước đo là trung bình AUC của 12 nhãn (macro AUC, mục {m:danhgia}).")
     rows = [[TEN_VI[k].split(" (")[0], k, str(duong[k])] for k in TEN_VI]
     K.append(("bang", "benh", f"12 bất thường cần dự đoán và số ca dương tính trong {du['n_gold']} ca có nhãn bác sĩ",
               ["Bất thường", "Tên trong dữ liệu", "Số ca dương tính"], rows, [7.0, 4.5, 4.0]))
-    h2("1.2. Các nghiên cứu liên quan")
+    p("Bài toán có bốn khó khăn chính:")
+    ul(f"**Nhãn rất hiếm.** Chỉ {du['n_gold']} trên {so(du['n_study'])} ca ({ti_le_gold}%) có nhãn do bác sĩ gán. "
+       f"{so(n_khong)} ca còn lại không có nhãn bác sĩ, chỉ có báo cáo chẩn đoán viết tự do bằng 9 ngôn ngữ. Muốn "
+       "dùng được phần dữ liệu này phải rút nhãn từ văn bản.",
+       f"**Dữ liệu ảnh lớn và không đồng nhất.** Mỗi ca có số series, chuỗi xung, số lát và độ phân giải khác nhau, "
+       f"đến từ máy của {len(T['hang'])} hãng với từ trường từ 1,0 đến 3,0 T (mục {{m:ptanh}}).",
+       f"**Tập đánh giá rất nhỏ.** {du['n_gold']} ca có nhãn bác sĩ là thước đo duy nhất, nên khoảng tin cậy rộng và "
+       "rất dễ vô tình chọn mô hình theo đúng tập dùng để chấm, làm điểm số lạc quan.",
+       "**Tài nguyên tính toán giới hạn.** Nhóm chỉ có một laptop RTX 4060 8 GB và GPU đám mây miễn phí "
+       "(2 × T4 16 GB, tối đa 12 giờ mỗi lần chạy).")
+
+    h2("Ảnh MRI khớp gối và định dạng DICOM", "mri")
+    p("Ảnh y khoa được lưu và trao đổi theo chuẩn DICOM (Digital Imaging and Communications in Medicine) {r:dicom}. "
+      "Mỗi file DICOM chứa một lát cắt cùng phần header ghi thông số chụp: hãng máy, cường độ từ trường, kích thước "
+      "ảnh, độ dày lát, hướng của lát trong không gian và số thứ tự lát (InstanceNumber). Một series là tập các lát "
+      "chụp liên tiếp với cùng một chuỗi xung và cùng một mặt phẳng.")
+    p("MRI gối thường được chụp ở ba mặt phẳng. Sagittal là mặt cắt đứng dọc, thấy rõ dây chằng chéo và sụn chêm; "
+      "Coronal là mặt cắt đứng ngang, thấy dây chằng bên và hai khoang khớp trong, ngoài; Axial là mặt cắt nằm "
+      "ngang, thấy rõ khớp bánh chè – đùi. Mỗi mặt phẳng lại có nhiều chuỗi xung. Chuỗi T1 cho giải phẫu rõ, còn "
+      "các chuỗi nhạy dịch (fluid-sensitive) như PD hoặc T2 xoá mỡ làm dịch và phù tuỷ xương sáng lên, nên hay được "
+      "dùng để tìm tràn dịch, dập xương và vết rách.")
+    p("Khi đánh giá MRI gối có hệ thống, bác sĩ chấm theo từng cấu trúc của khớp. Thang WORMS {r:worms} là một ví dụ: "
+      "nó gồm 14 đặc điểm, trong đó có sụn khớp, bất thường tuỷ xương dưới sụn, sụn chêm trong và ngoài, dây chằng "
+      "chéo trước, chéo sau, dây chằng bên, viêm màng hoạt dịch và tràn dịch, cùng các nang quanh khớp. Mười hai "
+      "bệnh của đồ án thuộc đúng các nhóm cấu trúc này.")
+    p("Khác với ảnh CT có thang Hounsfield cố định, giá trị điểm ảnh MRI không có thang chuẩn: cùng một mô có thể "
+      "cho cường độ khác nhau giữa các máy, các chuỗi xung, thậm chí giữa các lần chụp {r:nyul}. Vì vậy ảnh phải "
+      "được chuẩn hoá cường độ trước khi đưa vào mô hình (mục {m:xlanh}).")
+
+    h2("Mạng tích chập, Vision Transformer và học chuyển giao", "cnn")
+    p("Mạng nơ-ron tích chập (Convolutional Neural Network, CNN) trích đặc trưng ảnh bằng các bộ lọc trượt trên ảnh, "
+      "lớp sau ghép đặc trưng của lớp trước thành các mẫu phức tạp hơn. Khi dữ liệu có nhãn ít, cách phổ biến là học "
+      "chuyển giao (transfer learning): khởi tạo mạng bằng trọng số đã huấn luyện trên bộ ảnh tự nhiên lớn ImageNet "
+      "{r:imagenet} rồi huấn luyện tiếp trên dữ liệu của bài toán. EfficientNet {r:effnet} mở rộng đồng thời độ sâu, "
+      "độ rộng và độ phân giải của mạng theo một hệ số chung; EfficientNetV2 {r:effv2} cải tiến tiếp để huấn luyện "
+      "nhanh hơn. Đồ án dùng hai họ mạng này ở giai đoạn 2.")
+    p("Vision Transformer (ViT) {r:vit} chia ảnh thành các mảnh vuông nhỏ (patch), biến mỗi mảnh thành một vector "
+      "rồi cho các vector trao đổi thông tin bằng cơ chế tự chú ý (self-attention). DINOv2 {r:dinov2} là họ ViT học "
+      "tự giám sát (self-supervised) trên khoảng 142 triệu ảnh, không cần nhãn, và cho đặc trưng dùng được cho nhiều "
+      "tác vụ mà không phải huấn luyện lại. Giai đoạn 1 của đồ án dùng DINOv2 làm bộ trích đặc trưng đóng băng.")
+    p("Ảnh MRI là khối ba chiều, nhưng CNN 3D tốn bộ nhớ hơn nhiều so với CNN 2D. Biểu diễn 2.5D là cách trung gian: "
+      "đưa một phần thông tin ba chiều vào mạng 2D. Roth và cộng sự {r:roth} lấy ba lát cắt trực giao quanh một điểm "
+      "nghi ngờ trên CT làm ba kênh của một ảnh để phát hiện hạch bạch huyết. Đồ án dùng một biến thể khác: ba lát "
+      "liền kề trong cùng một mặt phẳng làm ba kênh (mục {m:gd2}).")
+    p("Khi dữ liệu ít, mạng dễ quá khớp (overfitting), tức học thuộc tập huấn luyện mà dự đoán kém trên ca mới. Tăng "
+      "cường dữ liệu (data augmentation) tạo thêm biến thể của ảnh huấn luyện bằng các phép biến đổi hình học và "
+      "biến đổi cường độ {r:shorten}; phép biến đổi phải giữ nguyên nhãn, nên không phải phép nào cũng dùng được "
+      "cho ảnh y khoa (mục {m:tangcuong}).")
+
+    h2("Học đa thể hiện và attention pooling", "mil")
+    p("Trong học đa thể hiện (Multiple Instance Learning, MIL), mỗi mẫu là một túi (bag) gồm nhiều thể hiện "
+      "(instance), và nhãn chỉ có ở mức túi. Bài toán được Dietterich và cộng sự đặt ra khi dự đoán hoạt tính của "
+      "phân tử có nhiều hình dạng {r:dietterich}: túi dương tính nếu ít nhất một thể hiện dương tính. Một ca MRI "
+      "đúng là một túi như vậy: ca có nhãn bệnh, nhưng tổn thương thường chỉ thấy trên vài lát.")
+    p("Ilse và cộng sự {r:ilse} đề xuất gom chú ý (attention pooling): mạng học một trọng số cho từng thể hiện, rồi "
+      "lấy tổng có trọng số của các vector thể hiện làm vector đại diện cho cả túi. Với các vector thể hiện h₁, …, "
+      "h_K, trọng số và vector túi là:")
+    ct("aₖ = exp( wᵀ tanh(V hₖ) ) / Σⱼ exp( wᵀ tanh(V hⱼ) ),    z = Σₖ aₖ hₖ", "1.1")
+    p("trong đó V và w là tham số học được. Trọng số aₖ còn cho biết thể hiện nào đóng góp nhiều vào kết luận, nên "
+      "dùng được để chỉ ra lát cắt mô hình dựa vào. Đồ án mở rộng công thức này để mỗi bệnh có trọng số riêng (mục "
+      "{m:gd2}).")
+
+    h2("Học với nhãn yếu và nhãn nhiễu", "nhanyeu")
+    p("Học với nhãn yếu (weak supervision) là dùng nhãn được sinh tự động, có nhiễu nhưng rẻ, thay cho nhãn do "
+      "chuyên gia gán {r:snorkel}. Nguồn nhãn yếu có thể là luật viết tay, từ điển từ khoá hoặc một mô hình khác. "
+      "Nhãn sinh tự động luôn có sai, và mạng sâu đủ lớn có thể học thuộc cả nhãn sai, làm giảm khả năng tổng quát "
+      "hoá {r:nhieu}. Vì vậy chất lượng nhãn yếu phải được đo trên một tập có nhãn chuyên gia trước khi dùng.")
+    p("Với dữ liệu y khoa, nguồn nhãn yếu tự nhiên nhất là báo cáo chẩn đoán đi kèm mỗi ca. Có hai cách rút nhãn: "
+      "dùng luật và từ điển từ khoá, có xử lý câu phủ định; hoặc dùng mô hình ngôn ngữ đọc báo cáo và trả về nhãn. "
+      "Mô hình ngôn ngữ lớn (Large Language Model, LLM) như Gemini {r:gemini} hiểu được nhiều ngôn ngữ và cách diễn "
+      "đạt phủ định mà không cần viết luật cho từng trường hợp. Đồ án thử cả hai cách (mục {m:xlchu}).")
+
+    h2("Đánh giá mô hình phân loại", "danhgia")
+    p("Mục này trình bày các thước đo dùng ở mục {m:thucnghiem}: AUC cho khả năng xếp hạng, độ nhạy và độ đặc hiệu "
+      "cho một ngưỡng cụ thể, khoảng tin cậy cho độ bất định do tập chấm nhỏ, và các lỗi đo cần tránh.")
+    h3("AUC và macro AUC")
+    p("Với một bệnh, đường cong ROC (Receiver Operating Characteristic) vẽ tỷ lệ dương tính thật theo tỷ lệ dương "
+      "tính giả khi ngưỡng quyết định chạy từ cao xuống thấp {r:fawcett}. AUC là diện tích dưới đường cong, bằng xác "
+      "suất một ca dương tính ngẫu nhiên được mô hình xếp điểm cao hơn một ca âm tính ngẫu nhiên {r:hanley}; 0,5 là "
+      "đoán mò, 1,0 là xếp hạng hoàn hảo. Macro AUC là trung bình AUC của 12 bệnh. AUC không phụ thuộc ngưỡng và không "
+      "đổi khi tỷ lệ bệnh thay đổi, trong khi độ chính xác (accuracy) của một mô hình luôn đoán \"không bệnh\" đã khá "
+      "cao chỉ vì đa số ô là âm tính.")
+    h3("Độ nhạy, độ đặc hiệu và ma trận nhầm lẫn")
+    p("Khi cần quyết định có hay không có bệnh, ta chọn một ngưỡng t và coi ca có xác suất p ≥ t là dương tính. So với "
+      "nhãn bác sĩ, mỗi ca rơi vào một trong bốn ô của ma trận nhầm lẫn (confusion matrix): dương tính thật (TP), âm "
+      "tính giả (FN), âm tính thật (TN), dương tính giả (FP). Từ đó {r:fawcett}:")
+    ct("Độ nhạy = TP / (TP + FN),    Độ đặc hiệu = TN / (TN + FP)", "1.2")
+    p("Độ nhạy là tỷ lệ ca bệnh được phát hiện, độ đặc hiệu là tỷ lệ ca lành được báo đúng là lành. Hai đại lượng "
+      "này phụ thuộc ngưỡng, và chỉ có ý nghĩa khi xác suất của mô hình đã được hiệu chỉnh (calibration), tức xác "
+      "suất 0,7 ứng với khoảng 70% số ca thật sự mắc bệnh. Mạng nơ-ron hiện đại thường không được hiệu chỉnh tốt, "
+      "hay quá tự tin {r:guo}.")
+    h3("Khoảng tin cậy bootstrap")
+    p(f"Với {du['n_gold']} ca, một con số AUC đơn lẻ dao động nhiều. Mọi kết quả đều kèm khoảng tin cậy 95% bằng "
+      "bootstrap {r:efron}: lấy mẫu lại có hoàn lại 58 ca (1.000 lần ở giai đoạn 1, 2.000 lần ở giai đoạn 2), tính "
+      "macro AUC mỗi lần, lấy phân vị 2,5% và 97,5%; mẫu nào làm một bệnh mất hết ca dương hoặc ca âm thì bị lấy lại. "
+      "Khi so hai mô hình, dùng bootstrap bắt cặp: cùng một mẫu ca cho cả hai, tính hiệu số. Nếu khoảng tin cậy của "
+      "hiệu số không chứa 0 thì chênh lệch được coi là có thật.")
+    h3("Rò rỉ dữ liệu và chọn mô hình trên tập chấm")
+    p("Rò rỉ dữ liệu (data leakage) là khi mô hình được tiếp cận thông tin về đáp án mà lúc dùng thật sẽ không có "
+      "{r:kaufman}, ví dụ cùng một bệnh nhân nằm ở cả tập huấn luyện lẫn tập kiểm tra. Một dạng rò rỉ khó thấy hơn là "
+      "chọn mô hình, chọn epoch hay chọn cách gộp theo điểm trên chính tập dùng để báo cáo. Varoquaux và Cheplygina "
+      "{r:varoquaux} chỉ ra rằng trong ảnh y khoa, tập kiểm tra nhỏ cộng với việc chọn theo tập kiểm tra là nguồn phổ "
+      "biến của kết quả lạc quan. Đồ án gặp đúng lỗi này ở giai đoạn 1 (mục {m:hanhtrinh}).")
+
+    h2("Các nghiên cứu liên quan", "lienquan")
     p("Hai bộ dữ liệu MRI gối công khai được dùng nhiều nhất là KneeMRI và MRNet. KneeMRI {r:kneemri} gồm 917 chuỗi "
       "ảnh Sagittal từ một bệnh viện ở Croatia, chỉ gán nhãn tổn thương dây chằng chéo trước; nhóm tác giả dùng đặc "
       "trưng HOG trên vùng quan tâm khoanh tay và máy vectơ hỗ trợ, đạt AUC 0,894 cho việc phát hiện tổn thương. "
@@ -909,51 +1378,80 @@ def noi_dung(D, H, T) -> list:
       "bằng max pooling rồi kết hợp ba mặt phẳng bằng hồi quy logistic. ELNet {r:elnet} thiết kế một CNN nhỏ dưới "
       "1 MB, huấn luyện từ đầu trên cả hai bộ dữ liệu này, và cho thấy mô hình vẫn khoanh được vị trí tổn thương dù "
       "khi huấn luyện không có nhãn vị trí.")
-    p("Cả ba công trình đều có nhãn đầy đủ cho mọi ca và chỉ dự đoán một đến ba nhãn. Bài toán của đồ án khác ở hai "
-      "điểm: 12 nhãn cùng lúc, và chỉ 1,32% số ca có nhãn bác sĩ. Hướng gần nhất với điểm thứ hai đến từ ảnh X-quang "
-      "ngực. ChestX-ray8 {r:chestxray8} rút 8 nhãn bệnh từ báo cáo chẩn đoán bằng xử lý ngôn ngữ tự nhiên cho hơn "
-      "100.000 ảnh rồi huấn luyện mô hình trên các nhãn này; CheXpert {r:chexpert} dùng bộ gán nhãn dựa trên luật, có "
-      "xử lý câu phủ định và câu không chắc chắn, cho 14 nhãn; CheXbert {r:chexbert} thay bộ luật bằng mô hình BERT "
-      "học từ nhãn của bộ luật rồi tinh chỉnh trên một ít nhãn chuyên gia, và vượt bộ luật. Gần đây, mô hình ngôn "
-      "ngữ lớn như GPT-4 được thử chuyển báo cáo tự do ở nhiều ngôn ngữ thành dữ liệu có cấu trúc {r:gpt4bc}. Đồ "
-      "án đi theo đúng chuỗi này: từ điển luật trước (mục 3.2.1), LLM sau (mục 3.2.2), và áp dụng cho báo cáo MRI "
-      "gối viết bằng 9 ngôn ngữ.")
-    h2("1.3. Các vấn đề cần giải quyết")
-    p("Bài toán có bốn khó khăn chính:")
-    ul(f"**Nhãn rất hiếm.** Chỉ {du['n_gold']} trên {so(du['n_study'])} ca ({ti_le_gold}%) có nhãn do bác sĩ gán. "
-       f"{so(n_khong)} ca còn lại không có nhãn bác sĩ, chỉ có báo cáo chẩn đoán viết tự do bằng 9 ngôn ngữ. Muốn "
-       "dùng được phần dữ liệu này phải rút nhãn từ văn bản.",
-       f"**Dữ liệu ảnh lớn và không đồng nhất.** Mỗi ca có số series, chuỗi xung, số lát và độ phân giải khác nhau, "
-       f"đến từ máy của {len(T['hang'])} hãng với từ trường từ 1,0 đến 3,0 T (mục 2.3).",
-       f"**Tập đánh giá rất nhỏ.** {du['n_gold']} ca có nhãn bác sĩ là thước đo duy nhất, nên khoảng tin cậy rộng và "
-       "rất dễ vô tình chọn mô hình theo đúng tập dùng để chấm, làm điểm số lạc quan.",
-       "**Tài nguyên tính toán giới hạn.** Nhóm chỉ có một laptop RTX 4060 8 GB và GPU đám mây miễn phí "
-       "(2 × T4 16 GB, tối đa 12 giờ mỗi lần chạy).")
-    h2("1.4. Mục tiêu và phạm vi")
-    p("Mục tiêu của đồ án là xây dựng trọn vẹn quy trình từ file DICOM thô tới 12 xác suất bệnh, tự viết toàn bộ mã "
-      "và chỉ dùng trọng số tiền huấn luyện công khai (ImageNet, DINOv2), không dùng mô hình người khác đã huấn luyện cho "
-      "bài toán này; đạt macro AUC cao nhất có thể trên tập có nhãn bác sĩ với cách đo "
-      "trung thực; và có một web demo để minh hoạ mô hình trên ca thật.")
-    p(f"Phạm vi: hệ thống là sản phẩm học tập ở mức chứng minh ý tưởng, không phải công cụ chẩn đoán lâm sàng. Kết quả "
-      f"được đánh giá trên {du['n_gold']} ca có nhãn bác sĩ của bộ dữ liệu. Web demo chỉ chạy trên máy cục bộ; dữ "
-      "liệu gốc không được phát tán lại.")
-    h2("1.5. Quy trình thực hiện")
-    p("Đồ án đi theo tám bước, từ thu thập dữ liệu tới triển khai ({h:quytrinh}). Hai bước đầu (chương 2) tìm hiểu "
-      "dữ liệu trước khi chọn mô hình: các đặc điểm đo được ở đây quyết định cách tiền xử lý, cách rút nhãn và cách "
-      "đánh giá ở các chương sau. Bước 6 kiểm tra lại chính cách đo của nhóm và dẫn tới thay đổi lớn nhất về phương "
-      "pháp (mục 5.2). Màu xanh lá đánh dấu hai bước của mô hình cuối.")
-    K.append(("hinh", "quytrinh", H["quy_trinh"], 15.5, "Quy trình thực hiện đồ án từ dữ liệu thô tới web demo"))
+    p("Một số nghiên cứu khác tập trung vào từng cấu trúc của khớp. Liu và cộng sự {r:liu2018} kết hợp CNN phân đoạn "
+      "và CNN phân loại để phát hiện tổn thương sụn trên ảnh T2 xoá mỡ của 175 bệnh nhân, đạt AUC 0,917. Pedoia và "
+      "cộng sự {r:pedoia} dùng U-Net 2D để phân đoạn sụn và sụn chêm, rồi CNN 3D để phát hiện và phân độ tổn thương "
+      "trên 1.478 ca MRI 3 T, với độ nhạy 89,8% và độ đặc hiệu 82,0% cho tổn thương sụn chêm. Các công trình này "
+      "cần nhãn chuyên gia chi tiết cho từng ca.")
+    p("Các công trình trên đều có nhãn đầy đủ cho mọi ca và chỉ dự đoán một đến vài nhãn. Bài toán của đồ án khác ở "
+      f"hai điểm: 12 nhãn cùng lúc, và chỉ {ti_le_gold.replace('.', ',')}% số ca có nhãn bác sĩ. Hướng gần nhất với "
+      "điểm thứ hai đến từ ảnh X-quang ngực. ChestX-ray8 {r:chestxray8} rút 8 nhãn bệnh từ báo cáo chẩn đoán bằng xử lý "
+      "ngôn ngữ tự nhiên cho hơn 100.000 ảnh rồi huấn luyện mô hình trên các nhãn này; CheXpert {r:chexpert} dùng bộ "
+      "gán nhãn dựa trên luật, có xử lý câu phủ định và câu không chắc chắn, cho 14 nhãn; CheXbert {r:chexbert} thay "
+      "bộ luật bằng mô hình ngôn ngữ BERT {r:bert}, học từ nhãn của bộ luật rồi tinh chỉnh trên một ít nhãn chuyên "
+      "gia, và vượt bộ luật. Gần đây, mô hình ngôn ngữ lớn như GPT-4 được thử chuyển báo cáo tự do ở nhiều ngôn ngữ "
+      "thành dữ liệu có cấu trúc {r:gpt4bc}. Đồ án đi theo đúng chuỗi này: từ điển luật trước, LLM sau (mục "
+      "{m:xlchu}), và áp dụng cho báo cáo MRI gối viết bằng 9 ngôn ngữ.")
 
-    # ------------------------------------------------ chuong 2
-    mp, hg, tt = T["mat_phang"], T["hang"], T["tu_truong"]
-    tong_hang = sum(hg.values())
-    import numpy as np
-    lat, so_tu, kt = T["lat"], T["so_tu"], T["rows"]
-    tu_tong = sum(tt.values())
-    nn_ = {r["ma"]: r for r in du["ngon_ngu"]}
-    vd = T["vi_du"]
-    h1("CHƯƠNG 2. DỮ LIỆU VÀ PHÂN TÍCH DỮ LIỆU")
-    h2("2.1. Nguồn và cấu trúc dữ liệu")
+    # ================================================= CHUONG 2
+    h1("ĐỀ XUẤT PHƯƠNG PHÁP", "phuong_phap")
+    h2("Kiến trúc của mô hình đề xuất", "kientruc")
+    p("Mô hình được phát triển qua hai giai đoạn dùng chung một cách gom lát (attention riêng từng bệnh) nhưng khác "
+      "bộ trích đặc trưng. Mục này trình bày quy trình chung, kiến trúc từng giai đoạn và cách gộp các mô hình.")
+    h3("Tổng quan và quy trình thực hiện", "tongquan")
+    p("Đồ án đi theo tám bước, từ thu thập dữ liệu tới triển khai ({h:quytrinh}). Hai bước đầu tìm hiểu dữ liệu "
+      "trước khi chọn mô hình: các đặc điểm đo được ở đây quyết định cách tiền xử lý, cách rút nhãn và cách đánh giá "
+      "ở các mục sau. Bước 6 kiểm tra lại chính cách đo của nhóm và dẫn tới thay đổi lớn nhất về phương pháp (mục "
+      "{m:hanhtrinh}). Màu xanh lá đánh dấu hai bước của mô hình cuối.")
+    K.append(("hinh", "quytrinh", H["quy_trinh"], 15.5, "Quy trình thực hiện đồ án từ dữ liệu thô tới web demo"))
+    p("Giải pháp gồm hai nhánh gặp nhau ở bước huấn luyện ({h:tongquan}). Nhánh nhãn biến báo cáo chẩn đoán của "
+      f"{so(n_khong)} ca thành nhãn mềm cho 12 bệnh. Nhánh ảnh đọc DICOM, chọn series và chuẩn hoá thành khối ảnh cố "
+      f"định cho mỗi ca. Mô hình được phát triển qua hai giai đoạn. Ở giai đoạn 1, {du['n_gold']} ca có nhãn bác sĩ được "
+      "chia 5 fold để kiểm định chéo; ở giai đoạn 2, chúng được giữ riêng hoàn toàn, chỉ dùng để chấm.")
+    K.append(("hinh", "tongquan", H["tong_quan"], 13.5, "Sơ đồ tổng quan hệ thống"))
+    h3("Giai đoạn 1: DINOv2 đóng băng", "gd1")
+    p("Ở giai đoạn 1, DINOv2 được giữ đóng băng: mỗi lát MRI đi qua mạng một lần để thành một vector đặc trưng "
+      "(384 chiều với ViT-S/14). Phần huấn luyện chỉ là các \"head\" nhỏ phía sau, gom vector của các lát bằng "
+      "attention riêng cho từng bệnh (mục {m:mil}), nên toàn bộ vòng thí nghiệm chạy được trên laptop 8 GB. Năm head "
+      "được huấn luyện: ba head chỉ nhìn một mặt phẳng, hai head nhìn cả ba mặt phẳng với hai cỡ backbone. Kết quả "
+      "của năm head được gộp theo hạng (mục {m:gop}).")
+    h3("Giai đoạn 2: CNN 2.5D với attention riêng từng bệnh", "gd2")
+    p("Đặc trưng của DINOv2 học từ ảnh thường nên không nhạy với tổn thương nhỏ trên MRI; giai đoạn 1 dừng ở mức "
+      f"AUC khoảng {f(D['seed']['gop'], 2)}. Giai đoạn 2 huấn luyện toàn bộ mạng tích chập trên chính ảnh MRI "
+      "({h:kientruc}). Backbone là EfficientNet-B3 và EfficientNetV2-B2, khởi tạo từ trọng số ImageNet qua thư viện "
+      "timm {r:timm}.")
+    K.append(("hinh", "kientruc", H["kien_truc"], 14.5, "Kiến trúc CNN 2.5D với attention riêng từng bệnh"))
+    p("Gọi một ca có K cửa sổ (khi huấn luyện K = 3 × 8 = 24, khi suy luận mỗi lát làm tâm một cửa sổ nên "
+      "K = 3 × 24 = 72). Cửa sổ thứ k là ảnh ba kênh xₖ ∈ ℝ³ˣ²⁵⁶ˣ²⁵⁶ ghép từ ba lát liền kề, thuộc mặt phẳng p(k). "
+      "Backbone E biến nó thành một vector, cộng thêm vector nhúng học được của mặt phẳng rồi chuẩn hoá:")
+    ct("fₖ = LayerNorm( E(xₖ) + e_p(k) ),   fₖ ∈ ℝᵈ", "2.1")
+    p("với d = 1.536 (EfficientNet-B3) hoặc 1.408 (EfficientNetV2-B2). Một mạng nhỏ hai lớp cho điểm chú ý của mọi "
+      "bệnh cùng lúc, rồi softmax được lấy theo chiều cửa sổ, riêng cho từng bệnh l:")
+    ct("sₖ = U · tanh( W fₖ + b ) + c,   sₖ ∈ ℝ¹²,   W ∈ ℝ²⁵⁶ˣᵈ", "2.2")
+    ct("aₖ,ₗ = exp(sₖ,ₗ) / Σⱼ exp(sⱼ,ₗ)", "2.3")
+    ct("gₗ = Σₖ aₖ,ₗ · fₖ,    zₗ = wₗ · gₗ + bₗ,    pₗ = σ(zₗ)", "2.4")
+    p("Cửa sổ của mặt phẳng bị thiếu nhận điểm −∞ trước softmax nên có trọng số 0. Điểm khác với công thức (1.1) "
+      "là mỗi bệnh có một cột trọng số aₖ,ₗ và một vector gₗ riêng; logit zₗ của bệnh l chỉ phụ thuộc gₗ, nên lát "
+      "quan trọng của bệnh phổ biến không lấn lát quan trọng của bệnh hiếm. Hàm mất mát là binary cross-entropy trên "
+      "nhãn mềm yₗ ∈ [0, 1] (nhãn LLM chia 100), lấy trung bình trên 12 bệnh:")
+    ct("ℒ = −(1/12) Σₗ [ yₗ log pₗ + (1 − yₗ) log(1 − pₗ) ]", "2.5")
+    p("Trọng số aₖ,ₗ còn cho biết cửa sổ nào được dùng để kết luận bệnh nào; web demo và mục {m:phantich} dùng nó "
+      "để chỉ ra lát cắt mô hình chú ý.")
+    h3("Gộp mô hình và chốt trước khi chấm", "gop")
+    p("Gộp nhiều mạng huấn luyện độc lập (khác khởi tạo, khác thứ tự dữ liệu) thường cho dự đoán tốt và ổn định hơn "
+      "từng mạng riêng {r:ensemble}. Các mô hình huấn luyện riêng nên thang xác suất không cùng gốc; lấy trung bình "
+      "xác suất sẽ để mô hình \"tự tin\" hơn lấn át. Vì AUC chỉ quan tâm thứ hạng, nhóm gộp theo hạng: với từng "
+      "bệnh, xếp hạng các ca theo xác suất của từng mô hình rồi lấy trung bình hạng, trọng số bằng nhau. Cách này "
+      "cần cả một tập ca nên chỉ dùng khi chấm; web demo nhận từng ca nên lấy trung bình xác suất (mục {m:luong}).")
+    p("Giai đoạn 1 cho thấy (mục {m:hanhtrinh}) con số sẽ lạc quan nếu các lựa chọn được quyết định dựa trên điểm "
+      "của chính tập chấm. Vì vậy ở giai đoạn 2, số epoch, cách gộp và danh sách mô hình cuối đều được ghi vào file "
+      "và commit lên GitHub trước khi có kết quả; điểm được báo cáo đúng như số đo, kể cả khi thấp hơn mong đợi.")
+
+    # ------------------------------------------------ 2.2 du lieu
+    h2("Giới thiệu về dữ liệu huấn luyện", "dulieu")
+    p("Mục này mô tả nguồn và cấu trúc dữ liệu, cách thu thập, rồi phân tích lần lượt ảnh, báo cáo và nhãn. Các đặc "
+      "điểm đo được ở đây quyết định cách tiền xử lý ở mục {m:tienxuly}.")
+    h3("Nguồn và cấu trúc dữ liệu", "nguon")
     p(f"Bộ dữ liệu gồm ảnh MRI khớp gối và báo cáo chẩn đoán đi kèm của {so(du['n_study'])} ca chụp. Dữ liệu đã được "
       "ẩn danh trước khi công bố: mã ca và mã series là chuỗi UID sinh lại, ngày tháng trong báo cáo được thay bằng "
       "chuỗi [DATE], và tên series của một số ca được thay bằng chuỗi giả. Dữ liệu gồm ba phần ({h:cautruc}):")
@@ -961,28 +1459,25 @@ def noi_dung(D, H, T) -> list:
     ul(f"**train.csv:** mỗi ca một dòng, gồm mã ca, toàn văn báo cáo chẩn đoán và 12 cột nhãn. Chỉ {du['n_gold']} "
        f"ca có giá trị ở các cột nhãn (0 hoặc 1, do bác sĩ gán); {so(n_khong)} ca còn lại để trống.",
        "**train_series.csv:** mỗi series một dòng, cho biết series thuộc ca nào, chụp ở mặt phẳng nào, có thuộc "
-       "nhóm chuỗi xung nhạy dịch (fluid-sensitive) hay không và có xoá mỡ hay không.",
-       "**Thư mục ảnh:** tổ chức theo <mã ca>/<mã series>/<lát>.dcm. Mỗi file DICOM chứa một lát cắt và phần "
-       "header ghi thông số chụp: hãng máy, từ trường, kích thước ảnh, độ dày lát và thứ tự lát.")
-    p("Mỗi ca thường có series ở cả ba mặt phẳng ({h:mri}). Sagittal là mặt cắt đứng dọc, thấy rõ dây chằng chéo "
-      "và sụn chêm; Coronal là mặt cắt đứng ngang, thấy dây chằng bên và hai khoang khớp trong, ngoài; Axial là mặt "
-      "cắt nằm ngang, thấy rõ khớp bánh chè – đùi. Mỗi bệnh hiện rõ nhất trên một vài mặt phẳng, nên mô hình dùng "
-      "cả ba.")
+       "nhóm chuỗi xung nhạy dịch hay không và có xoá mỡ hay không.",
+       "**Thư mục ảnh:** tổ chức theo <mã ca>/<mã series>/<lát>.dcm, mỗi file DICOM là một lát cắt.")
+    p("Mỗi ca thường có series ở cả ba mặt phẳng ({h:mri}). Mỗi bệnh hiện rõ nhất trên một vài mặt phẳng, nên mô "
+      "hình dùng cả ba.")
     K.append(("hinh", "mri", H["mri"], 15.5,
               "Ba mặt phẳng của một ca mẫu (lát giữa của series nhạy dịch, đã cắt cường độ theo phân vị 1–99)"))
-    h2("2.2. Thu thập dữ liệu")
+    h3("Thu thập dữ liệu", "thuthap")
     p(f"Toàn bộ ảnh có dung lượng khoảng {nk['dung_luong_gb']} GB, vượt xa ổ cứng và đường truyền của nhóm. Nhóm thử "
       f"tải file DICOM về máy qua API của nền tảng lưu trữ: sau khoảng {nk['n_file_tai']} file và hơn "
       f"{nk['n_lenh_liet_ke']} lệnh liệt kê trong một buổi, tài khoản bị chặn với mã HTTP 429 và phải chờ "
       f"{nk['giay_cho_429']} giây (khoảng 50 giờ) mới được gọi tiếp. Danh sách file lấy được trước khi bị chặn phủ "
-      f"{so(T['n_series_liet_ke'])} series và được dùng để thống kê số lát ở mục 2.3.")
+      f"{so(T['n_series_liet_ke'])} series và được dùng để thống kê số lát ở mục {{m:ptanh}}.")
     p(f"Vì vậy nhóm chuyển bước đọc ảnh lên notebook GPU đám mây, nơi bộ dữ liệu được gắn sẵn vào máy và không tốn "
-      "lượt gọi API. Trên đó, mỗi ca được đọc, chọn series và chuẩn hoá một lần (mục 4.2); header của series được "
-      f"chọn ở mỗi mặt phẳng được ghi thành bảng ({so(T['n_header'])} series, tức 3 series cho mỗi ca). Về máy "
+      f"lượt gọi API. Trên đó, mỗi ca được đọc, chọn series và chuẩn hoá một lần (mục {{m:xlanh}}); header của series "
+      f"được chọn ở mỗi mặt phẳng được ghi thành bảng ({so(T['n_header'])} series, tức 3 series cho mỗi ca). Về máy "
       "chỉ tải kết quả: bảng header, đặc trưng, dự đoán và trọng số mô hình, tổng cộng vài trăm MB. Riêng web demo "
       "cần ảnh gốc, nên 8 ca có nhãn bác sĩ được đóng gói thành file zip DICOM (mỗi mặt phẳng một series) để chạy "
       "trên máy.")
-    h2("2.3. Phân tích dữ liệu ảnh")
+    h3("Phân tích dữ liệu ảnh", "ptanh")
     p(f"{{h:edaanh}} tóm tắt dữ liệu ảnh. Mỗi ca có từ {T['series_min']} đến {T['series_max']} series, phổ biến "
       f"nhất là 5 series ({pt(T['series_mode_ti_le'])} số ca). Sagittal có nhiều series nhất "
       f"({so(mp['Sagittal']['tong'])}), Axial ít nhất ({so(mp['Axial']['tong'])}); {pt(T['nhay_dich'])} số series "
@@ -1000,7 +1495,7 @@ def noi_dung(D, H, T) -> list:
       "mặt phẳng, đưa về cùng số lát và cùng kích thước, và chuẩn hoá cường độ vì mỗi máy cho thang giá trị điểm ảnh "
       f"khác nhau. Sự khác biệt giữa các hãng máy còn là một rủi ro: đặc trưng DINOv2 của giai đoạn 1 đủ để đoán đúng "
       f"hãng máy ở {nk['hang_may']}% số ca, tức mô hình có thể học lối tắt theo nơi chụp thay vì theo tổn thương.")
-    h2("2.4. Phân tích báo cáo chẩn đoán")
+    h3("Phân tích báo cáo chẩn đoán", "ptbaocao")
     p(f"Báo cáo được viết tự do bằng 9 ngôn ngữ ({{h:edabaocao}}a). Tiếng Anh chiếm nhiều nhất "
       f"({so(nn_['en']['n'])} ca, {pt(nn_['en']['n'] / du['n_study'])}), tiếp theo là tiếng Tây Ban Nha, Thổ Nhĩ Kỳ "
       f"và Croatia. Độ dài trung vị là {int(np.median(so_tu))} từ, ngắn nhất {int(so_tu.min())} từ và dài nhất "
@@ -1018,15 +1513,15 @@ def noi_dung(D, H, T) -> list:
             for c, ng, k in cau]
     rows.append(["(không nhắc tới)", "–", f"{len(con_lai)} bệnh còn lại", f"{f(min(con_lai))}–{f(max(con_lai))}"])
     p("{b:vidu} lấy một báo cáo tiếng Tây Ban Nha của một ca không có nhãn bác sĩ, đặt cạnh nhãn LLM của bộ nhãn "
-      "công khai dùng để huấn luyện (mục 3.2.2). Báo cáo nêu ba bệnh thuộc danh sách và nhãn LLM cho cả ba xác suất "
-      "trên 0,9; các bệnh không được nhắc tới nhận xác suất thấp. Một dấu hiệu khác (hoại tử vô mạch) không thuộc 12 "
-      "bệnh nên bị bỏ qua. Như vậy báo cáo chứa đủ thông tin để rút nhãn, với điều kiện công cụ rút nhãn đọc "
-      "được nhiều ngôn ngữ và hiểu câu phủ định.")
+      "công khai dùng để huấn luyện (mục {m:xlchu}). Báo cáo nêu ba bệnh thuộc danh sách và nhãn LLM cho cả ba xác "
+      "suất trên 0,9; các bệnh không được nhắc tới nhận xác suất thấp. Một dấu hiệu khác (hoại tử vô mạch) không "
+      "thuộc 12 bệnh nên bị bỏ qua. Như vậy báo cáo chứa đủ thông tin để rút nhãn, với điều kiện công cụ rút nhãn "
+      "đọc được nhiều ngôn ngữ và hiểu câu phủ định.")
     if vd["co_nhan_bac_si"]:
         raise SystemExit("Bao cao vi du lai la ca co nhan bac si - doi vi du")
     K.append(("bang", "vidu", "Một báo cáo mẫu và nhãn LLM tương ứng",
               ["Câu trong báo cáo", "Nghĩa", "Bệnh tương ứng", "Nhãn LLM"], rows, [5.6, 4.4, 3.8, 2.2]))
-    h2("2.5. Phân tích nhãn")
+    h3("Phân tích nhãn", "ptnhan")
     p(f"Trong {du['n_gold']} ca có nhãn bác sĩ, mỗi ca trung bình có {f(T['duong_moi_ca_gold'], 1)} bệnh và "
       f"{'không ca nào' if T['gold_khong_benh'] == 0 else str(T['gold_khong_benh']) + ' ca'} hoàn toàn bình thường. "
       f"Tràn dịch khớp phổ biến nhất ({duong['Effusion']} ca), dây chằng bên trong hiếm nhất ({duong['MCL']} ca) "
@@ -1041,244 +1536,313 @@ def noi_dung(D, H, T) -> list:
       "nhãn vẫn đánh dấu. Nhóm chưa tách được phần nào do nguyên nhân nào. Dù do nguyên nhân nào, tập chấm cũng không "
       "đại diện cho toàn bộ dữ liệu, nên điểm AUC chỉ nói về chính tập này.")
     K.append(("hinh", "tylenhan", H["ty_le_nhan"], 15.0, "Tỷ lệ ca dương tính theo bệnh: nhãn bác sĩ và nhãn LLM"))
-    h2("2.6. Nhận xét và định hướng xử lý")
-    p("Các đặc điểm trên dẫn tới những quyết định thiết kế ở các chương sau:")
+    h3("Nhận xét và định hướng xử lý", "nhanxet")
+    p("Các đặc điểm trên dẫn tới những quyết định thiết kế ở các mục sau:")
     ul("Ảnh không đồng nhất, nên mỗi mặt phẳng chọn một series nhạy dịch theo cờ trong train_series.csv (không theo "
        "tên series, vì tên có thể đã bị thay), lấy 24 lát cách đều, đưa về 256 × 256 và chuẩn hoá cường độ theo cả "
-       "series (mục 4.2).",
+       "series (mục {m:xlanh}).",
        f"{f(100 * n_khong / du['n_study'], 1)}% số ca chỉ có báo cáo, nên nhãn được rút từ báo cáo; báo cáo đa "
-       "ngôn ngữ và có câu phủ định, nên dùng LLM thay vì chỉ dùng từ điển (mục 3.2).",
+       "ngôn ngữ và có câu phủ định, nên dùng LLM thay vì chỉ dùng từ điển (mục {m:xlchu}).",
        "Mỗi bệnh hiện trên mặt phẳng khác nhau và chỉ trên vài lát, nên mô hình dùng cả ba mặt phẳng và gom các lát "
-       "bằng attention riêng cho từng bệnh (mục 3.3, 3.4).",
+       "bằng attention riêng cho từng bệnh (mục {m:gd1}, {m:gd2}).",
        "Tập chấm nhỏ và lệch, nên mọi kết quả đều kèm khoảng tin cậy bootstrap và mọi lựa chọn được chốt trước khi "
-       "chấm (mục 3.5).",
+       "chấm (mục {m:gop}).",
        f"Dữ liệu nặng {nk['dung_luong_gb']} GB, nên ảnh được xử lý trên GPU đám mây và chỉ kết quả được tải về máy.")
 
-    # ------------------------------------------------ chuong 3
-    h1("CHƯƠNG 3. CƠ SỞ LÝ THUYẾT VÀ GIẢI PHÁP")
-    h2("3.1. Tổng quan giải pháp")
-    p("Giải pháp gồm hai nhánh gặp nhau ở bước huấn luyện ({h:tongquan}). Nhánh nhãn biến báo cáo chẩn đoán của "
-      f"{so(n_khong)} ca thành nhãn mềm cho 12 bệnh. Nhánh ảnh đọc DICOM, chọn series và chuẩn hoá thành khối ảnh cố "
-      f"định cho mỗi ca. Mô hình được phát triển qua hai giai đoạn. Ở giai đoạn 1, {du['n_gold']} ca có nhãn bác sĩ được "
-      "chia 5 fold để kiểm định chéo; ở giai đoạn 2, chúng được giữ riêng hoàn toàn, chỉ dùng để chấm.")
-    K.append(("hinh", "tongquan", H["tong_quan"], 13.5, "Sơ đồ tổng quan hệ thống"))
-    h2("3.2. Nhãn yếu từ báo cáo chẩn đoán")
-    p("Học với nhãn yếu (weak supervision) là dùng nhãn được sinh tự động, có nhiễu nhưng rẻ, thay cho nhãn do "
-      "chuyên gia gán {r:snorkel}. Ở đây nguồn nhãn yếu là báo cáo chẩn đoán đi kèm mỗi ca. Nhóm thử hai cách rút nhãn.")
-    h3("3.2.1. Từ điển luật")
-    p("Cách đầu tiên là bộ từ điển tự viết: với mỗi bệnh, liệt kê từ khoá ở 9 ngôn ngữ, kèm luật phủ định (ví dụ "
-      "\"không thấy rách\") và biến thể hình thái của từng ngôn ngữ. Mỗi ô (ca, bệnh) nhận giá trị 1, 0 hoặc \"chưa rõ\". "
+    # ------------------------------------------------ 2.3 tien xu ly
+    h2("Phương pháp tiền xử lý dữ liệu", "tienxuly")
+    p("Dữ liệu có hai phần cần xử lý: báo cáo chẩn đoán (để rút nhãn) và ảnh DICOM (để đưa vào mạng). Mục này mô tả "
+      "từng bước theo đúng thứ tự trong mã nguồn, kèm các con số sau xử lý.")
+    h3("Xử lý dữ liệu chữ và rút nhãn yếu", "xlchu")
+    p("{h:xulynhan} tóm tắt đường đi của báo cáo. Bước đầu là chuẩn hoá chữ: đưa về chữ thường và gộp mọi khoảng "
+      "trắng liên tiếp thành một dấu cách, rồi băm thành mã MD5. Hai báo cáo có cùng mã được coi là trùng nhau; mã "
+      "này dùng để chặn rò rỉ ở bước chia tập (mục {m:chiatap}).")
+    K.append(("hinh", "xulynhan", H["xu_ly_nhan"], 15.0, "Xử lý báo cáo chẩn đoán thành nhãn yếu"))
+    p("Cách rút nhãn thứ nhất là bộ từ điển tự viết. Báo cáo được tách thành câu; với mỗi bệnh, chương trình tìm từ "
+      "khoá ở 9 ngôn ngữ, kèm biến thể hình thái của từng ngôn ngữ. Một từ khoá bị coi là phủ định nếu có từ phủ "
+      "định (ví dụ \"no\", \"sin\", \"nema\") nằm trong 60 ký tự đứng ngay trước nó trong cùng câu; nhóm không quét "
+      "cả câu vì báo cáo y khoa hay ghép nhiều mệnh đề, và chữ \"No\" ở đầu câu có thể lật nhầm kết luận ở cuối câu. "
+      "Các từ như \"intact\" (còn nguyên) cho kết luận âm tính. Mỗi ô (ca, bệnh) nhận giá trị 1, 0 hoặc \"chưa rõ\"; ô "
+      "chưa rõ không đóng góp vào hàm mất mát. "
       f"Trên {du['n_gold']} ca có nhãn bác sĩ, từ điển chỉ đưa ra kết luận cho {pt(D['llm']['do_phu_tu_dien_tren_gold'])} "
-      f"số ô, và đạt AUC {f(llm['tu_dien']['macro_auc'])} khi so với bác sĩ. Dù vậy, chỉ thêm nhãn từ điển cho "
-      f"{so(n_khong)} ca đã nâng điểm mô hình từ {f(D['nguon_nhan']['A'])} lên {f(D['nguon_nhan']['B'])}.")
-    h3("3.2.2. Nhãn từ mô hình ngôn ngữ lớn")
-    p("Cách thứ hai là để mô hình ngôn ngữ lớn (LLM) đọc báo cáo và cho xác suất từng bệnh. Mô hình chính được huấn "
-      "luyện bằng một bộ nhãn LLM do cộng đồng công bố {r:llmlabels}: nhãn mềm trong khoảng 0–1, phủ 100% số ca, "
+      f"số ô, và đạt AUC {f(llm['tu_dien']['macro_auc'])} khi so với bác sĩ.")
+    p("Cách thứ hai là để LLM đọc báo cáo và cho điểm 0–100 cho từng bệnh; điểm chia 100 thành nhãn mềm trong khoảng "
+      "0–1. Mô hình chính được huấn luyện bằng một bộ nhãn LLM do cộng đồng công bố {r:llmlabels}: phủ 100% số ca, "
       f"đạt AUC {f(llm['cong_khai']['macro_auc'])} so với bác sĩ. Vì bộ nhãn này không ghi rõ dùng LLM nào và prompt "
-      "nào, nhóm tự gán lại nhãn cho cả 4.407 báo cáo bằng Gemini Flash {r:gemini} với prompt tự viết để kiểm chứng "
-      "(mục 4.4 và 5.4).")
-    h2("3.3. Giai đoạn 1: DINOv2 đóng băng")
-    p("DINOv2 {r:dinov2} là mô hình Vision Transformer học tự giám sát trên khoảng 142 triệu ảnh tự nhiên, cho đặc "
-      "trưng dùng được cho nhiều tác vụ mà không cần huấn luyện lại. Ở giai đoạn 1, DINOv2 được giữ đóng băng: mỗi lát "
-      "MRI đi qua mạng một lần để thành một vector đặc trưng (384 chiều với ViT-S/14). Phần huấn luyện chỉ là các "
-      "\"head\" nhỏ phía sau, nên toàn bộ vòng thí nghiệm chạy được trên laptop 8 GB.")
-    p("Mỗi ca là một túi (bag) gồm nhiều lát, và bệnh thường chỉ thấy trên vài lát. Đây là bài toán học đa thể hiện "
-      "(multiple instance learning, MIL). Head dùng gom chú ý (attention pooling) {r:ilse}: mạng học một trọng số "
-      "cho từng lát, rồi lấy tổng có trọng số của các vector để ra vector đại diện cho cả ca. Nhóm dùng attention "
-      "riêng cho từng bệnh, để mỗi bệnh tự chọn lát của mình. Năm head được huấn luyện: ba head chỉ nhìn một mặt "
-      "phẳng, hai head nhìn cả ba mặt phẳng với hai cỡ backbone. Kết quả của năm head được gộp theo hạng (mục 3.5.3).")
-    h2("3.4. Giai đoạn 2: CNN 2.5D với attention riêng từng bệnh")
-    p("Đặc trưng của DINOv2 học từ ảnh thường nên không nhạy với tổn thương nhỏ trên MRI; giai đoạn 1 dừng ở mức "
-      f"AUC khoảng {f(D['seed']['gop'], 2)}. Giai đoạn 2 huấn luyện toàn bộ mạng tích chập (CNN) trên chính ảnh MRI "
-      "({h:kientruc}). Backbone là EfficientNet-B3 {r:effnet} và EfficientNetV2-B2 {r:effv2}, khởi tạo từ trọng số "
-      "ImageNet qua thư viện timm {r:timm}.")
-    K.append(("hinh", "kientruc", H["kien_truc"], 14.5, "Kiến trúc CNN 2.5D với attention riêng từng bệnh"))
-    p("Ý tưởng 2.5D: ghép ba lát liền kề thành ba kênh màu của một ảnh, nên CNN hai chiều vẫn thấy được một phần "
-      "chiều sâu mà chi phí chỉ như xử lý ảnh 2D. Gọi một ca có K cửa sổ (khi huấn luyện K = 3 × 8 = 24, khi suy luận "
-      "mỗi lát làm tâm một cửa sổ nên K = 3 × 24 = 72). Cửa sổ thứ k là ảnh ba kênh xₖ ∈ ℝ³ˣ²⁵⁶ˣ²⁵⁶ thuộc mặt phẳng "
-      "p(k). Backbone E biến nó thành một vector, cộng thêm vector nhúng học được của mặt phẳng rồi chuẩn hoá:")
-    ct("fₖ = LayerNorm( E(xₖ) + e_p(k) ),   fₖ ∈ ℝᵈ", "3.1")
-    p("với d = 1.536 (EfficientNet-B3) hoặc 1.408 (EfficientNetV2-B2). Một mạng nhỏ hai lớp cho điểm chú ý của mọi "
-      "bệnh cùng lúc, rồi softmax được lấy theo chiều cửa sổ, riêng cho từng bệnh l:")
-    ct("sₖ = U · tanh( W fₖ + b ) + c,   sₖ ∈ ℝ¹²,   W ∈ ℝ²⁵⁶ˣᵈ", "3.2")
-    ct("aₖ,ₗ = exp(sₖ,ₗ) / Σⱼ exp(sⱼ,ₗ)", "3.3")
-    ct("gₗ = Σₖ aₖ,ₗ · fₖ,    zₗ = wₗ · gₗ + bₗ,    pₗ = σ(zₗ)", "3.4")
-    p("Cửa sổ của mặt phẳng bị thiếu nhận điểm −∞ trước softmax nên có trọng số 0. Điểm khác với attention pooling "
-      "gốc {r:ilse} là mỗi bệnh có một cột trọng số aₖ,ₗ và một vector gₗ riêng; logit zₗ của bệnh l chỉ phụ thuộc "
-      "gₗ, nên lát quan trọng của bệnh phổ biến không lấn lát quan trọng của bệnh hiếm. Hàm mất mát là binary "
-      "cross-entropy trên nhãn mềm yₗ ∈ [0, 1] (nhãn LLM chia 100), lấy trung bình trên 12 bệnh:")
-    ct("ℒ = −(1/12) Σₗ [ yₗ log pₗ + (1 − yₗ) log(1 − pₗ) ]", "3.5")
-    p("Trọng số aₖ,ₗ còn cho biết cửa sổ nào được dùng để kết luận bệnh nào; web demo và mục 5.6 dùng nó để chỉ ra "
-      "lát cắt mô hình chú ý.")
-    h2("3.5. Đánh giá và gộp mô hình")
-    h3("3.5.1. Macro AUC")
-    p("AUC của một bệnh là xác suất một ca dương tính ngẫu nhiên được mô hình xếp điểm cao hơn một ca âm tính ngẫu "
-      "nhiên {r:hanley}; 0,5 là đoán mò, 1,0 là xếp hạng hoàn hảo. Macro AUC là trung bình AUC của 12 bệnh. AUC không "
-      "phụ thuộc ngưỡng và không đổi khi tỷ lệ bệnh thay đổi, trong khi độ chính xác (accuracy) của một mô hình "
-      "luôn đoán \"không bệnh\" đã khá cao chỉ vì đa số ô là âm tính.")
-    h3("3.5.2. Khoảng tin cậy bootstrap")
-    p(f"Với {du['n_gold']} ca, một con số AUC đơn lẻ dao động nhiều. Mọi kết quả đều kèm khoảng tin cậy 95% bằng "
-      "bootstrap {r:efron}: lấy mẫu lại có hoàn lại 58 ca (1.000 lần ở giai đoạn 1, 2.000 lần ở giai đoạn 2), tính "
-      "macro AUC mỗi lần, lấy phân vị 2,5% và 97,5%; mẫu nào làm một bệnh mất hết ca dương hoặc ca âm thì bị lấy lại. "
-      "Khi so hai mô hình, dùng bootstrap bắt cặp: cùng một mẫu ca cho cả hai, tính hiệu số. Nếu khoảng tin cậy của "
-      "hiệu số không chứa 0 thì chênh lệch được coi là có thật.")
-    h3("3.5.3. Gộp theo hạng")
-    p("Các mô hình huấn luyện riêng nên thang xác suất không cùng gốc; lấy trung bình xác suất sẽ để mô hình \"tự tin\" "
-      "hơn lấn át. Vì AUC chỉ quan tâm thứ hạng, nhóm gộp theo hạng: với từng bệnh, xếp hạng các ca theo xác suất của "
-      "từng mô hình rồi lấy trung bình hạng, trọng số bằng nhau. Cách này cần cả một tập ca nên chỉ dùng khi chấm; web "
-      "demo nhận từng ca nên lấy trung bình xác suất (mục 4.5).")
-    h3("3.5.4. Chốt trước khi chấm")
-    p("Giai đoạn 1 cho thấy (mục 5.2) con số sẽ lạc quan nếu các lựa chọn được quyết định "
-      "dựa trên điểm của chính tập chấm. Vì vậy ở giai đoạn 2, số epoch, cách gộp và danh sách mô hình cuối đều được ghi vào "
-      "file và commit lên GitHub trước khi có kết quả; điểm được báo cáo đúng như số đo, kể cả khi thấp hơn mong đợi.")
-
-    # ------------------------------------------------ chuong 4
-    h1("CHƯƠNG 4. XÂY DỰNG VÀ TRIỂN KHAI HỆ THỐNG")
-    h2("4.1. Môi trường và công cụ")
-    p("Hệ thống viết bằng Python 3.12, quản lý thư viện bằng uv. Mô hình dùng PyTorch {r:pytorch} và timm; đọc DICOM "
-      "bằng pydicom {r:pydicom}; tính AUC bằng scikit-learn {r:sklearn}; web demo dùng FastAPI {r:fastapi}. Phần giai "
-      "đoạn 1 và đánh giá chạy trên laptop RTX 4060 8 GB; phần trích đặc trưng và huấn luyện CNN chạy trên notebook "
-      "GPU đám mây miễn phí với 2 GPU T4. Mã nguồn chia thành các script đánh số theo thứ tự chạy, mọi số liệu trong báo cáo được "
-      "tính lại từ file kết quả.")
-    h2("4.2. Tiền xử lý dữ liệu")
-    p("Một ca đi qua bảy bước dưới đây để từ file DICOM thô thành khối ảnh đầu vào của mô hình ({h:tienxuly}). Toàn bộ "
-      "bước này chạy một lần trên GPU đám mây và lưu bộ nhớ đệm; web demo gọi lại đúng hàm đọc ảnh lúc huấn luyện "
-      "để tránh lệch xử lý giữa hai nơi.")
-    ul(f"**Lập bảng ca và chia tập.** Bảng ca gồm {so(du['n_study'])} ca và {so(du['n_series'])} series. Tập được chia "
-       "theo ca, không theo series: khi thử chia theo series, 100% ca kiểm tra có series nằm bên tập huấn luyện.",
-       "**Chặn rò rỉ qua nhãn yếu.** Một ca ngoài tập chấm có báo cáo trùng từng ký tự với một ca có nhãn bác sĩ, nên "
-       "nhãn yếu của nó mang luôn đáp án. Ca này bị loại khỏi tập huấn luyện ở cả hai giai đoạn.",
-       f"**Chọn series.** Mỗi mặt phẳng chọn một series nhạy dịch theo cờ trong train_series.csv (ưu tiên chuỗi xung "
-       f"PD hoặc T2 xoá mỡ), vì dịch và phù tuỷ xương hiện rõ trên các chuỗi này; {nk['chon_series']}% số ca có đủ "
-       "series phù hợp ở cả ba mặt phẳng. Nếu series được chọn đọc lỗi, chương trình lùi sang series kế tiếp của "
-       "cùng mặt phẳng.",
-       "**Đọc và sắp lát.** Các file DICOM của series được đọc bằng pydicom và sắp theo số thứ tự lát "
+      "nào, nhóm tự gán lại nhãn cho cả 4.407 báo cáo bằng Gemini Flash với prompt tự viết để kiểm chứng (mục "
+      "{m:tugan}, {m:nguonnhan}). Nhãn mềm giữ lại mức độ chắc chắn của báo cáo: câu \"có thể có rách\" cho khoảng "
+      "0,5 thay vì bị ép thành 0 hoặc 1.")
+    h3("Chia tập dữ liệu", "chiatap")
+    r0 = NK[0]
+    p(f"{{h:chiatap}} vẽ cách chia tập ở giai đoạn 2. {du['n_gold']} ca có nhãn bác sĩ chỉ dùng để chấm. Trong "
+      f"{so(n_khong)} ca còn lại, {r0['n_bo_trung_bao_cao']} ca có báo cáo trùng từng ký tự (sau chuẩn hoá) với một "
+      "ca có nhãn bác sĩ nên nhãn yếu của nó mang luôn đáp án; ca này bị loại {r:kaufman}. Số còn lại được chia ngẫu "
+      f"nhiên theo ca: {so(r0['n_train'])} ca để huấn luyện và {r0['n_val']} ca "
+      f"({pt(ch['VAL_FRAC'], 0)}) để theo dõi. Tập theo dõi cũng chỉ có nhãn LLM, nên mọi lựa chọn lúc huấn luyện "
+      f"đều không nhìn ca bác sĩ. Không ca nào bị loại vì không đọc được ảnh ({r0['n_bo_khong_anh']} ca).")
+    K.append(("hinh", "chiatap", H["chia_tap"], 15.0, "Chia tập dữ liệu ở giai đoạn 2"))
+    p("Tập được chia theo ca, không theo series: khi thử chia theo series, 100% ca kiểm tra có series nằm bên tập "
+      "huấn luyện, tức mô hình đã thấy chính ca đó. Ở giai đoạn 1, 58 ca bác sĩ được chia 5 fold theo ca để kiểm định "
+      "chéo, và báo cáo trùng cũng được gộp vào cùng một nhóm khi chia.")
+    h3("Xử lý ảnh", "xlanh")
+    lo_vd = [int(v) for v in np.round(np.linspace(0, 49, int(ch["DEPTH"])))]
+    lo_vd2 = [int(v) for v in np.round(np.linspace(0, 22, int(ch["DEPTH"])))]
+    lap2 = int(ch["DEPTH"]) - len(set(lo_vd2))
+    p("Một ca đi qua các bước dưới đây để từ file DICOM thô thành khối ảnh đầu vào của mô hình ({h:tienxuly}). "
+      "Toàn bộ bước này chạy một lần trên GPU đám mây và lưu bộ nhớ đệm; web demo gọi lại đúng hàm đọc ảnh lúc huấn "
+      "luyện để tránh lệch xử lý giữa hai nơi.")
+    ul(f"**Chọn series.** Mỗi mặt phẳng chọn một series, ưu tiên series có cờ Fluid_Sensitive = 1 trong "
+       f"train_series.csv, vì dịch và phù tuỷ xương hiện rõ trên chuỗi nhạy dịch. Theo bảng này, "
+       f"{pt(T['du_3_mp'])} số ca có series ở cả ba mặt phẳng và {pt(T['nhay_3_mp'])} số ca có series nhạy dịch ở "
+       f"cả ba (Sagittal {pt(T['nhay_tung_mp']['Sagittal'])}, Coronal {pt(T['nhay_tung_mp']['Coronal'])}, Axial "
+       f"{pt(T['nhay_tung_mp']['Axial'])}); mặt phẳng không có series nhạy dịch thì lấy series khác của mặt phẳng "
+       "đó. Nếu series được chọn đọc lỗi, chương trình lùi sang series kế tiếp của cùng mặt phẳng. Khi chạy web, "
+       "ca tải lên không có bảng này, nên series nhạy dịch được đoán từ mô tả series trong header (mục {m:kientrucweb}).",
+       "**Đọc và sắp lát.** Các file DICOM của series được đọc bằng pydicom {r:pydicom} và sắp theo số thứ tự lát "
        "(InstanceNumber) ghi trong header, không theo tên file.",
-       "**Chuẩn hoá cường độ.** Cường độ được cắt theo phân vị 1 và 99 tính trên toàn bộ điểm ảnh của cả series rồi "
-       "đưa về khoảng 0–1 ({h:tienxuly}b). Tính theo cả series chứ không theo từng lát để giữ độ sáng tương đối giữa "
-       "các lát; tính trước khi đổi kích thước vì phép nội suy tạo ra giá trị mới ở biên và làm lệch phân vị.",
-       "**Lấy mẫu lát và đổi kích thước.** Lấy 24 lát cách đều theo chiều sâu ({h:tienxuly}e), đổi mỗi lát về "
-       "256 × 256 bằng nội suy song tuyến, lưu dạng uint8. Mỗi ca thành một khối 3 × 24 × 256 × 256 kèm cờ cho "
-       "biết mặt phẳng nào có mặt.",
-       "**Cửa sổ 2.5D.** Khi đưa vào CNN, ba lát liền kề được ghép thành ba kênh màu của một ảnh "
-       "({h:tienxuly}d); phần màu trên ảnh ghép là chỗ ba lát khác nhau, tức thông tin về chiều sâu.")
+       "**Chuẩn hoá cường độ.** Gọi I là giá trị một điểm ảnh, q₁ và q₉₉ là phân vị 1% và 99% của mọi điểm ảnh "
+       "trong cả series. Giá trị mới được tính theo công thức (2.6), rồi nhân 255 và lưu dạng số nguyên 8 bit "
+       "({h:tienxuly}b).")
+    ct("I′ = min( 1, max( 0, (I − q₁) / (q₉₉ − q₁) ) )", "2.6")
+    p("Ví dụ, nếu một series có q₁ = 20 và q₉₉ = 820 thì điểm ảnh 420 thành 0,5; mọi điểm dưới 20 thành 0 và mọi "
+      "điểm trên 820 thành 1. Phân vị được tính trên cả series chứ không theo từng lát để giữ độ sáng tương đối giữa "
+      "các lát, và tính trước khi đổi kích thước vì phép nội suy tạo ra giá trị mới ở biên làm lệch phân vị. Cắt ở "
+      "phân vị thay vì ở giá trị nhỏ nhất, lớn nhất giúp vài điểm ảnh quá sáng (nhiễu, kim loại) không kéo cả ảnh tối "
+      "đi. Đây là cách chuẩn hoá đơn giản hơn phương pháp học biểu đồ cường độ của Nyúl và Udupa {r:nyul}, vì mỗi "
+      "series được chuẩn hoá độc lập, không cần tập tham chiếu.")
+    ul(f"**Lấy mẫu lát.** Mỗi mặt phẳng giữ đúng {ch['DEPTH']} lát cách đều theo chiều sâu: chỉ số lát là "
+       f"round(linspace(0, n − 1, {ch['DEPTH']})) với n là số lát gốc ({{h:tienxuly}}e). Series 50 lát giữ các lát "
+       f"{', '.join(map(str, lo_vd[:4]))}, …, {lo_vd[-1]} (bỏ bớt 26 lát); series 23 lát thì lặp lại "
+       f"{lap2} lát để đủ {ch['DEPTH']}. Số {ch['DEPTH']} gần trung vị số lát mỗi series "
+       f"({int(np.median(lat))}), nên phần lớn series mất ít lát.",
+       f"**Đổi kích thước.** Mỗi lát được đổi về {ch['SIZE']} × {ch['SIZE']} bằng nội suy song tuyến. Mỗi ca thành "
+       f"một khối 3 × {ch['DEPTH']} × {ch['SIZE']} × {ch['SIZE']} số nguyên 8 bit kèm cờ cho biết mặt phẳng nào có "
+       "mặt; cờ này tạo mặt nạ −∞ ở công thức (2.3).",
+       "**Cửa sổ 2.5D.** Khi đưa vào CNN, ba lát liền kề được ghép thành ba kênh màu của một ảnh ({h:tienxuly}d). "
+       "Lát đầu và lát cuối không có lát bên cạnh nên lát biên được lặp lại: cửa sổ quanh lát 0 là (0, 0, 1). Phần "
+       "màu trên ảnh ghép là chỗ ba lát khác nhau, tức thông tin về chiều sâu.")
     K.append(("hinh", "tienxuly", H["tien_xu_ly"], 15.5, "Các bước tiền xử lý trên series Sagittal của ca mẫu"))
-    h2("4.3. Huấn luyện CNN 2.5D trên GPU đám mây")
-    p(f"Mỗi mô hình được huấn luyện trên nhãn LLM của {so(cn['mo_hinh'][0]['n_train'])} ca; {nk['n_val_llm']} ca nhãn "
-      "LLM khác được giữ lại để theo dõi, không dùng ca nào có nhãn bác sĩ. Cấu hình chính nằm trong {b:cauhinh}.")
-    K.append(("bang", "cauhinh", "Cấu hình huấn luyện CNN 2.5D", ["Tham số", "Giá trị"], [
-        ["Backbone", "EfficientNet-B3, EfficientNetV2-B2 (pretrained ImageNet)"],
-        ["Số tham số", "11,1 triệu (B3), 9,1 triệu (V2-B2); phần nhúng mặt phẳng, attention và 12 đầu ra chiếm khoảng 4%"],
-        ["Đầu vào mỗi ca", "3 mặt phẳng × 24 lát × 256 × 256; cửa sổ 3 lát"],
-        ["Cửa sổ mỗi mặt phẳng khi huấn luyện", "8, lấy ngẫu nhiên trải đều theo chiều sâu"],
-        ["Batch", "4 ca, cộng dồn gradient 2 bước (hiệu dụng 8 ca)"],
-        ["Bộ tối ưu", "AdamW {r:adamw}; lr 2·10⁻⁴ (backbone), 10⁻³ (head); weight decay 10⁻²"],
-        ["Lịch learning rate", "Khởi động 0,5 epoch, sau đó cosine"],
-        ["Số epoch", "12, cố định từ trước"],
-        ["Trọng số dùng để chấm", "EMA (hệ số 0,999) ở epoch cuối"],
-        ["Độ chính xác số", "Tự động fp16 (autocast) + GradScaler"],
-    ], [6.0, 10.0]))
-    p("Danh sách 6 mô hình của bản cuối được chốt trước ({b:sauModel}). Hai lần chạy EfficientNet-B3 gặp lỗi kỹ "
+    h3("Tăng cường dữ liệu", "tangcuong")
+    kiem_nguon("scripts/81_kaggle_train_25d.py", ["(2 * math.pi * 10 / 180)", "1 / (0.9 + 0.2 * torch.rand",
+                                                   "- 0.5) * 0.12", "* 0.4)", "0.85 + 0.3 * torch.rand",
+                                                   "- 0.5) * 0.1\n"])
+    p("Khi huấn luyện, mỗi cặp (ca, mặt phẳng) nhận một phép biến đổi ngẫu nhiên, dùng chung cho mọi cửa sổ của "
+      "mặt phẳng đó để các lát vẫn thẳng hàng với nhau {r:shorten}: xoay trong khoảng ±10°, co giãn 0,9–1,1 lần, "
+      "dịch tối đa ±6% cạnh ảnh, đổi gamma (số mũ từ e⁻⁰·² đến e⁰·²), độ tương phản 0,85–1,15 lần và độ sáng ±0,05. "
+      "Nhóm không lật ảnh trái – phải, vì lật sẽ đổi bên trong và bên ngoài của khớp gối, biến sụn chêm trong thành "
+      "sụn chêm ngoài trong khi nhãn giữ nguyên. Biên độ các phép biến đổi được chọn theo kinh nghiệm để ảnh vẫn "
+      "trông như ảnh MRI thật; nhóm chưa thử biên độ khác.")
+    h3("Thống kê sau tiền xử lý", "thongke")
+    p("{b:sauxuly} tóm tắt dữ liệu sau các bước trên.")
+    K.append(("bang", "sauxuly", "Dữ liệu sau tiền xử lý", ["Mục", "Giá trị", "Nguồn số"], [
+        ["Số ca", so(du["n_study"]), "train.csv"],
+        ["Ca có series ở cả ba mặt phẳng", pt(T["du_3_mp"]), "train_series.csv"],
+        ["Ca có series nhạy dịch ở cả ba mặt phẳng", pt(T["nhay_3_mp"]), "train_series.csv"],
+        ["Khối ảnh mỗi ca", f"3 × {ch['DEPTH']} × {ch['SIZE']} × {ch['SIZE']}, số nguyên 8 bit", "nhật ký huấn luyện"],
+        ["Bộ nhớ đệm ảnh đã xử lý", f"{nk['cache_gb']} GB, {so(du['n_study'])} file nén", "ghi chú notebook"],
+        ["Ca huấn luyện / theo dõi / chấm", f"{so(r0['n_train'])} / {r0['n_val']} / {r0['n_gold']}", "nhật ký huấn luyện"],
+        ["Ca loại vì trùng báo cáo / vì lỗi ảnh", f"{r0['n_bo_trung_bao_cao']} / {r0['n_bo_khong_anh']}", "nhật ký huấn luyện"],
+    ], [6.6, 5.4, 4.0]))
+
+    # ------------------------------------------------ 2.4 huan luyen
+    h2("Huấn luyện mô hình và lựa chọn tham số", "huanluyen")
+    p("Mục này liệt kê tham số huấn luyện của hai giai đoạn kèm ý nghĩa và lý do chọn, rồi mô tả cách nhóm tự gán "
+      "nhãn bằng Gemini Flash để kiểm chứng bộ nhãn công khai.")
+    h3("Tham số giai đoạn 1", "thamso1")
+    kiem_nguon("scripts/48_do_theo_epoch.py", ['"--lr", type=float, default=1e-3', "weight_decay=1e-4",
+                                               "batch_size=4", "EPOCH_CHOT = 9"])
+    kiem_nguon("src/rsna_knee/head.py", ["hidden: int = 128", "dropout: float = 0.2"])
+    kd = D["khong_gold"]
+    p("{b:thamso1} liệt kê tham số của các head giai đoạn 1. Các head nhỏ và đặc trưng đã tính sẵn, nên một lần "
+      "huấn luyện chỉ mất vài phút trên laptop.")
+    K.append(("bang", "thamso1", "Tham số huấn luyện head giai đoạn 1", ["Tham số", "Giá trị", "Ý nghĩa, lý do chọn"], [
+        ["Bộ trích đặc trưng", "DINOv2 ViT-S/14 ở 224 px (384 chiều), ViT-B/14 ở 336 px (768 chiều), đóng băng",
+         "Hai cỡ để so; trích một lần, không huấn luyện lại {r:dinov2}"],
+        ["Head", "LayerNorm, attention riêng từng bệnh (lớp ẩn 128), dropout 0,2",
+         "Theo kinh nghiệm, chưa thử giá trị khác"],
+        ["Bộ tối ưu", "AdamW, learning rate 10⁻³, weight decay 10⁻⁴, batch 4 ca",
+         "Theo kinh nghiệm, chưa thử giá trị khác"],
+        ["Số epoch", f"{ce['epoch_chot']} (chốt)",
+         f"Đỉnh AUC trên 10% ca nhãn LLM (epoch {kd['dinh']}/{len(kd['auc'])}), không nhìn ca bác sĩ"],
+        ["Kiểm định", "5 fold chia theo ca trên 58 ca bác sĩ", "Mỗi ca được chấm một lần, ngoài fold"],
+        ["Số head, seed", f"5 head × {D['seed']['n']} seed ({', '.join(str(m['seed']) for m in D['seed']['moi_seed'])})",
+         f"Độ lệch chuẩn giữa seed {f(D['seed']['do_lech'], 3)}; gộp để giảm dao động"],
+    ], [3.0, 7.0, 6.0]))
+    h3("Tham số giai đoạn 2", "thamso2")
+    p(f"Mỗi mô hình giai đoạn 2 được huấn luyện trên nhãn LLM của {so(r0['n_train'])} ca. {{b:thamso2}} liệt kê tham "
+      "số, lấy từ cấu hình ghi trong nhật ký của cả 6 lần chạy (6 lần dùng chung một cấu hình, chỉ khác backbone, "
+      "seed và bộ nhãn). Cột cuối ghi lý do chọn; chỗ nào chọn theo kinh nghiệm hoặc theo giới hạn GPU thì ghi rõ "
+      "là chưa thử giá trị khác.")
+    kiem_nguon("scripts/81_kaggle_train_25d.py", ["B3: 4 ca = 11 GB VRAM tren T4 16 GB"])
+    ema = [r["epoch"][-1]["gold_ema"] - r["epoch"][-1]["gold_tho"] for r in NK]
+    gio = {bb: [r["gio"] for r in NK if r["backbone"] == bb] for bb in TEN_MH}
+    K.append(("bang", "thamso2", "Tham số huấn luyện CNN 2.5D (giai đoạn 2)",
+              ["Tham số", "Giá trị", "Ý nghĩa", "Lý do chọn"], [
+        ["Backbone", "EfficientNet-B3, EfficientNetV2-B2, trọng số ImageNet {r:imagenet}",
+         "Mạng trích đặc trưng mỗi cửa sổ", "Hai họ khác nhau để gộp; vừa bộ nhớ T4; chưa thử backbone khác"],
+        ["Kích thước ảnh", f"{ch['SIZE']} × {ch['SIZE']}", "Cạnh mỗi lát sau đổi kích thước",
+         "Giới hạn bộ nhớ và dung lượng bộ nhớ đệm; chưa thử giá trị khác"],
+        ["Số lát mỗi mặt phẳng", str(ch["DEPTH"]), "Số lát giữ lại sau lấy mẫu",
+         f"Gần trung vị số lát ({int(np.median(lat))}); chưa thử giá trị khác"],
+        ["Cửa sổ mỗi mặt phẳng khi huấn luyện", str(ch["T_TRAIN"]),
+         "Chia chiều sâu thành 8 đoạn, mỗi đoạn lấy ngẫu nhiên một lát làm tâm",
+         "Giảm bộ nhớ so với 24 cửa sổ; khi suy luận vẫn dùng đủ 24; chưa thử giá trị khác"],
+        ["Batch", f"{ch['BS']} ca, cộng dồn gradient {ch['ACCUM']} bước (hiệu dụng {ch['BS'] * ch['ACCUM']} ca)",
+         "Số ca mỗi lần cập nhật trọng số", "4 ca EfficientNet-B3 dùng khoảng 11 GB trên T4 16 GB (giới hạn GPU)"],
+        ["Bộ tối ưu", f"AdamW {{r:adamw}}; learning rate {f(ch['LR_ENC'] * 1e4, 0)}·10⁻⁴ (backbone), "
+         f"{f(ch['LR_HEAD'] * 1e3, 0)}·10⁻³ (head); weight decay {f(ch['WD'] * 1e2, 0)}·10⁻²",
+         "Biến thể của Adam {r:adam} tách weight decay khỏi gradient",
+         "Backbone đã tiền huấn luyện nên học chậm hơn head khởi tạo ngẫu nhiên; giá trị theo kinh nghiệm, chưa thử giá trị khác"],
+        ["Lịch learning rate", f"Khởi động tuyến tính {f(ch['WARMUP'], 1)} epoch, sau đó giảm theo cosine {{r:sgdr}}",
+         "Tăng dần rồi giảm mượt về 0", "Theo kinh nghiệm; chưa thử lịch khác"],
+        ["Số epoch", f"{ch['EPOCHS']}, cố định từ trước", "Số lượt qua toàn bộ tập huấn luyện",
+         f"Vừa giới hạn 12 giờ của GPU đám mây ({f(min(gio['efficientnet_b3']), 1)}–{f(max(gio['efficientnet_b3']), 1)} "
+         "giờ cho B3); đường AUC theo dõi phẳng dần ở các epoch cuối (mục {m:quatrinh})"],
+        ["Trọng số dùng để chấm", f"EMA hệ số {f(ch['EMA_DECAY'], 3)} ở epoch cuối",
+         "Trung bình trượt của trọng số qua các bước {r:polyak}",
+         f"Chọn trước theo kinh nghiệm; số ghi lại sau: EMA hơn trọng số thô {f(min(ema), 3)}–{f(max(ema), 3)} AUC ở epoch 12"],
+        ["Độ chính xác số", "fp16 tự động (autocast) + GradScaler", "Tính phần lớn phép nhân ở 16 bit {r:mixed}",
+         "Giảm bộ nhớ và tăng tốc trên T4"],
+        ["Tăng cường dữ liệu", "Xoay ±10°, co giãn 0,9–1,1, dịch ±6%, gamma, tương phản, độ sáng; không lật",
+         "Tạo biến thể ảnh huấn luyện", "Không lật vì đổi bên trong / ngoài; biên độ theo kinh nghiệm (mục {m:tangcuong})"],
+        ["Tập theo dõi", f"{pt(ch['VAL_FRAC'], 0)} ca nhãn LLM ({r0['n_val']} ca)",
+         "Theo dõi AUC mỗi epoch, không dùng ca bác sĩ", "Giữ phần lớn ca cho huấn luyện; chưa thử tỷ lệ khác"],
+        ["Seed", ", ".join(sorted({str(r["seed_mh"]) for r in NK}, key=int)), "Khởi tạo đầu ra và thứ tự dữ liệu",
+         "Khác seed để các mô hình gộp không giống hệt nhau"],
+    ], [3.0, 4.4, 3.8, 4.8]))
+    p("Ở hai lần chạy đầu, quá trình huấn luyện rất chậm (khoảng 10 giây mỗi bước) và bị hệ thống buộc dừng (Killed). "
+      f"Nhóm viết một notebook chẩn đoán riêng và đo được rằng nn.DataParallel trên 2 GPU T4 mất {nk['dp_giay']} giây "
+      f"mỗi bước, so với {nk['mot_gpu_giay']} giây khi chạy một GPU; chính tài liệu PyTorch cũng khuyên không dùng "
+      "lớp này cho huấn luyện nhiều GPU {r:dataparallel}. Bản cuối cho mỗi GPU huấn luyện một mô hình độc lập trong "
+      f"tiến trình riêng; hai mô hình xong trong {nk['gio_kaggle']} giờ.")
+    p("Danh sách 6 mô hình của bản cuối được chốt trước (mục {m:quatrinh}). Hai lần chạy EfficientNet-B3 gặp lỗi kỹ "
       "thuật (dự đoán ra NaN sau epoch 1, nhiều khả năng do tràn số fp16) và được chạy lại đúng cấu hình cũ; sự cố "
       "được ghi vào file chốt trước khi xem điểm của mô hình bị lỗi.")
-    ten_mh = lambda s: s.replace("tf_efficientnetv2_b2", "EfficientNetV2-B2").replace("efficientnet_b3", "EfficientNet-B3")
-    rows = []
-    for m in D["cuoi_day"]["danh_sach"]:
-        bb, seed = m["mo_hinh"].rsplit("_s", 1)
-        rows.append([str(m["so"]), ten_mh(bb), seed, "LLM công khai" if m["nhan"] == "cong_khai" else "LLM tự gán",
-                     f(tm[m["so"]]["auc"])])
-    K.append(("bang", "sauModel", "Sáu mô hình CNN 2.5D trong bản cuối (mỗi mô hình lấy trọng số EMA ở epoch 12)",
-              ["#", "Backbone", "Seed", "Nhãn huấn luyện", "AUC riêng"], rows, [1.0, 5.0, 2.0, 4.5, 3.0]))
-    p(f"Ở hai lần chạy đầu, quá trình huấn luyện rất chậm (khoảng 10 giây mỗi bước) và bị hệ thống buộc dừng (Killed). "
-      f"Nhóm "
-      f"viết một notebook chẩn đoán riêng và đo được rằng nn.DataParallel trên 2 GPU T4 mất {nk['dp_giay']} giây mỗi "
-      f"bước, so với {nk['mot_gpu_giay']} giây khi chạy một GPU. Bản cuối cho mỗi GPU huấn luyện một mô hình độc lập "
-      f"trong tiến trình riêng; hai mô hình xong trong {nk['gio_kaggle']} giờ.")
-    h2("4.4. Tự gán nhãn bằng Gemini Flash")
-    p("Để có bộ nhãn của riêng mình và kiểm tra bộ nhãn công khai, nhóm viết một prompt đặt "
-      "LLM vào vai bác sĩ chẩn đoán hình ảnh cơ xương khớp, định nghĩa từng bệnh và quy định thang điểm 0–100: dấu "
-      "hiệu được khẳng định cho khoảng 95, được khẳng định là không có hoặc bình thường khoảng 3, không được nhắc tới "
-      "khoảng 8, viết nước đôi (\"có thể\", \"không loại trừ\") khoảng 50, \"nhiều khả năng\" khoảng 75. Một số "
-      "trường hợp ranh giới có điểm riêng, ví dụ thoái hoá dạng nhầy của dây chằng mà không rách khoảng 30, tín hiệu "
-      "thoái hoá trong sụn chêm mà không rách khoảng 25. Prompt cũng dặn chỉ chấm theo chữ trong báo cáo, không suy "
-      "từ việc các bệnh hay đi kèm nhau.")
+    h3("Tự gán nhãn bằng Gemini Flash", "tugan")
+    p("Để có bộ nhãn của riêng mình và kiểm tra bộ nhãn công khai, nhóm viết một prompt đặt LLM vào vai bác sĩ chẩn "
+      "đoán hình ảnh cơ xương khớp, định nghĩa từng bệnh và quy định thang điểm 0–100: dấu hiệu được khẳng định cho "
+      "khoảng 95, được khẳng định là không có hoặc bình thường khoảng 3, không được nhắc tới khoảng 8, viết nước đôi "
+      "(\"có thể\", \"không loại trừ\") khoảng 50, \"nhiều khả năng\" khoảng 75. Một số trường hợp ranh giới có điểm "
+      "riêng, ví dụ thoái hoá dạng nhầy của dây chằng mà không rách khoảng 30, tín hiệu thoái hoá trong sụn chêm mà "
+      "không rách khoảng 25. Prompt cũng dặn chỉ chấm theo chữ trong báo cáo, không suy từ việc các bệnh hay đi kèm "
+      "nhau.")
     p("LLM phải trả về đúng một đối tượng JSON, mỗi báo cáo 12 số nguyên theo thứ tự cố định; điểm chia 100 thành "
       "nhãn mềm. Báo cáo được gửi theo lô 25 báo cáo, chạy song song 4 lô. Lô nào trả sai định dạng (thiếu khoá, "
       "sai số cột, số ngoài 0–100) được gửi lại, tối đa 3 lần, và kết quả từng lô được lưu để chạy tiếp khi bị "
       "ngắt. LLM chỉ thấy văn bản báo cáo, không thấy mã ca hay nhãn bác sĩ; ca có nhãn bác sĩ nằm lẫn trong cùng lô "
       "với các ca khác, và prompt được chốt trước khi so với bác sĩ.")
-    h2("4.5. Web demo")
-    h3("4.5.1. Kiến trúc")
-    p("Web demo gồm ba lớp ({h:webkt}). Lớp giao diện là một trang HTML tĩnh chạy trên trình duyệt. Lớp máy chủ là "
-      "ứng dụng FastAPI {r:fastapi} chỉ nghe tại địa chỉ 127.0.0.1:8790, nên máy khác trong mạng không gọi được. Lớp "
-      "suy luận nạp sẵn 5 mô hình CNN lên GPU khi khởi động và làm ba việc: gom file theo series và xác định mặt "
-      "phẳng, đọc và chuẩn hoá ca, chạy mô hình rồi đóng gói kết quả. Bước đọc và chuẩn hoá gọi lại đúng hàm tiền xử "
-      "lý của notebook huấn luyện (nạp trực tiếp từ file mã, không chép lại), để ảnh vào mô hình lúc demo giống hệt "
-      "lúc huấn luyện.")
-    K.append(("hinh", "webkt", H["web_kien_truc"], 14.0, "Kiến trúc ba lớp của web demo"))
-    p("Ca tải lên không có bảng train_series.csv như lúc huấn luyện, nên lớp suy luận tự suy ra hai thông tin từ "
-      "header DICOM. Mặt phẳng được tính từ trường ImageOrientationPatient: tích có hướng của hai vectơ hướng hàng và "
-      "cột cho pháp tuyến của lát, trục có thành phần lớn nhất là mặt phẳng. Series nhạy dịch được đoán từ mô tả "
-      "series (chứa T2, PD, STIR, FS, SPAIR… thì cộng điểm, chứa T1 thì trừ điểm) và xếp lên trước. Thiếu mặt phẳng "
-      "nào thì trang hiện cảnh báo, mô hình vẫn chạy với các mặt phẳng còn lại. File tải lên nằm trong thư mục tạm "
-      "và bị xoá ngay khi xử lý xong, kể cả khi có lỗi.")
-    h3("4.5.2. Luồng một lượt dự đoán và API")
-    p("{h:webtt} vẽ một lượt dự đoán. Máy chủ chạy lần lượt 5 mô hình trên cùng một khối ảnh, lấy sigmoid của logit "
-      "rồi lấy trung bình xác suất của 5 mô hình; trọng số chú ý cũng được lấy trung bình. Gộp theo hạng như khi chấm "
-      "(mục 3.5.3) không dùng được ở đây vì chỉ có một ca. Kết quả gửi về gồm cả các lát sau chuẩn hoá (ảnh JPEG mã "
-      f"hoá base64), nên người xem thấy đúng ảnh mô hình đã nhận. Trên RTX 4060, phần chạy 5 mô hình mất khoảng "
-      f"{nk['web_giay']} giây mỗi ca. {{b:api}} liệt kê ba địa chỉ của máy chủ.")
-    K.append(("hinh", "webtt", H["web_tuan_tu"], 15.0, "Trình tự xử lý một lượt dự đoán"))
-    K.append(("bang", "api", "Các API của máy chủ web demo", ["Phương thức, đường dẫn", "Đầu vào", "Đầu ra"], [
-        ["GET /", "Không", "Trang giao diện HTML"],
-        ["GET /api/ca-mau", "Không", "Danh sách 6 ca mẫu: mã, tên, số bệnh và tên bệnh bác sĩ ghi nhận"],
-        ["POST /api/du-doan", "Mã ca mẫu (?mau=), hoặc form nhiều file DICOM hay zip, tối đa 400 MB",
-         ("JSON: 12 bệnh (xác suất trung bình, xác suất từng mô hình, nhãn bác sĩ nếu có, trọng số chú ý 3 × 24, lát "
-          "chính), 3 × 24 lát JPEG, cảnh báo, thời gian suy luận. Lỗi đầu vào trả mã 400 kèm lời giải thích")],
-    ], [3.8, 5.2, 7.0]))
-    h3("4.5.3. Giao diện")
-    p("Người dùng chọn một trong 6 ca mẫu có nhãn bác sĩ hoặc tải lên file DICOM nén zip ({h:web}). Ca mẫu không nằm "
-      "trong tập huấn luyện và được chọn để minh hoạ (những ca mô hình xếp đúng phần lớn bệnh), nên không đại diện "
-      "cho kết quả chung ở chương 5; mục 5.6 phân tích thêm một ca mô hình làm kém. Trang hiển thị 12 xác suất xếp "
-      "giảm dần, so với nhãn bác sĩ nếu có (dấu ✓ đánh dấu bệnh bác sĩ ghi nhận mà mô hình xếp vào nhóm đầu), kèm "
-      "khung xem lát cắt mà mô hình chú ý nhất cho bệnh đang chọn. Web chạy 5 thay vì 6 mô hình vì trọng số của mô "
-      "hình #6 bị ghi đè trên máy chủ đám mây khi chạy lại #5; dự đoán của #6 đã được tải về trước nên vẫn được chấm.")
-    K.append(("hinh", "web", H["web"], 16.0, "Giao diện web demo với một ca mẫu"))
-    h2("4.6. Kiểm thử")
-    p(f"Dự án có {nk['n_test']} kiểm thử tự động (pytest), chạy trong khoảng 20 giây và không cần ảnh thật. Kiểm "
-      "thử tập trung vào loại lỗi \"âm thầm\": chương trình vẫn chạy và cho ra một con số hợp lý, chỉ có con số đó sai. "
-      "Vì vậy phần lớn kiểm thử dựng sẵn một dữ liệu nhỏ mà đáp án biết trước (mảng numpy, file DICOM giả, câu báo cáo "
-      "lấy từ dữ liệu thật) rồi kiểm đúng hành vi dễ hỏng. {b:kiemthu} chia các kiểm thử theo phần của hệ thống.")
-    K.append(("bang", "kiemthu", "Kiểm thử tự động theo phần của hệ thống", ["Phần", "Số kiểm thử", "Lỗi âm thầm được chặn (ví dụ)"], [
-        ["Chia tập, thứ tự ca", "10", "Ca lọt giữa tập huấn luyện và tập chấm; lệch thứ tự ca khiến dự đoán bị chấm bằng nhãn ca khác"],
-        ["Đọc ảnh, tiền xử lý", "27", "Chọn nhầm series T1; cửa sổ 3 lát không liền kề; cắt phân vị sai; bộ nhớ đệm ghi tiếp lệch vị trí"],
-        ["Rút nhãn từ báo cáo", "26", "Câu phủ định hoặc câu \"bình thường\" bị đọc thành dương tính; câu không nhắc tới bị coi là âm tính thay vì chưa rõ"],
-        ["Mô hình", "34", "Pooling quên mặt nạ lát đệm; softmax ra NaN khi ca thiếu cả ba mặt phẳng; logit bệnh này dùng vector của bệnh khác"],
-        ["Đánh giá, gộp", "17", "Bệnh chỉ có một lớp bị bỏ âm thầm khỏi trung bình; nhãn chưa gán bị tính là âm tính; gộp theo hạng lúc suy luận khác lúc chấm"],
-        ["Web demo", "2", "Suy sai mặt phẳng hoặc series nhạy dịch từ header DICOM"],
-        ["**Tổng**", f"**{nk['n_test']}**", ""],
-    ], [3.6, 2.2, 10.2]))
 
-    # ------------------------------------------------ chuong 5
-    h1("CHƯƠNG 5. THỰC NGHIỆM VÀ KẾT QUẢ")
-    h2("5.1. Thiết lập đánh giá")
-    p(f"Mọi con số trong chương này là macro AUC trên {du['n_gold']} ca có nhãn bác sĩ, kèm khoảng tin cậy bootstrap "
+    # ------------------------------------------------ 2.5 thuc nghiem
+    h2("Thực nghiệm và đánh giá kết quả", "thucnghiem")
+    p("Mục này trình bày kết quả theo thứ tự thực hiện: các thí nghiệm giai đoạn 1 và việc đo lại, quá trình huấn "
+      "luyện giai đoạn 2, so sánh hai giai đoạn và ba nguồn nhãn, mô hình cuối, độ nhạy và độ đặc hiệu ở một ngưỡng "
+      "minh hoạ, rồi phân tích một số ca và các lỗi đã gặp.")
+    h3("Thiết lập đánh giá", "thietlap")
+    p(f"Mọi con số trong mục này là macro AUC trên {du['n_gold']} ca có nhãn bác sĩ, kèm khoảng tin cậy bootstrap "
       "95% trong ngoặc vuông. Ở giai đoạn 1, các ca này được chia 5 fold theo ca và điểm là AUC ngoài fold; ở giai "
       "đoạn 2, chúng không bao giờ vào huấn luyện nên điểm là điểm ngoài mẫu trực tiếp.")
-    h2("5.2. Hành trình cải tiến")
+    h3("Hành trình cải tiến và các thí nghiệm giai đoạn 1", "hanhtrinh")
     p("{h:hanhtrinh} tóm tắt các bước. Mỗi bước chỉ đổi một thứ. Dùng cả ba mặt phẳng, thêm nhãn yếu cho "
       f"{so(n_khong)} ca, rồi thay từ điển bằng nhãn LLM đều tăng điểm rõ rệt. Bộ gộp 5 head từng đạt "
-      f"{f(ce['cv_cu_bao_cao'])} theo cách đo cũ, nhưng khi kiểm tra lại cách đo, nhóm tìm ra hai lỗi: (1) lúc đo, mỗi fold chọn epoch "
-      "có AUC cao nhất ngay trên các ca đang chấm; (2) lúc huấn luyện mô hình cuối, nhãn mềm khiến hàm AUC trả NaN nên "
-      "chương trình âm thầm chuyển sang chọn theo loss và huấn luyện tới khoảng epoch 80, trong khi head đạt đỉnh "
-      "quanh epoch 5 rồi giảm dần.")
+      f"{f(ce['cv_cu_bao_cao'])} theo cách đo cũ, nhưng khi kiểm tra lại cách đo, nhóm tìm ra hai lỗi: (1) lúc đo, mỗi "
+      "fold chọn epoch có AUC cao nhất ngay trên các ca đang chấm; (2) lúc huấn luyện mô hình cuối, nhãn mềm khiến hàm "
+      "AUC trả NaN nên chương trình âm thầm chuyển sang chọn theo loss và huấn luyện tới khoảng epoch 80, trong khi "
+      "head đạt đỉnh quanh epoch 5 rồi giảm dần.")
     p(f"Cách sửa: chốt {ce['epoch_chot']} epoch, chọn bằng 10% ca nhãn LLM giữ riêng, không nhìn ca có nhãn bác sĩ, và "
       f"gộp 3 seed. Điểm đo lại đúng cách của giai đoạn 1 là {f(D['seed']['gop'])} {ci(D['seed']['ci_gop'])}. "
       f"Giai đoạn 2 tăng lên {f(cn['auc'])} với 2 CNN và {f(g6['auc'])} với bản cuối 6 CNN.")
     K.append(("hinh", "hanhtrinh", H["hanh_trinh"], 14.5,
               "Macro AUC qua từng bước (cột xám: đo theo cách cũ, chỉ để so các bước)"))
-    h2("5.3. Giai đoạn 2 so với giai đoạn 1")
+    # --- bang ablation giai doan 1: uu tien reports/*.json, doi chieu voi khoi D cua slide
+    J = lambda ten: json.loads((REPO / "reports" / f"{ten}.json").read_text(encoding="utf-8"))
+    j10, j5, j9, j11, j11ck, j12, j10e = (J("day10a_label_source"), J("day5_summary_dinov2_vits14_224"),
+                                          J("day9_finetune"), J("day11_mat_phang"), J("day11_ck_label_source"),
+                                          J("day12_b336_label_source"), J("day10_error_analysis"))
+    nn2 = D["nguon_nhan"]
+    for a, b, ten in ((j10["A_gold_only"], nn2["A"], "A"), (j10["B_tu_dien"], nn2["B"], "B"),
+                      (j10["D_llm"], nn2["D"], "D"), (j10["E_llm_bit"], nn2["E"], "E"),
+                      (j5["macro_auc"], j10["A_gold_only"], "day5"), (j10e["macro_auc"], j10["D_llm"], "day10"),
+                      (j9["dong_bang"], j10["A_gold_only"], "day9"), (j11["head_chung"], j11ck["D_llm"], "day11")):
+        if abs(a - b) > 5e-4:
+            raise SystemExit(f"Hai nguon so giai doan 1 lech nhau ({ten}): {a} vs {b}")
+    cvc = {t["ten"]: t for t in D["thanh_phan"]}
+    for ten, v in (("mp_sagittal", j11["tung_mat_phang"]["sagittal"]), ("mp_axial", j11["tung_mat_phang"]["axial"]),
+                   ("mp_coronal", j11["tung_mat_phang"]["coronal"]), ("chung_s224", j11ck["D_llm"]),
+                   ("chung_b336", j12["D_llm"])):
+        if abs(cvc[ten]["cv_cu"] - v) > 5e-4:
+            raise SystemExit(f"Diem cu {ten} trong slide lech json")
+    p("{b:ablation} ghi lại các thí nghiệm của giai đoạn 1 bằng số, mỗi dòng đổi đúng một yếu tố so với dòng gốc. "
+      "Các số này đo theo cách cũ (chọn epoch trên chính ca chấm), nên đều lạc quan; chúng chỉ dùng để so các dòng "
+      f"với nhau, không so với giai đoạn 2. Bảng cho thấy ba điều. Thứ nhất, thêm nhãn yếu cho {so(n_khong)} ca giúp "
+      "nhiều hơn mọi thay đổi về mô hình. Thứ hai, nhãn mềm tốt hơn nhãn làm tròn, vì nó giữ được mức độ chắc chắn "
+      "của báo cáo. Thứ ba, tinh chỉnh DINOv2 trên 58 ca không cho cải thiện rõ (khoảng tin cậy chứa 0) và backbone "
+      "lớn hơn cho điểm thấp hơn, nên nhóm giữ DINOv2 ViT-S/14 đóng băng và dồn sức vào nhãn.")
+    K.append(("bang", "ablation", "Thí nghiệm giai đoạn 1 trên 58 ca bác sĩ (cách đo cũ)",
+              ["Thí nghiệm (đổi một yếu tố)", "Macro AUC", "So sánh, KTC 95%"], [
+        ["Chỉ 58 ca bác sĩ, DINOv2 ViT-S/14 đóng băng, gom trung bình", f(j10["A_gold_only"]), ci(j5["ci95"])],
+        ["Như trên nhưng tinh chỉnh (fine-tune) DINOv2", f(j9["fine_tune"]),
+         f"hiệu số {ci_dau(j9['ci95'])}, chưa kết luận được"],
+        [f"Thêm nhãn từ điển cho {so(n_khong)} ca", f(j10["B_tu_dien"]), "so với dòng 1"],
+        ["Thay nhãn từ điển bằng nhãn LLM mềm", f(j10["D_llm"]),
+         f"hơn từ điển {ci_dau(j10['ci95'])}; KTC điểm {ci(j10e['ci95'])}"],
+        ["Nhãn LLM làm tròn thành 0/1", f(j10["E_llm_bit"]),
+         f"kém nhãn mềm, hiệu số {ci_dau(j10['tach_nguyen_nhan']['D-E']['ci95'])}"],
+        ["Attention riêng từng bệnh (head chung 3 mặt phẳng)", f(j11ck["D_llm"]), "gốc của các dòng dưới"],
+        ["Head riêng: chỉ Sagittal / chỉ Axial / chỉ Coronal",
+         " / ".join(f(j11["tung_mat_phang"][k]) for k in ("sagittal", "axial", "coronal")), "từng mặt phẳng"],
+        ["Gộp 3 head riêng từng mặt phẳng", f(j11["gop_ba_head_rieng"]),
+         f"so với head chung {ci_dau(j11['ci95_rieng_tru_chung'])}"],
+        ["Backbone ViT-B/14 ở 336 px thay ViT-S/14 ở 224 px", f(j12["D_llm"]), "kém hơn, chậm hơn"],
+        ["Gộp 5 head (bản nộp cũ)", f(ce["cv_cu_bao_cao"]), "đo theo cách cũ, lạc quan"],
+    ], [7.4, 2.6, 6.0]))
+    p("Sau khi tìm ra lỗi chọn epoch, nhóm đo lại từng head với epoch chốt 9; {b:dolai} so điểm trước và sau khi "
+      "sửa cách đo.")
+    ten5 = {"mp_sagittal": "Chỉ Sagittal", "mp_axial": "Chỉ Axial", "mp_coronal": "Chỉ Coronal",
+            "chung_s224": "Ba mặt phẳng, ViT-S/14 ở 224 px", "chung_b336": "Ba mặt phẳng, ViT-B/14 ở 336 px"}
+    rows = [[ten5[t["ten"]], f(t["cv_cu"]), f(t["cv_chot"]), "−" + f(t["cv_cu"] - t["cv_chot"])] for t in D["thanh_phan"]]
+    rows += [["**Gộp 5 head, 1 seed**", f(ce["cu"]), f(ce["chot"]), "−" + f(ce["cu"] - ce["chot"])],
+             [f"**Gộp 5 head × {D['seed']['n']} seed (bản giai đoạn 1)**", "–", f"**{f(D['seed']['gop'])}**",
+              ci(D["seed"]["ci_gop"])]]
+    K.append(("bang", "dolai", "Điểm từng head giai đoạn 1: cách đo cũ và đo lại (epoch chốt 9)",
+              ["Head", "Cách đo cũ", "Đo lại", "Chênh lệch / KTC"], rows, [7.0, 2.6, 2.4, 4.0]))
+    p("Mọi head đều giảm điểm khi đo lại, từ "
+      f"{f(min(t['cv_cu'] - t['cv_chot'] for t in D['thanh_phan']))} đến "
+      f"{f(max(t['cv_cu'] - t['cv_chot'] for t in D['thanh_phan']))}. Mức giảm này chính là phần lạc quan do chọn "
+      "epoch trên tập chấm, đúng như cảnh báo ở mục {m:danhgia}.")
+
+    h3("Quá trình huấn luyện giai đoạn 2", "quatrinh")
+    vl = [max(e["val_llm_ema"] for e in r["epoch"]) - r["epoch"][-1]["val_llm_ema"] for r in NK]
+    gl = [max(e["gold_ema"] for e in r["epoch"]) - r["epoch"][-1]["gold_ema"] for r in NK]
+    ls0 = [r["epoch"][0]["loss"] for r in NK]
+    ls1 = [r["epoch"][-1]["loss"] for r in NK]
+    p(f"{{h:huanluyen}} vẽ quá trình huấn luyện của 6 mô hình theo nhật ký ghi mỗi epoch. Loss huấn luyện giảm từ "
+      f"{f(min(ls0), 2)}–{f(max(ls0), 2)} ở epoch 1 xuống {f(min(ls1), 2)}–{f(max(ls1), 2)} ở epoch 12. Loss không "
+      "về gần 0 vì nhãn là nhãn mềm: với nhãn 0,5, giá trị nhỏ nhất của binary cross-entropy vẫn là log 2. Hai mô "
+      "hình nhãn tự gán có loss thấp hơn vì bộ nhãn này nghiêng về 0 hoặc 1 nhiều hơn, nên loss của hai bộ nhãn "
+      "không so trực tiếp được.")
+    p(f"AUC trên {r0['n_val']} ca nhãn LLM giữ lại tăng nhanh trong 4–5 epoch đầu rồi phẳng; epoch 12 thấp hơn đỉnh "
+      f"của chính lần chạy đó nhiều nhất {f(max(vl))}. AUC trên ca bác sĩ (chỉ ghi lại, không dùng để chọn) đi cùng "
+      f"chiều, và epoch 12 thấp hơn đỉnh nhiều nhất {f(max(gl))}. Như vậy chốt epoch cuối từ trước gần như không mất "
+      "điểm, và không cần nhìn ca bác sĩ để chọn epoch. Ở epoch 1, AUC của trọng số EMA thấp hơn trọng số thô vì EMA "
+      "còn mang nhiều trọng số khởi tạo; tới epoch 12 thì EMA nhỉnh hơn ở cả 6 lần chạy. Kết quả cuối của từng "
+      "lần chạy nằm ở {b:sauModel}.")
+    K.append(("hinh", "huanluyen", H["huan_luyen"], 16.0,
+              "Quá trình huấn luyện 6 mô hình CNN 2.5D theo epoch (nét đứt: nhãn tự gán)"))
+    rows = [[f"#{r['so']}", TEN_MH[r["backbone"]], str(r["seed_mh"]),
+             "Công khai" if r["nhan"] == "cong_khai" else "Tự gán", f(r["auc"]), ci(r["ci"]),
+             f(r["gio"], 2), f(float(np.median([e["phut_epoch"] for e in r["epoch"]])), 1)] for r in NK]
+    K.append(("bang", "sauModel", "Sáu mô hình CNN 2.5D của bản cuối (trọng số EMA ở epoch 12)",
+              ["#", "Backbone", "Seed", "Nhãn LLM", "AUC", "KTC 95%", "Giờ huấn luyện", "Phút / epoch"], rows,
+              [0.9, 4.2, 1.3, 2.0, 1.4, 3.2, 1.5, 1.5]))
+    p(f"{{b:sauModel}} cho thấy AUC từng mô hình nằm trong khoảng {f(min(r['auc'] for r in NK))}–"
+      f"{f(max(r['auc'] for r in NK))} và các khoảng tin cậy chồng lên nhau nhiều, nên chưa phân định được mô hình "
+      f"đơn nào tốt hơn. EfficientNetV2-B2 nhanh gần gấp đôi EfficientNet-B3 ({f(min(gio['tf_efficientnetv2_b2']), 2)}–"
+      f"{f(max(gio['tf_efficientnetv2_b2']), 2)} giờ so với {f(min(gio['efficientnet_b3']), 2)}–"
+      f"{f(max(gio['efficientnet_b3']), 2)} giờ cho 12 epoch, mỗi GPU T4 một mô hình) mà không kém hơn rõ rệt. Thời "
+      "gian mỗi epoch gồm cả bước chấm tập theo dõi.")
+    h3("Giai đoạn 2 so với giai đoạn 1", "gd2so")
     mh = cn["mo_hinh"]
+    p("{b:gd2} đặt mô hình giai đoạn 2 cạnh mô hình giai đoạn 1 trên cùng 58 ca có nhãn bác sĩ.")
     K.append(("bang", "gd2", "So sánh giai đoạn 2 và giai đoạn 1", ["Mô hình", "Macro AUC", "KTC 95%"], [
         ["EfficientNet-B3, seed 42", f(mh[0]["auc"]), ci(mh[0]["ci"])],
         ["EfficientNetV2-B2, seed 7", f(mh[1]["auc"]), ci(mh[1]["ci"])],
@@ -1287,18 +1851,16 @@ def noi_dung(D, H, T) -> list:
         ["Gộp 50/50 CNN + DINOv2 (chốt trước)", f(cn["gop_50_50"]["auc"]), ci(cn["gop_50_50"]["ci"])],
     ], [8.0, 3.5, 4.5]))
     p(f"CNN hơn DINOv2 {f(cn['chenh']['chenh'])}, khoảng tin cậy bắt cặp {ci_dau(cn['chenh']['ci'])} không chứa 0, nên "
-      f"đây là chênh lệch thật dù chỉ có {du['n_gold']} ca ({{b:gd2}}). Phép gộp 50/50 với DINOv2 cũng được chốt trước, "
-      "nhưng lại kéo điểm xuống vì DINOv2 yếu hơn quá xa; kết quả này vẫn được báo cáo đúng như số đo.")
-    p(f"{{h:epoch}} cho thấy vì sao không cần nhìn ca có nhãn bác sĩ để chọn epoch: AUC trên {nk['n_val_llm']} ca nhãn "
-      "LLM giữ lại đi cùng chiều với AUC trên ca bác sĩ, cả hai phẳng từ khoảng epoch 6. Lấy epoch cuối như đã chốt "
-      "chỉ thấp hơn đỉnh khoảng 0,01.")
-    K.append(("hinh", "epoch", H["epoch"], 15.0, "AUC theo epoch: ca bác sĩ (nét liền, chỉ ghi lại) và ca nhãn LLM giữ lại (nét đứt)"))
-    h2("5.4. So sánh ba nguồn nhãn")
+      f"đây là chênh lệch thật dù chỉ có {du['n_gold']} ca ({{b:gd2}}). Phép gộp 50/50 với DINOv2 cũng được chốt "
+      "trước, nhưng lại kéo điểm xuống vì DINOv2 yếu hơn quá xa; kết quả này vẫn được báo cáo đúng như số đo.")
+    h3("So sánh ba nguồn nhãn", "nguonnhan")
     rows = []
     for k in ("cong_khai", "tu_gan", "tu_dien"):
         n = llm[k]
         rows.append([n["ten"].replace("gắn", "gán"), f(n["macro_auc"]), ci(n["ci"]), pt(n["nguong_05"]["khop"]),
                      pt(n["nguong_05"]["do_nhay"]), pt(n["nguong_05"]["do_dac_hieu"])])
+    p("{b:nhan} so ba nguồn nhãn yếu trực tiếp với nhãn bác sĩ: AUC khi coi nhãn yếu là điểm dự đoán, và mức khớp, "
+      "độ nhạy, độ đặc hiệu khi cắt nhãn ở 0,5.")
     K.append(("bang", "nhan", f"Nhãn yếu so với nhãn bác sĩ trên {du['n_gold']} ca",
               ["Nguồn nhãn", "AUC", "KTC 95%", "Khớp ở ngưỡng 0,5", "Độ nhạy", "Độ đặc hiệu"], rows,
               [4.4, 1.7, 3.2, 2.4, 2.0, 2.3]))
@@ -1315,12 +1877,14 @@ def noi_dung(D, H, T) -> list:
     p(f"So riêng từng bệnh giữa hai bộ LLM trên {so(hk['n_ca'])} ca không có nhãn bác sĩ. Với 10 bệnh, thứ tự ca "
       "của hai bộ gần như trùng nhau (tương quan hạng Spearman từ 0,80 trở lên) và tỷ lệ dương tính chênh dưới 4 "
       f"điểm phần trăm, trừ tràn dịch khớp ({pt(hk['ty_le_duong_05']['tu_gan']['Effusion'])} so với "
-      f"{pt(hk['ty_le_duong_05']['cong_khai']['Effusion'])}). Hai bệnh lệch rõ là gãy xương và nhất là viêm màng hoạt dịch (tương quan "
-      f"{f(hk['tuong_quan_hang']['Synovitis'])}): bộ tự gán cho {pt(hk['ty_le_duong_05']['tu_gan']['Synovitis'])} số ca "
-      f"là dương tính, bộ công khai chỉ {pt(hk['ty_le_duong_05']['cong_khai']['Synovitis'])}. Ranh giới của bệnh "
-      "này không rõ: prompt của nhóm tính cả dày màng hoạt dịch và viêm mỡ Hoffa, còn bộ công khai không công bố định "
-      "nghĩa, nên hai LLM có thể hiểu khác nhau. Đây cũng là bệnh mô hình làm kém nhất (mục 5.5, 5.6).")
-    h2("5.5. Mô hình cuối")
+      f"{pt(hk['ty_le_duong_05']['cong_khai']['Effusion'])}). Hai bệnh lệch rõ là gãy xương và nhất là viêm màng hoạt "
+      f"dịch (tương quan {f(hk['tuong_quan_hang']['Synovitis'])}): bộ tự gán cho "
+      f"{pt(hk['ty_le_duong_05']['tu_gan']['Synovitis'])} số ca là dương tính, bộ công khai chỉ "
+      f"{pt(hk['ty_le_duong_05']['cong_khai']['Synovitis'])}. Ranh giới của bệnh này không rõ: prompt của nhóm tính cả "
+      "dày màng hoạt dịch và viêm mỡ Hoffa, còn bộ công khai không công bố định nghĩa, nên hai LLM có thể hiểu khác "
+      "nhau. Đây cũng là bệnh mô hình làm kém nhất (mục {m:cuoi}, {m:phantich}).")
+    h3("Mô hình cuối", "cuoi")
+    p("{b:cuoi} ghi kết quả của mô hình cuối cùng các nhóm mô hình đã chốt trước để báo cáo kèm.")
     K.append(("bang", "cuoi", "Kết quả mô hình cuối và các nhóm báo cáo kèm (đều chốt trước)",
               ["Nhóm mô hình", "Macro AUC", "KTC 95%"], [
                   ["**Gộp 6 CNN (mô hình chính)**", f"**{f(g6['auc'])}**", ci(g6["ci"])],
@@ -1332,29 +1896,69 @@ def noi_dung(D, H, T) -> list:
       f"{f(ss['gop_6_cnn']['chenh'])} với khoảng tin cậy bắt cặp {ci_dau(ss['gop_6_cnn']['ci'])}. Mức tăng nhỏ: "
       "khoảng tin cậy chỉ vừa không chứa 0. Không mô hình nào bị loại vì điểm thấp.")
     p("{b:tungbenh} và {h:tungbenh} so từng bệnh. Mức tăng lớn nhất so với giai đoạn 1 nằm ở các tổn thương nhỏ, khu "
-      f"trú trên vài lát: dây chằng chéo trước ({f(dino['ACL'])} → {f(D['cuoi']['tung_benh']['ACL'])}), dập xương và "
+      f"trú trên vài lát: dây chằng chéo trước ({f(dino['ACL'])} → {f(tb['ACL'])}), dập xương và "
       "dây chằng bên trong. Giả thuyết của nhóm là đặc trưng học từ ảnh thường không nhìn ra các tổn thương này, còn CNN "
       "huấn luyện trên MRI thì học được; giả thuyết này chưa được kiểm chứng riêng. Viêm màng hoạt dịch vẫn là bệnh "
-      f"yếu nhất ({f(D['cuoi']['tung_benh']['Synovitis'])}).")
+      f"yếu nhất ({f(tb['Synovitis'])}).")
     K.append(("hinh", "tungbenh", H["tung_benh"], 15.0, "AUC từng bệnh: DINOv2 đóng băng so với mô hình cuối"))
     kb, tt_ = T["ktc_benh"], T["pt"]["tap_trung"]
-    rows = [[TEN_VI[k], str(duong[k]), f(dino[k]), f(cnn2[k]), f(D["cuoi"]["tung_benh"][k]), ci(kb[k]), pt(tt_[k])]
+    rows = [[TEN_VI[k], str(duong[k]), f(dino[k]), f(cnn2[k]), f(tb[k]), ci(kb[k]), pt(tt_[k])]
             for k in TEN_VI]
     K.append(("bang", "tungbenh", ("AUC từng bệnh qua các giai đoạn, KTC 95% của mô hình cuối và mức tập trung chú ý "
-              "(mục 5.6)"), ["Bệnh", "Số ca dương", "DINOv2 (GĐ 1)", "2 CNN", "6 CNN (cuối)", "KTC 95%", "Chú ý top 5"],
-              rows, [4.0, 1.5, 1.9, 1.5, 1.9, 2.9, 2.0]))
+              "(mục {m:phantich})"), ["Bệnh", "Số ca dương", "DINOv2 (GĐ 1)", "2 CNN", "6 CNN (cuối)", "KTC 95%",
+                                       "Chú ý top 5"], rows, [4.0, 1.5, 1.9, 1.5, 1.9, 2.9, 2.0]))
     p(f"Khoảng tin cậy từng bệnh rộng hơn nhiều so với macro AUC, nhất là ở bệnh ít ca dương: dây chằng bên trong "
       f"chỉ có {duong['MCL']} ca dương nên khoảng là {ci(kb['MCL'])}. Dù vậy, cận dưới của dây chằng chéo trước "
       f"({f(kb['ACL'][0])}) và dây chằng bên trong ({f(kb['MCL'][0])}) vẫn cao hơn điểm giai đoạn 1 của hai bệnh này "
       f"({f(dino['ACL'])} và {f(dino['MCL'])}). Ngược lại, khoảng của viêm màng hoạt dịch {ci(kb['Synovitis'])} và "
       f"thoái hoá khoang ngoài {ci(kb['Lateral OA'])} rộng tới mức chưa nói được hai bệnh này đứng ở đâu.")
-    p("{h:roc} vẽ đường cong ROC của mô hình cuối cho từng bệnh. Mỗi điểm trên đường cong ứng với một ngưỡng: trục "
-      "ngang là tỷ lệ ca âm tính bị báo nhầm, trục dọc là tỷ lệ ca dương tính được phát hiện; diện tích dưới đường "
-      "cong là AUC. Với thoái hoá khoang trong và nang Baker, mô hình phát hiện phần lớn ca dương tính trước khi báo "
-      "nhầm ca nào. Đường cong của viêm màng hoạt dịch nằm gần đường chéo hơn hẳn, khớp với AUC thấp nhất. Các đường "
-      "cong có dạng bậc thang vì mỗi bệnh chỉ có 9–35 ca dương tính.")
+    p("{h:roc} vẽ đường cong ROC của mô hình cuối cho từng bệnh {r:fawcett}. Mỗi điểm trên đường cong ứng với một "
+      "ngưỡng: trục ngang là tỷ lệ ca âm tính bị báo nhầm, trục dọc là tỷ lệ ca dương tính được phát hiện. Với thoái "
+      "hoá khoang trong và nang Baker, mô hình phát hiện phần lớn ca dương tính trước khi báo nhầm ca nào. Đường cong "
+      "của viêm màng hoạt dịch nằm gần đường chéo hơn hẳn, khớp với AUC thấp nhất. Các đường cong có dạng bậc thang "
+      f"vì mỗi bệnh chỉ có {min(duong.values())}–{max(duong.values())} ca dương tính.")
     K.append(("hinh", "roc", H["roc"], 15.5, "Đường cong ROC từng bệnh của mô hình cuối trên 58 ca có nhãn bác sĩ"))
-    h2("5.6. Phân tích một số ca")
+
+    h3("Độ nhạy và độ đặc hiệu ở ngưỡng minh hoạ", "nguong")
+    if not (duong["Effusion"] == max(duong.values()) and duong["MCL"] == min(duong.values())
+            and tb["Synovitis"] == min(tb.values())):
+        raise SystemExit("Cac benh chon cho ma tran nham lan khong con dung ly do da ghi")
+    tb5, tb6 = NG["tb5"], NG["tb6"]
+    p("AUC không cần ngưỡng, nhưng một công cụ hỗ trợ đọc ảnh cuối cùng phải nói \"có\" hoặc \"không\". Để minh hoạ, "
+      "nhóm đặt ngưỡng 0,5 cho mọi bệnh. Gộp theo hạng không cho xác suất, nên mục này dùng trung bình xác suất của "
+      f"6 CNN; cách tính này đạt macro AUC {f(tb6['auc'])} {ci(tb6['ci'])}, gần với {f(g6['auc'])} của gộp theo hạng. "
+      f"Web demo lấy trung bình xác suất của 5 CNN (mục {{m:gioithieuht}}) và đạt {f(tb5['auc'])} {ci(tb5['ci'])}; "
+      f"hiệu số so với gộp hạng 6 CNN có khoảng tin cậy bắt cặp {ci_dau(tb5['chenh_ci'])}"
+      f"{' chứa 0, tức hai bản ngang nhau' if tb5['chenh_ci'][0] < 0 < tb5['chenh_ci'][1] else ''}. {{b:nguong}} "
+      "ghi kết quả cho từng bệnh.")
+    rows = [[TEN_VI[k].split(" (")[0], str(duong[k]), str(b["tp"] + b["fp"]), pt(b["nhay"]), pt(b["dac_hieu"])]
+            for k, b in NG["benh"].items()]
+    rows.append(["**Trung bình 12 bệnh**", "", "", f"**{pt(NG['tb_nhay'])}**", f"**{pt(NG['tb_dac_hieu'])}**"])
+    K.append(("bang", "nguong", "Độ nhạy và độ đặc hiệu ở ngưỡng minh hoạ 0,5 (trung bình xác suất 6 CNN, chưa hiệu chỉnh)",
+              ["Bệnh", "Ca dương (bác sĩ)", "Ca mô hình báo dương", "Độ nhạy", "Độ đặc hiệu"], rows,
+              [5.0, 2.6, 2.8, 2.6, 3.0]))
+    nhay = {k: b["nhay"] for k, b in NG["benh"].items()}
+    dac = {k: b["dac_hieu"] for k, b in NG["benh"].items()}
+    kmin, kmax = min(nhay, key=nhay.get), max(nhay, key=nhay.get)
+    p(f"Ở ngưỡng 0,5, độ nhạy trung bình là {pt(NG['tb_nhay'])} và độ đặc hiệu trung bình là "
+      f"{pt(NG['tb_dac_hieu'])} ({{b:nguong}}). Độ nhạy chênh nhau rất xa giữa các bệnh, từ "
+      f"{pt(nhay[kmin])} ({TEN_VI[kmin].split(' (')[0].lower()}) đến {pt(nhay[kmax])} "
+      f"({TEN_VI[kmax].split(' (')[0].lower()}), dù AUC của {TEN_VI[kmin].split(' (')[0].lower()} vẫn là "
+      f"{f(tb[kmin])}. Nhóm cho rằng vấn đề chủ yếu nằm ở ngưỡng chứ không ở khả năng xếp hạng: mô hình học từ nhãn "
+      "LLM, trong đó tỷ lệ dương tính của nhiều bệnh thấp hơn hẳn so với tập bác sĩ (mục {m:ptnhan}), nên xác suất "
+      "của các bệnh này bị kéo thấp và ít ca vượt 0,5. Xác suất chưa được hiệu chỉnh {r:guo}, nên ngưỡng 0,5 "
+      "chỉ là ngưỡng minh hoạ; muốn dùng thật phải chọn ngưỡng riêng cho từng bệnh trên một tập có nhãn bác sĩ khác "
+      "với tập chấm. {h:nhamlan} vẽ ma trận nhầm lẫn của bốn bệnh tiêu biểu.")
+    K.append(("hinh", "nhamlan", H["nham_lan"], 15.5,
+              "Ma trận nhầm lẫn ở ngưỡng minh hoạ 0,5 cho bốn bệnh (hàng: bác sĩ, cột: mô hình)"))
+    bm = NG["benh"]
+    p(f"Bốn bệnh trong {{h:nhamlan}} là dây chằng chéo trước (tổn thương khu trú, AUC "
+      f"{f(tb['ACL'])}), tràn dịch khớp (phổ biến nhất), dây chằng bên trong (hiếm nhất) và viêm màng hoạt dịch (AUC "
+      f"thấp nhất). Với dây chằng chéo trước, mô hình bắt được {bm['ACL']['tp']}/{bm['ACL']['tp'] + bm['ACL']['fn']} "
+      f"ca bệnh và chỉ báo nhầm {bm['ACL']['fp']} ca lành. Với viêm màng hoạt dịch, mô hình chỉ bắt được "
+      f"{bm['Synovitis']['tp']}/{bm['Synovitis']['tp'] + bm['Synovitis']['fn']} ca bệnh ở ngưỡng này.")
+
+    h3("Phân tích một số ca", "phantich")
     pt_ = T["pt"]
     cb = pt_["ca"][CA_KEM[0]]["benh"]
     xep = sorted(cb, key=lambda b: -b["p"])
@@ -1362,67 +1966,189 @@ def noi_dung(D, H, T) -> list:
     tren = [b for b in xep if not b["bac_si"] and b["p"] > min(x["p"] for x in co_benh)]
     ten = lambda b: TEN_VI[b["ma"]].split(" (")[0].lower()
     p("Macro AUC cho biết mô hình xếp hạng tốt đến đâu, nhưng không cho biết mô hình nhìn vào đâu. Mục này dùng trọng "
-      "số chú ý aₖ,ₗ (mục 3.4) trên 8 ca có nhãn bác sĩ đã đóng gói cho web demo, chạy đúng đường của ca tải lên. Tám "
-      "ca này không vào huấn luyện; số ca quá ít để kết luận chung, nên các nhận xét dưới đây là quan sát, chưa phải "
-      "kiểm định.")
+      "số chú ý aₖ,ₗ (công thức 2.3) trên 8 ca có nhãn bác sĩ đã đóng gói cho web demo, chạy đúng đường của ca tải "
+      "lên. Tám ca này không vào huấn luyện; số ca quá ít để kết luận chung, nên các nhận xét dưới đây là quan sát, "
+      "chưa phải kiểm định. {h:phantich} đặt cạnh nhau hai ca: ca A mô hình làm tốt, ca B mô hình làm kém.")
+    K.append(("hinh", "phantich", H["phan_tich_ca"], 13.0,
+              "Lát được chú ý nhất và trọng số chú ý trên 72 cửa sổ: ca A (nang Baker) và ca B (viêm màng hoạt dịch)"))
     a_tot = next(b for b in pt_["ca"][CA_TOT[0]]["benh"] if b["ma"] == CA_TOT[1])
     b_kem = next(b for b in cb if b["ma"] == CA_KEM[1])
-    p(f"{{h:phantich}} đặt cạnh nhau hai ca. Ca A là ca mẫu 1 trên web: bác sĩ ghi 9 bệnh và mô hình xếp cả 9 vào 9 vị "
+    p(f"Ca A là ca mẫu 1 trên web: bác sĩ ghi 9 bệnh và mô hình xếp cả 9 vào 9 vị "
       f"trí đầu. Với nang Baker, chú ý dồn vào hai cụm vài lát liền nhau, một ở Sagittal và một ở Coronal (trọng số "
       f"lớn nhất {f(a_tot['lat_chinh']['trong_so'])}, gấp khoảng {round(a_tot['lat_chinh']['trong_so'] * pt_['n_cua_so'])} "
-      "lần mức chia đều), các lát còn lại gần như bằng 0. Ca B không được đưa lên web: bác sĩ ghi {len(co_benh)} bệnh "
+      f"lần mức chia đều), các lát còn lại gần như bằng 0. Ca B không được đưa lên web: bác sĩ ghi {len(co_benh)} bệnh "
       f"({', '.join(ten(b) for b in co_benh)}). Mô hình xếp {ten(xep[0])} đầu tiên ({f(xep[0]['p'], 2)}), nhưng đặt "
       f"{len(tren)} bệnh bác sĩ không ghi ({', '.join(ten(b) for b in tren)}) lên trên hai bệnh còn lại. Với viêm màng "
       f"hoạt dịch ({f(b_kem['p'], 2)}), chú ý gần như trải đều trên cả ba mặt phẳng, trọng số lớn nhất chỉ "
       f"{f(b_kem['lat_chinh']['trong_so'])}.")
-    K.append(("hinh", "phantich", H["phan_tich_ca"], 14.5,
-              "Lát được chú ý nhất và trọng số chú ý trên 72 cửa sổ: ca A (nang Baker) và ca B (viêm màng hoạt dịch)"))
-    p(f"Để xem đây có phải hiện tượng chung không, cột cuối {{b:tungbenh}} đo mức tập trung của chú ý: tỷ trọng của 5 cửa sổ "
-      f"được chú ý nhất trong tổng {pt_['n_cua_so']} cửa sổ, trung bình trên 8 ca (nếu chia đều thì là "
+    p(f"Để xem đây có phải hiện tượng chung không, cột cuối {{b:tungbenh}} đo mức tập trung của chú ý: tỷ trọng của 5 "
+      f"cửa sổ được chú ý nhất trong tổng {pt_['n_cua_so']} cửa sổ, trung bình trên 8 ca (nếu chia đều thì là "
       f"{pt(5 / pt_['n_cua_so'])}). Các tổn thương khu trú như rách sụn chêm, dây chằng chéo trước, dập xương và nang "
       "Baker có chú ý tập trung nhất; các bệnh lan rộng như thoái hoá và viêm màng hoạt dịch có chú ý rải hơn. Rải "
-      f"không có nghĩa là kém: thoái hoá khoang trong thuộc nhóm rải nhưng có AUC {f(D['cuoi']['tung_benh']['Medial OA'])}, "
+      f"không có nghĩa là kém: thoái hoá khoang trong thuộc nhóm rải nhưng có AUC {f(tb['Medial OA'])}, "
       "có lẽ vì dấu hiệu thoái hoá thấy được trên nhiều lát. Viêm màng hoạt dịch vừa có chú ý rải nhất "
-      f"({pt(tt_['Synovitis'])}) vừa có AUC thấp nhất, lại là bệnh mà hai bộ nhãn LLM bất đồng nhiều nhất (mục 5.4). "
-      "Nhóm cho rằng điểm yếu ở bệnh này đến từ cả nhãn huấn luyện lẫn bản chất lan toả của tổn thương; tách riêng "
-      "hai nguyên nhân cần nhãn bác sĩ cho nhiều ca hơn.")
-    h2("5.7. Các lỗi âm thầm đã phát hiện")
+      f"({pt(tt_['Synovitis'])}) vừa có AUC thấp nhất, lại là bệnh mà hai bộ nhãn LLM bất đồng nhiều nhất (mục "
+      "{m:nguonnhan}). Nhóm cho rằng điểm yếu ở bệnh này đến từ cả nhãn huấn luyện lẫn bản chất lan toả của tổn thương; "
+      "tách riêng hai nguyên nhân cần nhãn bác sĩ cho nhiều ca hơn.")
+    h3("Các lỗi âm thầm đã phát hiện", "loi")
     p("Nhiều lỗi trong quá trình phát triển không báo ngoại lệ mà chỉ làm sai con số. {b:loi} liệt kê các lỗi "
       "chính và cách nhóm chặn từng lỗi.")
     K.append(("bang", "loi", "Lỗi âm thầm và cách chặn", ["Lỗi", "Dấu hiệu đo được", "Cách chặn"], [
         ["Chia tập theo series", "100% ca kiểm tra có series bên tập huấn luyện", "Chia theo ca; có kiểm thử"],
         ["Báo cáo trùng lặp", "1 ca ngoài tập chấm trùng từng ký tự với 1 ca có nhãn bác sĩ", "Loại khỏi tập huấn luyện"],
-        ["Bộ nhãn công khai chép nhãn bác sĩ", "AUC 1,000; giá trị trên tập chấm toàn 0/1 tuyệt đối",
-         "Không dùng; chốt chặn tự dừng khi gặp dấu hiệu này"],
+        ["Bộ nhãn công khai chép nhãn bác sĩ", "AUC 1,000; nhãn trên tập chấm toàn 0/1",
+         "Không dùng; tự dừng khi gặp dấu hiệu này"],
         ["Chọn epoch trên tập chấm", f"Điểm {f(ce['cv_cu_bao_cao'])} đo lại còn {f(D['seed']['gop'])}",
          "Chốt epoch trước, chọn bằng tập nhãn LLM riêng"],
         ["nn.DataParallel chậm", f"{nk['dp_giay']} so với {nk['mot_gpu_giay']} giây/bước", "Mỗi GPU một mô hình"],
-    ], [4.2, 6.6, 5.2]))
+    ], [4.6, 6.2, 5.2]))
 
-    # ------------------------------------------------ chuong 6
-    h1("CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN")
-    h2("6.1. Kết quả đạt được")
+    # ================================================= CHUONG 3
+    h1("PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG", "thiet_ke")
+    h2("Khảo sát hệ thống", "khaosat")
+    p("Hệ thống cần xây dựng là một web demo để minh hoạ mô hình trên ca MRI thật, phục vụ buổi bảo vệ đồ án và "
+      "người muốn xem mô hình hoạt động thế nào. Người dùng là sinh viên và giảng viên, không phải bác sĩ dùng trong "
+      "lâm sàng; nhóm không khảo sát người dùng bên ngoài. Yêu cầu được rút ra từ mục tiêu của đồ án và từ ràng buộc "
+      "của dữ liệu: ảnh y khoa không được gửi ra ngoài máy, và ảnh vào mô hình lúc demo phải giống hệt lúc huấn "
+      "luyện. {b:yeucau} liệt kê các yêu cầu.")
+    K.append(("bang", "yeucau", "Yêu cầu của web demo", ["Mã", "Yêu cầu", "Cách đáp ứng"], [
+        ["CN1", "Chọn một ca mẫu có nhãn bác sĩ và chạy dự đoán", "GET /api/ca-mau, POST /api/du-doan?mau="],
+        ["CN2", "Tải lên một ca DICOM (zip hoặc nhiều file) và chạy dự đoán", "POST /api/du-doan (form), tối đa 400 MB"],
+        ["CN3", "Xem 12 xác suất xếp giảm dần, so với nhãn bác sĩ nếu có", "Bảng kết quả trên trang"],
+        ["CN4", "Xem lát cắt mô hình chú ý nhất cho từng bệnh", "Trọng số chú ý aₖ,ₗ, khung xem lát"],
+        ["CN5", "Được báo khi ca thiếu mặt phẳng", "Cảnh báo trên trang, mô hình chạy với mặt phẳng còn lại"],
+        ["PCN1", "Ảnh không rời khỏi máy", "Chỉ nghe tại 127.0.0.1; file tạm xoá ngay sau mỗi lượt"],
+        ["PCN2", "Tiền xử lý giống hệt lúc huấn luyện", "Gọi lại đúng hàm đọc ảnh của notebook huấn luyện"],
+        ["PCN3", "Phản hồi trong vài giây trên laptop", f"5 CNN nạp sẵn lên GPU; đo ở mục {{m:gioithieuht}}"],
+    ], [1.6, 7.4, 7.0]))
+    h2("Sơ đồ Use-Case", "usecase")
+    p("{h:usecase} là sơ đồ Use-Case của web demo. Hệ thống có một tác nhân là người dùng. Người dùng có thể xem danh "
+      "sách ca mẫu, chạy dự đoán trên một ca mẫu, hoặc tải lên ca DICOM của mình. Cả hai cách dự đoán đều bao gồm "
+      "(«include») bước đọc, chuẩn hoá ảnh và chạy 5 CNN; ca tải lên còn phải suy ra mặt phẳng và series nhạy dịch "
+      "từ header. Cảnh báo thiếu mặt phẳng là phần mở rộng («extend») của việc tải lên, chỉ xuất hiện khi ca thiếu "
+      "mặt phẳng. Xem lát cắt được chú ý mở rộng việc xem kết quả. {b:usecasemt} mô tả luồng chính của ba Use-Case "
+      "quan trọng nhất.")
+    K.append(("hinh", "usecase", H["use_case"], 15.0, "Sơ đồ Use-Case của web demo"))
+    K.append(("bang", "usecasemt", "Mô tả các Use-Case chính", ["Use-Case", "Luồng chính", "Kết quả"], [
+        ["Dự đoán ca mẫu", "Người dùng chọn ca mẫu → máy chủ đọc zip của ca → tiền xử lý → chạy 5 CNN",
+         "12 xác suất, nhãn bác sĩ, 3 × 24 lát"],
+        ["Tải lên ca DICOM", "Người dùng kéo thả zip → máy chủ gom file theo series, suy mặt phẳng, chọn series "
+         "nhạy dịch → tiền xử lý → chạy 5 CNN → xoá thư mục tạm", "12 xác suất, 3 × 24 lát, cảnh báo nếu có"],
+        ["Xem lát cắt được chú ý", "Người dùng chọn một bệnh trong bảng → trang hiện lát có trọng số chú ý lớn nhất",
+         "Lát cắt và trọng số chú ý"],
+    ], [3.6, 8.4, 4.0]))
+    h2("Kiến trúc hệ thống", "kientrucweb")
+    p("Web demo gồm ba lớp ({h:webkt}). Lớp giao diện là một trang HTML tĩnh chạy trên trình duyệt. Lớp máy chủ là "
+      "ứng dụng FastAPI {r:fastapi} chỉ nghe tại địa chỉ 127.0.0.1:8790, nên máy khác trong mạng không gọi được. Lớp "
+      "suy luận nạp sẵn 5 mô hình CNN lên GPU khi khởi động và làm ba việc: gom file theo series và xác định mặt "
+      "phẳng, đọc và chuẩn hoá ca, chạy mô hình rồi đóng gói kết quả. Bước đọc và chuẩn hoá gọi lại đúng hàm tiền xử "
+      "lý của notebook huấn luyện (nạp trực tiếp từ file mã, không chép lại), để ảnh vào mô hình lúc demo giống hệt "
+      "lúc huấn luyện.")
+    K.append(("hinh", "webkt", H["web_kien_truc"], 14.0, "Kiến trúc ba lớp của web demo"))
+    p("Ca tải lên không có bảng train_series.csv như lúc huấn luyện, nên lớp suy luận tự suy ra hai thông tin từ "
+      "header DICOM. Mặt phẳng được tính từ trường ImageOrientationPatient: tích có hướng của hai vectơ hướng hàng và "
+      "cột cho pháp tuyến của lát, trục có thành phần lớn nhất là mặt phẳng. Series nhạy dịch được đoán từ mô tả "
+      "series (chứa T2, PD, STIR, FS, SPAIR… thì cộng điểm, chứa T1 thì trừ điểm) và xếp lên trước. Thiếu mặt phẳng "
+      "nào thì trang hiện cảnh báo, mô hình vẫn chạy với các mặt phẳng còn lại. File tải lên nằm trong thư mục tạm "
+      "và bị xoá ngay khi xử lý xong, kể cả khi có lỗi.")
+    h2("Luồng một lượt dự đoán và API", "luong")
+    p("{h:webtt} vẽ một lượt dự đoán. Máy chủ chạy lần lượt 5 mô hình trên cùng một khối ảnh, lấy sigmoid của logit "
+      "rồi lấy trung bình xác suất của 5 mô hình; trọng số chú ý cũng được lấy trung bình. Gộp theo hạng như khi chấm "
+      "(mục {m:gop}) không dùng được ở đây vì chỉ có một ca. Kết quả gửi về gồm cả các lát sau chuẩn hoá (ảnh JPEG mã "
+      "hoá base64), nên người xem thấy đúng ảnh mô hình đã nhận. {b:api} liệt kê ba địa chỉ của máy chủ.")
+    K.append(("hinh", "webtt", H["web_tuan_tu"], 15.0, "Trình tự xử lý một lượt dự đoán"))
+    K.append(("bang", "api", "Các API của máy chủ web demo", ["Phương thức, đường dẫn", "Đầu vào", "Đầu ra"], [
+        ["GET /", "Không", "Trang giao diện HTML"],
+        ["GET /api/ca-mau", "Không", "Danh sách 6 ca mẫu: mã, tên, số bệnh và tên bệnh bác sĩ ghi nhận"],
+        ["POST /api/du-doan", "Mã ca mẫu (?mau=), hoặc form nhiều file DICOM hay zip, tối đa 400 MB",
+         ("JSON: 12 bệnh (xác suất trung bình, xác suất từng mô hình, nhãn bác sĩ nếu có, trọng số chú ý 3 × 24, lát "
+          "chính), 3 × 24 lát JPEG, cảnh báo, thời gian suy luận. Lỗi đầu vào trả mã 400 kèm lời giải thích")],
+    ], [3.8, 5.2, 7.0]))
+
+    # ================================================= CHUONG 4
+    h1("HỆ THỐNG PHÁT HIỆN BẤT THƯỜNG ĐẦU GỐI TRÊN ẢNH MRI", "he_thong")
+    h2("Môi trường xây dựng hệ thống", "moitruong")
+    p("Hệ thống được phát triển trên hai môi trường. Laptop của nhóm có GPU RTX 4060 8 GB, chạy Ubuntu trong WSL; "
+      "phần giai đoạn 1, đánh giá, dựng báo cáo và web demo chạy ở đây. Phần đọc ảnh, trích đặc trưng và huấn luyện "
+      "CNN chạy trên notebook GPU đám mây miễn phí với 2 GPU T4 16 GB, mỗi lần chạy tối đa 12 giờ, vì toàn bộ ảnh "
+      f"({nk['dung_luong_gb']} GB) không tải về máy được (mục {{m:thuthap}}). Mã nguồn chia thành các script đánh số "
+      "theo thứ tự chạy, mọi số liệu trong báo cáo được tính lại từ file kết quả.")
+    h2("Giới thiệu công cụ", "congcu")
+    p("Hệ thống chỉ dùng công cụ và thư viện mã nguồn mở. {b:congcu} liệt kê các công cụ chính và vai trò của từng "
+      "thứ trong hệ thống.")
+    K.append(("bang", "congcu", "Công cụ và thư viện chính", ["Công cụ", "Dùng để"], [
+        ["Python 3.12, uv {r:uv}", "Ngôn ngữ chính; quản lý môi trường và thư viện, khoá phiên bản"],
+        ["PyTorch {r:pytorch}", "Xây dựng và huấn luyện mô hình, chạy trên GPU"],
+        ["timm {r:timm}", "Backbone EfficientNet, EfficientNetV2 kèm trọng số ImageNet"],
+        ["pydicom {r:pydicom}", "Đọc file DICOM và header"],
+        ["scikit-learn {r:sklearn}", "Tính AUC, đường cong ROC"],
+        ["FastAPI {r:fastapi}", "Máy chủ web demo và các API"],
+        ["pytest", "Kiểm thử tự động"],
+    ], [5.0, 11.0]))
+    h2("Giới thiệu hệ thống", "gioithieuht")
+    p("Người dùng chọn một trong 6 ca mẫu có nhãn bác sĩ hoặc tải lên file DICOM nén zip ({h:web}). Ca mẫu không nằm "
+      "trong tập huấn luyện và được chọn để minh hoạ (những ca mô hình xếp đúng phần lớn bệnh), nên không đại diện "
+      "cho kết quả chung ở mục {m:thucnghiem}; mục {m:phantich} phân tích thêm một ca mô hình làm kém. Trang hiển "
+      "thị 12 xác suất xếp giảm dần, so với nhãn bác sĩ nếu có (dấu ✓ đánh dấu bệnh bác sĩ ghi nhận mà mô hình xếp "
+      "vào nhóm đầu), kèm khung xem lát cắt mà mô hình chú ý nhất cho bệnh đang chọn. Web chạy 5 thay vì 6 mô hình vì "
+      "trọng số của mô hình #6 bị ghi đè trên máy chủ đám mây khi chạy lại #5; dự đoán của #6 đã được tải về trước "
+      f"nên vẫn được chấm. Trung bình xác suất của 5 CNN đạt macro AUC {f(tb5['auc'])} trên 58 ca bác sĩ (mục "
+      "{m:nguong}).")
+    K.append(("hinh", "web", H["web"], 16.0, "Giao diện web demo với một ca mẫu"))
+    p(f"Thời gian phản hồi được đo trên {W['gpu']}: mỗi ca mẫu chạy {W['n_luot'] // W['n_ca']} lần, tổng "
+      f"{W['n_luot']} lượt. Phần chạy {W['n_model']} mô hình trên GPU mất trung vị "
+      f"{f(W['ms_mo_hinh_trung_vi'] / 1000, 2)} giây mỗi ca (từ {f(W['ms_mo_hinh_min'] / 1000, 2)} đến "
+      f"{f(W['ms_mo_hinh_max'] / 1000, 2)} giây). Cả lượt, tính từ lúc gửi yêu cầu tới lúc nhận JSON (gồm đọc zip "
+      f"DICOM, chuẩn hoá, chạy mô hình và mã hoá 72 lát JPEG), mất trung vị {f(W['giay_ca_luot_trung_vi'], 2)} giây, "
+      f"lâu nhất {f(W['giay_ca_luot_max'], 2)} giây.")
+    h2("Kiểm thử", "kiemthu")
+    p(f"Dự án có {nk['n_test']} kiểm thử tự động (pytest), chạy trong khoảng 20 giây và không cần ảnh thật. Kiểm "
+      "thử tập trung vào loại lỗi \"âm thầm\": chương trình vẫn chạy và cho ra một con số hợp lý, chỉ có con số đó sai. "
+      "Vì vậy phần lớn kiểm thử dựng sẵn một dữ liệu nhỏ mà đáp án biết trước (mảng numpy, file DICOM giả, câu báo cáo "
+      "lấy từ dữ liệu thật) rồi kiểm đúng hành vi dễ hỏng. {b:kiemthu} chia các kiểm thử theo phần của hệ thống.")
+    K.append(("bang", "kiemthu", "Kiểm thử tự động theo phần của hệ thống", ["Phần", "Số kiểm thử", "Lỗi âm thầm được chặn (ví dụ)"], [
+        ["Chia tập, thứ tự ca", "10", "Ca lọt giữa tập huấn luyện và tập chấm; lệch thứ tự ca khiến dự đoán bị chấm bằng nhãn ca khác"],
+        ["Đọc ảnh, tiền xử lý", "27", "Chọn nhầm series T1; cửa sổ 3 lát không liền kề; cắt phân vị sai; bộ nhớ đệm ghi tiếp lệch vị trí"],
+        ["Rút nhãn từ báo cáo", "26", "Câu phủ định hoặc câu \"bình thường\" bị đọc thành dương tính; câu không nhắc tới bị coi là âm tính thay vì chưa rõ"],
+        ["Mô hình", "34", "Pooling quên mặt nạ lát đệm; softmax ra NaN khi ca thiếu cả ba mặt phẳng; logit bệnh này dùng vector của bệnh khác"],
+        ["Đánh giá, gộp", "17", "Bệnh chỉ có một lớp bị bỏ âm thầm khỏi trung bình; nhãn chưa gán bị tính là âm tính; gộp theo hạng lúc suy luận khác lúc chấm"],
+        ["Web demo", "2", "Suy sai mặt phẳng hoặc series nhạy dịch từ header DICOM"],
+        ["**Tổng**", f"**{nk['n_test']}**", ""],
+    ], [3.6, 2.2, 10.2]))
+
+    # ================================================= KET LUAN
+    h1("KẾT LUẬN", so_=False)
+    h2("Kết quả đạt được")
     ul(f"Quy trình trọn vẹn từ DICOM thô tới 12 xác suất bệnh; mô hình cuối đạt macro AUC {f(g6['auc'])} "
        f"{ci(g6['ci'])} trên {du['n_gold']} ca có nhãn bác sĩ, so với {f(D['seed']['gop'])} của giai đoạn 1.",
        f"Dùng được {so(n_khong)} ca không có nhãn bác sĩ ({f(100 * n_khong / du['n_study'], 1)}% dữ liệu) nhờ nhãn LLM "
        "rút từ báo cáo 9 ngôn ngữ; nhãn tự gán bằng Gemini Flash cho mô hình ngang nhãn công khai.",
        "Cách đánh giá trung thực (chia theo ca, chặn rò rỉ, bootstrap, chốt trước khi chấm) giúp nhóm tự phát hiện và "
        "sửa một con số lạc quan của chính mình.",
-       f"Web demo chạy cục bộ, khoảng {nk['web_giay']} giây mỗi ca; {nk['n_test']} kiểm thử tự động.")
-    h2("6.2. Hạn chế")
+       f"Web demo chạy cục bộ, phần chạy mô hình mất trung vị {f(W['ms_mo_hinh_trung_vi'] / 1000, 2)} giây mỗi ca; "
+       f"{nk['n_test']} kiểm thử tự động.")
+    h2("Hạn chế")
     ul(f"Đây là đánh giá nội bộ: {du['n_gold']} ca có nhãn bác sĩ đã dùng để kiểm định chéo ở giai đoạn 1 và lệch so "
-       "với toàn bộ dữ liệu (mục 2.5); khoảng tin cậy rộng khoảng ±0,03 nên chênh lệch cỡ 0,01 giữa các CNN chưa "
-       "phân định được.",
+       "với toàn bộ dữ liệu (mục {m:ptnhan}); khoảng tin cậy rộng khoảng ±0,03 nên chênh lệch cỡ 0,01 giữa các CNN "
+       "chưa phân định được.",
        "Nhãn huấn luyện là nhãn LLM, chỉ khớp bác sĩ khoảng 81% số ô, và LLM có thể đã thấy các báo cáo này khi tiền "
-       "huấn luyện; xác suất chưa được hiệu chỉnh (calibration) và chưa có đánh giá lâm sàng.",
-       "Chưa đo ảnh hưởng của lối tắt theo hãng máy (mục 2.3) và của việc chỉ giữ 24 lát mỗi series: series tới 320 "
-       "lát có thể mất đúng lát chứa tổn thương nhỏ.",
-       f"Viêm màng hoạt dịch ({f(D['cuoi']['tung_benh']['Synovitis'])}) và thoái hoá khoang ngoài "
-       f"({f(D['cuoi']['tung_benh']['Lateral OA'])}) vẫn còn yếu.")
-    h2("6.3. Hướng phát triển")
+       f"huấn luyện; xác suất chưa được hiệu chỉnh, nên ở ngưỡng 0,5 độ nhạy trung bình chỉ {pt(NG['tb_nhay'])} (mục "
+       "{m:nguong}); chưa có đánh giá lâm sàng.",
+       "Nhiều tham số (kích thước ảnh, số lát, learning rate, biên độ tăng cường) chọn theo kinh nghiệm hoặc giới "
+       "hạn GPU, chưa thử giá trị khác.",
+       "Chưa đo ảnh hưởng của lối tắt theo hãng máy (mục {m:ptanh}) và của việc chỉ giữ 24 lát mỗi series: series tới "
+       "320 lát có thể mất đúng lát chứa tổn thương nhỏ.",
+       f"Viêm màng hoạt dịch ({f(tb['Synovitis'])}) và thoái hoá khoang ngoài ({f(tb['Lateral OA'])}) vẫn còn yếu.")
+    h2("Hướng phát triển")
     ul("Đánh giá trên một tập có nhãn bác sĩ lớn hơn và độc lập, ví dụ dữ liệu từ bệnh viện khác.",
        "Tăng độ phân giải và số lát cho tổn thương nhỏ; thử backbone 3D hoặc huấn luyện riêng cho từng mặt phẳng.",
        "Hiệu chỉnh xác suất, chọn ngưỡng theo từng bệnh; gộp nhiều LLM hoặc để bác sĩ duyệt những ô hai bộ nhãn bất đồng.")
+
+    kiem_bo_cuc(K)
+    so_ = danh_so(K)
+    lech = {k: v for k, v in MUC_TREN_HINH.items() if so_[("muc", k)] != v}
+    if lech:
+        raise SystemExit(f"So muc tren hinh quy trinh lech so muc that: {lech}")
     return K
 
 
@@ -1465,25 +2191,66 @@ def ke_bang(tbl):
 
 
 def danh_so(K):
-    """Gan so Hinh/Bang theo chuong: {khoa: 'Hình 2.1'}."""
-    so, chuong, dem = {}, 0, {"hinh": 0, "bang": 0}
+    """Gan so cho Hinh/Bang theo chuong ({khoa: 'Hình 2.1'}) va so muc ({('muc', khoa): '2.3.1'}).
+    Chuong khong danh so (MỞ ĐẦU, KẾT LUẬN) va muc con cua no khong co so; hinh, bang khong dat o do."""
+    so, chuong, dem, h2, h3, co_so = {}, 0, {"hinh": 0, "bang": 0}, 0, 0, False
     for k in K:
         if k[0] == "h1":
-            chuong += 1
-            dem = {"hinh": 0, "bang": 0}
+            co_so = k[3]
+            if co_so:
+                chuong += 1
+            dem, h2 = {"hinh": 0, "bang": 0}, 0
+            if k[2]:
+                so[("muc", k[2])] = str(chuong)
+        elif k[0] == "h2":
+            h2, h3 = h2 + 1, 0
+            if k[2] and co_so:
+                so[("muc", k[2])] = f"{chuong}.{h2}"
+        elif k[0] == "h3":
+            h3 += 1
+            if k[2] and co_so:
+                so[("muc", k[2])] = f"{chuong}.{h2}.{h3}"
         elif k[0] in ("hinh", "bang"):
+            if not co_so:
+                raise SystemExit(f"Hinh/bang {k[1]} nam trong chuong khong danh so")
             dem[k[0]] += 1
             so[(k[0], k[1])] = f"{'Hình' if k[0] == 'hinh' else 'Bảng'} {chuong}.{dem[k[0]]}"
     return so
 
 
+def so_tieu_de(K) -> list[str]:
+    """Chu tieu de da gan so: 'CHƯƠNG 2. ĐỀ XUẤT ...', '2.3.1. Xử lý ...'; muc khong so giu nguyen."""
+    ra, chuong, h2, h3, co_so = [], 0, 0, 0, False
+    for k in K:
+        if k[0] == "h1":
+            co_so = k[3]
+            if co_so:
+                chuong += 1
+            h2 = 0
+            ra.append(f"CHƯƠNG {chuong}. {k[1]}" if co_so else k[1])
+        elif k[0] == "h2":
+            h2, h3 = h2 + 1, 0
+            ra.append(f"{chuong}.{h2}. {k[1]}" if co_so else k[1])
+        elif k[0] == "h3":
+            h3 += 1
+            ra.append(f"{chuong}.{h2}.{h3}. {k[1]}" if co_so else k[1])
+        else:
+            ra.append(None)
+    return ra
+
+
 class TrichDan:
     def __init__(self):
         self.thu_tu: list[str] = []
+        self.web: list[str] = []
 
     def thay(self, chu: str, so: dict) -> str:
         def r(m):
             k = m.group(1)
+            if k in WEBSITE:
+                if k not in self.web:
+                    self.web.append(k)
+                return f"[W{self.web.index(k) + 1}]"
             if k not in TAI_LIEU:
                 raise SystemExit(f"Tai lieu chua khai bao: {k}")
             if k not in self.thu_tu:
@@ -1492,23 +2259,67 @@ class TrichDan:
         chu = re.sub(r"\{r:(\w+)\}", r, chu)
         chu = re.sub(r"\{h:(\w+)\}", lambda m: so[("hinh", m.group(1))], chu)
         chu = re.sub(r"\{b:(\w+)\}", lambda m: so[("bang", m.group(1))], chu)
-        if re.search(r"\{[rhb]:", chu):
+        chu = re.sub(r"\{m:(\w+)\}", lambda m: so[("muc", m.group(1))], chu)
+        if re.search(r"\{[rhbm]:", chu):
             raise SystemExit(f"Con the chua thay: {chu[:80]}")
         return chu
 
 
+def tieu_de_chuong(d, chu: str):
+    par = d.add_paragraph(style="Heading 1")
+    par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    par.paragraph_format.page_break_before = True
+    par.paragraph_format.space_before, par.paragraph_format.space_after = Pt(0), Pt(12)
+    dat_run(par.add_run(chu), co=17)
+
+
+def truong_danh_muc(d, kieu: str):
+    """Danh muc bang/hinh = truong TOC cua Word lay cac doan co style chu thich (Word cap nhat khi --pdf)."""
+    par = d.add_paragraph()
+    for loai, chu in (("begin", None), (None, f' TOC \\h \\z \\t "{kieu},5" '), ("separate", None),
+                      (None, "(Mở bằng Word và cập nhật trường để hiện danh mục)"), ("end", None)):
+        r = OxmlElement("w:r")
+        if loai:
+            e = OxmlElement("w:fldChar")
+            e.set(qn("w:fldCharType"), loai)
+        elif chu.startswith(" TOC"):
+            e = OxmlElement("w:instrText")
+            e.set(qn("xml:space"), "preserve")
+            e.text = chu
+        else:
+            e = OxmlElement("w:t")
+            e.text = chu
+        r.append(e)
+        par._p.append(r)
+
+
+def tao_style_chu_thich(d):
+    from docx.enum.style import WD_STYLE_TYPE
+    from docx.enum.text import WD_TAB_LEADER
+    for ten, nghieng in (("ChuThichHinh", True), ("ChuThichBang", False)):
+        st = d.styles.add_style(ten, WD_STYLE_TYPE.PARAGRAPH)
+        st.base_style = d.styles["Normal"]
+        st.font.italic, st.font.bold = nghieng, not nghieng
+    st = d.styles["toc 5"]   # dong cua danh muc bang/hinh: giong muc luc (co 13, gian 1,5), khong thut
+    st.font.size, st.font.italic, st.font.bold = Pt(13), False, False
+    pf = st.paragraph_format
+    pf.left_indent, pf.first_line_indent = Cm(0), Cm(0)
+    pf.space_before, pf.space_after, pf.line_spacing = Pt(0), Pt(0), 1.5
+    pf.tab_stops.add_tab_stop(Cm(16.0), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
+
+
 def ghi_than_bai(d, K, H):
-    so, td = danh_so(K), TrichDan()
-    for k in K:
+    so, td, tieu_de = danh_so(K), TrichDan(), so_tieu_de(K)
+    tao_style_chu_thich(d)
+    for i_k, (k, td_k) in enumerate(zip(K, tieu_de)):
         loai = k[0]
         if loai == "h1":
-            par = d.add_paragraph(style="Heading 1")
-            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            par.paragraph_format.page_break_before = True
-            par.paragraph_format.space_before, par.paragraph_format.space_after = Pt(0), Pt(12)
-            dat_run(par.add_run(k[1]), co=17)
+            tieu_de_chuong(d, td_k)
+        elif loai == "dm":
+            tieu_de_chuong(d, k[2])
+            truong_danh_muc(d, k[1])
         elif loai in ("h2", "h3"):
-            par = d.add_paragraph(k[1], style="Heading 2" if loai == "h2" else "Heading 3")
+            par = d.add_paragraph(td_k, style="Heading 2" if loai == "h2" else "Heading 3")
             par.paragraph_format.space_before = Pt(6)
             par.paragraph_format.space_after = Pt(3)
         elif loai == "p":
@@ -1539,21 +2350,23 @@ def ghi_than_bai(d, K, H):
             par.paragraph_format.keep_with_next = True
             doan_than(par, before=60, after=0, thut=False)
             par.add_run().add_picture(str(anh), width=Cm(rong))
-            cap = d.add_paragraph()
+            cap = d.add_paragraph(style="ChuThichHinh")
             cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
             doan_than(cap, after=160, thut=False)
-            viet_chu(cap, f"{so[('hinh', khoa)]}. {td.thay(chu, so)}", nghieng=True)
+            viet_chu(cap, f"{so[('hinh', khoa)]}. {td.thay(chu, so)}")
         elif loai == "bang":
             _, khoa, chu, dau, dong, rong = k
-            cap = d.add_paragraph()
+            cap = d.add_paragraph(style="ChuThichBang")
             cap.paragraph_format.keep_with_next = True
             doan_than(cap, before=60, after=60, thut=False)
-            viet_chu(cap, f"{so[('bang', khoa)]}: {td.thay(chu, so)}", dam_ca=True)
+            viet_chu(cap, f"{so[('bang', khoa)]}: {td.thay(chu, so)}")
             t = d.add_table(rows=1 + len(dong), cols=len(dau))
             ke_bang(t)
             # cot chu (co o dai) can trai, cot so can giua
             trai = [j == 0 or any(len(h[j]) > 14 for h in dong) for j in range(len(dau))]
-            dai = len(dong) > 10   # bang dai (co 13) cho ngat trang, lap dong tieu de; khong thi de trong nua trang
+            # bang dai (> 10 dong, luat 27/11) va bang tu 6 dong (14/12: tranh trang trong nua trang) duoc ngat trang,
+            # lap dong tieu de; bang duoi 6 dong giu nguyen mot khoi
+            dai = len(dong) >= 6
             for i, hang in enumerate([dau] + dong):
                 trPr = t.rows[i]._tr.get_or_add_trPr()
                 trPr.append(OxmlElement("w:cantSplit"))
@@ -1566,28 +2379,34 @@ def ghi_than_bai(d, K, H):
                     par.alignment = WD_ALIGN_PARAGRAPH.LEFT if trai[j] else WD_ALIGN_PARAGRAPH.CENTER
                     pf = par.paragraph_format
                     pf.space_before, pf.space_after, pf.line_spacing = Pt(1), Pt(1), 1.15
-                    pf.keep_with_next = i < len(dong) and (not dai or i == 0 or i >= len(dong) - 2)   # bang dai: khong de 1-2 dong mo coi
+                    pf.keep_with_next = i < len(dong) and (not dai or i <= 1 or i >= len(dong) - 2)   # bang dai: khong de 1-2 dong mo coi
                     viet_chu(par, td.thay(o, so), dam_ca=i == 0, co=13)
+            if i_k + 1 < len(K) and K[i_k + 1][0] == "h1":
+                continue   # bang cuoi chuong: chuong sau da sang trang, doan dem co the tran thanh trang trang
             sau = d.add_paragraph()
             doan_than(sau, after=0, thut=False)
             sau.paragraph_format.line_spacing = 0.6
-    # danh muc tai lieu tham khao
-    par = d.add_paragraph(style="Heading 1")
-    par.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    par.paragraph_format.page_break_before = True
-    par.paragraph_format.space_before, par.paragraph_format.space_after = Pt(0), Pt(12)
-    dat_run(par.add_run("DANH MỤC TÀI LIỆU THAM KHẢO"), co=17)
-    for i, k in enumerate(td.thu_tu, 1):
+    # tai lieu tham khao: tai lieu chinh thong [1]..., website muc rieng [W1]... (khuon khoa)
+    tieu_de_chuong(d, "TÀI LIỆU THAM KHẢO")
+
+    def muc_tl(nhan, chu, rong=1.0):
         par = d.add_paragraph()
         pf = par.paragraph_format
-        pf.left_indent, pf.first_line_indent = Cm(1.0), Cm(-1.0)
+        pf.left_indent, pf.first_line_indent = Cm(rong), Cm(-rong)
         pf.space_before, pf.space_after, pf.line_spacing = Pt(0), Pt(3), 1.15
         par.alignment = WD_ALIGN_PARAGRAPH.LEFT
-        dat_run(par.add_run(f"[{i}]\t{TAI_LIEU[k]}"), co=12)
-    thua = set(TAI_LIEU) - set(td.thu_tu)
+        dat_run(par.add_run(f"{nhan}\t{chu}"), co=12)
+    for i, k in enumerate(td.thu_tu, 1):
+        muc_tl(f"[{i}]", TAI_LIEU[k])
+    par = d.add_paragraph()
+    doan_than(par, before=160, after=80, thut=False)
+    dat_run(par.add_run("Website"), dam=True)
+    for i, k in enumerate(td.web, 1):
+        muc_tl(f"[W{i}]", WEBSITE[k], 1.2)
+    thua = (set(TAI_LIEU) - set(td.thu_tu)) | (set(WEBSITE) - set(td.web))
     if thua:
         raise SystemExit(f"Tai lieu khai bao ma khong trich trong bai: {sorted(thua)}")
-    return td.thu_tu
+    return td.thu_tu, td.web
 
 
 def dat_chu_doan(par, chu: str):
@@ -1780,10 +2599,10 @@ def main() -> None:
     H, T = ve_hinh(D)
     d = docx.Document(tt["mau_docx"])
     sua_phan_dau(d, tt, D)
-    tl = ghi_than_bai(d, noi_dung(D, H, T), H)
+    tl, web = ghi_than_bai(d, noi_dung(D, H, T), H)
     xoa_anh_thua(d)
     d.save(DOCX)
-    print(f"  {DOCX.relative_to(REPO)}  ({len(tl)} tai lieu tham khao)")
+    print(f"  {DOCX.relative_to(REPO)}  ({len(tl)} tai lieu tham khao + {len(web)} website)")
     if "--pdf" in sys.argv:
         xuat_pdf()
 
