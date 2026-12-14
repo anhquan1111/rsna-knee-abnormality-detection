@@ -2228,7 +2228,7 @@ def noi_dung(D, H, T) -> list:
              "Công khai" if r["nhan"] == "cong_khai" else "Tự gán", f(r["auc"]), ci(r["ci"]),
              f(r["gio"], 2), f(float(np.median([e["phut_epoch"] for e in r["epoch"]])), 1)] for r in NK]
     K.append(("bang", "sauModel", "Sáu mô hình CNN 2.5D của bản cuối (trọng số EMA ở epoch 12)",
-              ["#", "Backbone", "Seed", "Nhãn LLM", "AUC", "KTC 95%", "Giờ huấn luyện", "Phút / epoch"], rows,
+              ["#", "Backbone", "Seed", "Nhãn LLM", "AUC", "KTC 95%", "Giờ huấn luyện", "Phút/ epoch"], rows,
               [0.9, 4.2, 1.3, 2.0, 1.4, 3.2, 1.5, 1.5]))
     p(f"{{b:sauModel}} cho thấy AUC từng mô hình nằm trong khoảng {f(min(r['auc'] for r in NK))}–"
       f"{f(max(r['auc'] for r in NK))} và các khoảng tin cậy chồng lên nhau nhiều, nên chưa phân định được mô hình "
@@ -2302,7 +2302,7 @@ def noi_dung(D, H, T) -> list:
             for k in TEN_VI]
     K.append(("bang", "tungbenh", ("AUC từng bệnh qua các giai đoạn, KTC 95% của mô hình cuối và mức tập trung chú ý "
               "(mục {m:phantich})"), ["Bệnh", "Số ca dương", "DINOv2 (GĐ 1)", "2 CNN", "6 CNN (cuối)", "KTC 95%",
-                                       "Chú ý top 5"], rows, [4.0, 1.5, 1.9, 1.5, 1.9, 2.9, 2.0]))
+                                       "Chú ý top 5"], rows, [3.2, 1.7, 2.2, 1.8, 1.8, 3.5, 1.8]))
     p(f"Khoảng tin cậy từng bệnh rộng hơn nhiều so với macro AUC, nhất là ở bệnh ít ca dương: dây chằng bên trong "
       f"chỉ có {duong['MCL']} ca dương nên khoảng là {ci(kb['MCL'])}. Dù vậy, cận dưới của dây chằng chéo trước "
       f"({f(kb['ACL'][0])}) và dây chằng bên trong ({f(kb['MCL'][0])}) vẫn cao hơn điểm giai đoạn 1 của hai bệnh này "
@@ -2611,15 +2611,15 @@ def noi_dung(D, H, T) -> list:
          f"Trọng số {KW['mau']['chu_y'][0]} × {KW['mau']['chu_y'][1]} mỗi bệnh; lát chính là vị trí lớn nhất: "
          f"{co_khong(KW['mau']['lat_chinh_argmax'])}; trang chuyển tới đúng mặt phẳng và lát: "
          f"{co_khong(u1['bam_dung_lat'] and u2['bam_dung_lat'])}"],
-        ["CN5", "Tải lên zip đã bỏ series Axial; pytest test_thieu_mat_phang_thi_canh_bao_chu_khong_im_lang, "
-         "test_81_mat_phang_bi_che_khong_anh_huong_du_doan, test_81_ca_khong_co_mat_phang_nao_khong_ra_nan",
+        ["CN5", "Tải lên zip đã bỏ series Axial; 3 kiểm thử pytest về mặt phẳng thiếu: có cảnh báo, mặt phẳng bị che "
+         "không ảnh hưởng dự đoán, ca không có mặt phẳng nào không ra NaN",
          f"Mã {KW['thieu']['http']}, {KW['thieu']['n_benh']} bệnh, có cảnh báo thiếu Axial, nút Axial bị làm mờ, "
-         f"chú ý trên Axial bằng 0; pytest: {KW['pytest']['dong']}"],
+         f"chú ý trên Axial bằng 0; pytest (3 kiểm thử này và 1 ở PCN2): {KW['pytest']['dong']}"],
         ["PCN1", "ss -ltn khi máy chủ chạy; đếm thư mục tạm /tmp/rsna_demo_* sau các lượt",
          f"Chỉ nghe tại {', '.join(KW['nghe'])}; các lượt hợp lệ và lỗi 400 không để lại thư mục tạm "
          f"({KW['zip_hong']['truoc']}); zip hỏng để lại {KW['zip_hong']['thu_muc_tam_them']} thư mục tạm rỗng (chưa sửa)"],
         ["PCN2", f"So xác suất từng mô hình trên web với dự đoán lúc chấm trên GPU đám mây, {pc['n_ca']} ca mẫu × 12 "
-         "bệnh × 5 mô hình; pytest test_doan_mat_phang_tu_huong_anh_va_uu_tien_nhay_dich",
+         "bệnh × 5 mô hình; kiểm thử pytest đoán mặt phẳng từ hướng ảnh và ưu tiên series nhạy dịch",
          f"{pc['n']} cặp; lệch lớn nhất {f(pc['max'], 4)}, trung bình {f(pc['tb'], 4)}"],
         ["PCN3", "Mỗi ca mẫu chạy 3 lần, đo thời gian (mục {m:gioithieuht})",
          f"Chạy {W['n_model']} CNN: trung vị {f(W['ms_mo_hinh_trung_vi'] / 1000, 2)} giây; cả lượt: trung vị "
