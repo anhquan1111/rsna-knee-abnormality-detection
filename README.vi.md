@@ -4,7 +4,46 @@ Dự đoán 12 bất thường đầu gối từ MRI đa mặt phẳng, trong đ
 
 Toàn bộ pipeline tự dựng từ file DICOM thô tới dự đoán, không dùng lại checkpoint của người khác. Dự án làm trong khuôn khổ PBL.
 
-*[English version →](README.md)* · **Báo cáo trực quan:** `reports/bao_cao_pbl.html` · **Slide:** `reports/slide/bao_cao_pbl.pptx` · **Tóm tắt để trình bày:** [`TRINH_BAY.md`](TRINH_BAY.md)
+*[English version →](README.md)* · **Báo cáo bảo vệ:** `reports/pbl6/Bao_Cao_PBL6.pdf` · **Slide bảo vệ (26 trang):** `reports/pbl6/slide/Slide_PBL6.pptx` · **Tóm tắt để trình bày:** [`TRINH_BAY.md`](TRINH_BAY.md)
+
+## Mở web và trình diễn bằng file ZIP
+
+| Cổng | Địa chỉ trên máy | Dùng để làm gì |
+|---|---|---|
+| **8790** | <http://127.0.0.1:8790/> | Web demo: chọn ca mẫu hoặc tải ảnh DICOM, chạy mô hình và xem kết quả |
+| **8791** | <http://127.0.0.1:8791/Bao_Cao_PBL6.pdf> | Đọc báo cáo PBL6 |
+| **8791** | <http://127.0.0.1:8791/slide/slide.html> | Xem bộ 26 slide; PDF ở `/slide/Slide_PBL6.pdf` |
+
+`127.0.0.1` là máy đang dùng; số phía sau dấu `:` là cổng của dịch vụ. Các địa chỉ chỉ mở được khi máy chủ tương ứng đang chạy. Hai dịch vụ chỉ nghe trên `127.0.0.1`.
+
+Chạy từ thư mục project, dùng môi trường `.venv` đã cài sẵn, mỗi lệnh ở một terminal:
+
+```bash
+dieuhanh chay-nang --ten "Web demo MRI đầu gối" -- .venv/bin/python -u scripts/95_web_demo.py
+.venv/bin/python -m http.server 8791 --bind 127.0.0.1 --directory reports/pbl6
+```
+
+Nếu cổng đã chạy thì dùng luôn, không mở thêm tiến trình. Dừng bằng `Ctrl+C` trong terminal đã chạy lệnh. Web giữ mô hình trên GPU và chạy qua hàng đợi việc nặng chung.
+
+**File ZIP để thử:** `data/web_demo/ca_mau/ca_mau_1.zip` (khoảng 88 MiB, 102 file DICOM của một ca). Trên Windows, dán đường dẫn sau vào thanh địa chỉ File Explorer hoặc hộp chọn file:
+
+```text
+\\wsl.localhost\Ubuntu-24.04\home\quan\projects\rsna-knee-abnormality-detection\data\web_demo\ca_mau\ca_mau_1.zip
+```
+
+1. Mở <http://127.0.0.1:8790/>. Mục **Ca mẫu** dùng ảnh đã có sẵn; thêm `?mau=mau1` vào URL để tự chạy ca mẫu 1.
+2. Để trình diễn chức năng tải lên, tại **Tải ca DICOM mới**, bấm **Chọn file DICOM**, chọn ZIP trên. Giữ nguyên file nén; không cần giải nén trước.
+3. Mỗi lần gửi ảnh của **một ca**, dưới dạng ZIP hoặc nhiều file `.dcm`, tổng dung lượng không quá 400 MB. Không dùng PDF báo cáo, ảnh JPG hoặc ZIP trộn nhiều ca.
+4. Hệ thống đọc header để suy mặt phẳng, chọn series, chuẩn hoá ảnh, lấy 24 lát mỗi mặt phẳng và chạy 5 CNN đã huấn luyện. Tải ZIP lên là **suy luận**, không huấn luyện lại mô hình.
+5. Bảng kết quả có 12 điểm dự đoán xếp giảm dần. Bấm một bệnh để xem lát có trọng số attention cao nhất. Attention chỉ cho biết lát được chú ý, chưa khoanh vùng tổn thương trong lát.
+
+Khi chọn **ca mẫu**, web kèm nhãn bác sĩ để đối chiếu. Khi gửi cùng ZIP qua **tải lên**, cột nhãn bác sĩ để trống vì hệ thống xử lý như một ca mới. Thiếu mặt phẳng thì có cảnh báo và mô hình vẫn chạy với phần còn lại. File tải lên được xử lý tại máy; file tạm được xoá sau khi xử lý. Ngoại lệ đã biết: ZIP hỏng có thể trả lỗi 500 và để lại thư mục tạm rỗng.
+
+**Câu nói khi demo:** “Em tải file ZIP chứa các lát DICOM của một ca MRI đầu gối. Hệ thống tự xử lý ảnh và chạy 5 CNN để trả 12 điểm dự đoán. Khi chọn một bệnh, hệ thống chuyển tới lát mà mô hình chú ý nhiều nhất. Đây là điểm chưa hiệu chỉnh; AUC đo khả năng xếp hạng, không phải tỷ lệ chẩn đoán đúng.”
+
+Web lấy **trung bình xác suất 5 CNN**. Kết quả chính trong báo cáo lấy **trung bình hạng 6 CNN trên 58 ca**. Hai cách đều đạt macro AUC khoảng 0,896 trên tập đánh giá nội bộ; các ca mẫu được chọn để minh hoạ, không đại diện cho toàn bộ tập.
+
+Tài liệu học tại máy: `reports/pbl6/Hiểu báo cáo.md` (toàn bộ đồ án), `reports/pbl6/Quân.md` (slide 13–26), `reports/pbl6/Tuân.md` (slide 1–12). Thư mục PBL6 và dữ liệu ZIP không đưa vào Git. Bộ cũ `reports/slide/slide.html` cùng khung `reports/bao_cao/` vẫn là đầu vào của script dựng báo cáo/slide PBL6; cần giữ để dựng lại.
 
 ---
 
