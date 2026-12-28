@@ -1,7 +1,8 @@
-"""Xuat bo slide thuyet trinh PBL6 (25 trang) tu bo 21 slide cua scripts/70.
+"""Xuat bo slide thuyet trinh PBL6 (27 trang) tu bo 21 slide cua scripts/70.
 
     uv run --extra bao-cao python scripts/70_xuat_bao_cao.py --slide   # (neu chua co reports/slide/slide.html)
     uv run --extra bao-cao python scripts/72_xuat_slide_pbl6.py        # -> reports/pbl6/slide/ (PNG, PDF, PPTX)
+    .venv/bin/python scripts/72_xuat_slide_pbl6.py --html-only        # xem/kiem bo cuc HTML truoc khi xuat
 
 Lay reports/slide/slide.html (da dien so lieu), giu 12 slide noi dung theo GIU, thay bia bang bia
 theo khuon truong (logo lay tu file mau Word, ten sinh vien va GVHD tu reports/pbl6/thong_tin.json),
@@ -34,12 +35,12 @@ ANH_SLIDE = REPO / "reports" / "pbl6" / "hinh" / "slide"
 
 # So thu tu (1-based) trong bo 21 slide; chu la slide moi. Bia moi luon dung dau.
 GIU = ["muc_luc", 2, "lien_quan", "du_lieu", "eda", 3, "quy_trinh", "tien_xu_ly", 4, 5, 6, 13, "attention", "giao_thuc",
-       14, 15, 17, 18, "roc", "phan_tich_ca", "web_kien_truc", "web", "gioi_han", "huong_tiep", 21]
+       14, 15, 17, 18, "roc", "phan_tich_ca", "web_kien_truc", "web", "gioi_han", "huong_tiep", 21, "cam_on"]
 # Nguoi trinh bay theo so slide cuoi (1-based, tinh ca bia): (so thu tu trong thong_tin.json sinh_vien, cac slide,
 # cau chuyen loi cho nguoi ke tiep). Moi nguoi noi mot mach, doi nguoi 1 lan dung ranh muc 6/7 (chu nhan chot 26/11):
 # sinh vien 2 mo dau, bai toan, du lieu, quy trinh, giai doan 1 va lan do lai (slide 1-12, muc luc 1-6);
-# sinh vien 1 giu giai doan 2, web demo, gioi han va ket luan (slide 13-26, muc luc 7-9).
-NGUOI_NOI = ((1, range(1, 13), "giai đoạn 2, web demo và kết luận"), (0, range(13, 27), ""))
+# sinh vien 1 giu giai doan 2, web demo, gioi han, ket luan va cam on (slide 13-27, muc luc 7-9).
+NGUOI_NOI = ((1, range(1, 13), "giai đoạn 2, web demo và kết luận"), (0, range(13, 28), ""))
 # Muc lon tren dong eyebrow: so cu -> so moi (them muc 2 Du lieu, 3 Quy trinh nen danh lai)
 MUC = {"1": "1", "2": "4", "3": "5", "4": "6", "7": "7"}   # slide cu muc 5, 6, 8, 9 khong giu
 MUC_WEB = "8"
@@ -107,7 +108,7 @@ GHI_CHU_KET = ("Ba ý mang về. Một: khi chỉ 1,3% số ca có nhãn bác s�
                "còn lại, nâng điểm từ 0,627 lên 0,747. Hai: huấn luyện cả mạng trên "
                "chính ảnh MRI vượt hẳn backbone đóng băng, từ 0,764 lên 0,885 với 2 CNN và 0,896 với bản cuối 6 CNN. "
                "Ba: con số chỉ đáng tin khi cách đo đúng; đo lại khiến điểm giảm từ 0,811 xuống 0,764, và ở giai đoạn 2 "
-               "mọi lựa chọn được chốt trước khi chấm. Cảm ơn thầy và mời câu hỏi.")
+               "các lựa chọn huấn luyện và gộp được chốt trước khi chấm. Đây vẫn là đánh giá nội bộ trên 58 ca.")
 
 
 def logo_tu_mau(mau_docx: str) -> list[str]:
@@ -384,58 +385,141 @@ def slide_roc(D: dict) -> str:
 
 
 def slide_lien_quan() -> str:
-    """Muc 1.2 cua bao cao, rut gon: chi so lieu da co trong bao cao (da doi chieu nguon)."""
-    goi = [("KneeMRI", "917 chuỗi Sagittal, 1 nhãn (ACL)", "HOG + SVM trên vùng khoanh tay; AUC 0,894"),
-           ("MRNet", "1.370 ca, 3 mặt phẳng, 3 nhãn", "CNN 2D mỗi mặt phẳng, max pooling, hồi quy logistic"),
-           ("ELNet", "KneeMRI và MRNet", "CNN nhỏ dưới 1 MB, huấn luyện từ đầu")]
-    nhan = [("ChestX-ray8", "X-quang ngực, hơn 100.000 ảnh, 8 nhãn", "NLP rút nhãn từ báo cáo"),
-            ("CheXpert", "X-quang ngực, 14 nhãn", "Bộ luật, xử lý câu phủ định và không chắc chắn"),
-            ("CheXbert", "X-quang ngực, 14 nhãn", "BERT học từ bộ luật và ít nhãn chuyên gia, vượt bộ luật"),
-            ("GPT-4", "Báo cáo nhiều ngôn ngữ", "LLM chuyển báo cáo tự do thành dữ liệu có cấu trúc")]
-    bang = lambda dong: "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>" for a, b, c in dong)
-    ghi_chu = ("Trước khi làm, nhóm xem các công trình gần nhất. Với MRI gối có KneeMRI, MRNet và ELNet: cả ba đều có "
-               "nhãn đầy đủ cho mọi ca và chỉ dự đoán một đến ba nhãn. Hướng rút nhãn từ báo cáo chẩn đoán thì đã có ở "
-               "X-quang ngực: ChestX-ray8 dùng xử lý ngôn ngữ tự nhiên, CheXpert dùng bộ luật, CheXbert thay bộ luật bằng "
-               "BERT, và gần đây GPT-4 được thử trên báo cáo nhiều ngôn ngữ. Đồ án khác ở hai điểm: 12 nhãn cùng lúc, và "
-               "chỉ 1,32% số ca có nhãn bác sĩ. Nhóm đi đúng chuỗi trên: từ điển luật trước, LLM sau.")
-    return f'''<section class="slide" data-ghi-chu="{h.escape(ghi_chu)}">
+    """Rut muc 1.7 thanh hai huong nghien cuu; chi tiet va trich dan nam trong bao cao."""
+    ghi_chu = ("Nhóm tham khảo hai hướng. Thứ nhất, KneeMRI, MRNet và ELNet học từ nhiều lát MRI gối; các bài toán "
+               "này có nhãn cho ca hoặc chuỗi, với một đến ba nhãn. Thứ hai, các nghiên cứu X-quang ngực như "
+               "ChestX-ray8, CheXpert và CheXbert rút nhãn từ báo cáo, từ xử lý ngôn ngữ và bộ luật tới mô hình "
+               "ngôn ngữ. LLM tiếp tục hướng này với báo cáo tự do, nhiều ngôn ngữ. Nhóm kết hợp học từ MRI đa mặt "
+               "phẳng với nhãn yếu từ báo cáo để dự đoán 12 bất thường khi chỉ có 58 ca có nhãn bác sĩ. Đây là cách "
+               "áp dụng và kiểm chứng trên dữ liệu của nhóm, không khẳng định là hướng chưa từng có ai làm.")
+    return f'''<section class="slide" data-ghi-chu="{h.escape(ghi_chu)}" data-k="lien_quan">
   <span class="eyebrow">1 · Bài toán</span>
-  <h2>Nghiên cứu liên quan: MRI gối và nhãn rút từ báo cáo</h2>
-  <div style="display:grid; gap:26px; min-height:0; align-content:start">
-    <div class="hai lq">
-      <div class="the"><span class="tt">MRI gối: nhãn đầy đủ, 1–3 nhãn</span><table>{bang(goi)}</table></div>
-      <div class="the"><span class="tt">Nhãn rút từ báo cáo chẩn đoán</span><table>{bang(nhan)}</table></div>
+  <h2>Hai hướng nghiên cứu dẫn tới cách làm của nhóm</h2>
+  <div class="lq-moi">
+    <div class="hai">
+      <div class="the lq-nhanh">
+        <span class="muc-nho">01 · HỌC TỪ ẢNH MRI GỐI</span>
+        <h3>KneeMRI · MRNet · ELNet</h3>
+        <p>Gộp thông tin từ nhiều lát ảnh để dự đoán ở mức ca hoặc chuỗi.</p>
+        <div class="lq-diem"><b>1–3 nhãn</b><span>Có nhãn cho dữ liệu huấn luyện.</span></div>
+        <p class="gc">Nhóm kế thừa hướng dùng CNN và gộp đặc trưng của nhiều lát MRI.</p>
+      </div>
+      <div class="the lq-nhanh">
+        <span class="muc-nho">02 · TẠO NHÃN TỪ BÁO CÁO</span>
+        <h3>Từ luật tới mô hình ngôn ngữ</h3>
+        <div class="lq-chuoi"><span>ChestX-ray8</span><span>CheXpert</span><span>CheXbert</span><span>LLM</span></div>
+        <p>Rút nhãn từ văn bản, có xử lý phủ định và sự không chắc chắn.</p>
+        <p class="gc">Nhóm thử từ điển luật trước, rồi dùng LLM cho báo cáo MRI đa ngôn ngữ.</p>
+      </div>
     </div>
-    <div class="luu-y"><b>Đồ án khác ở hai điểm</b><p>12 nhãn cùng lúc, và chỉ 1,32% số ca có nhãn bác sĩ. Nhóm đi theo chuỗi trên: từ điển luật trước, LLM sau, cho báo cáo MRI gối viết bằng 9 ngôn ngữ.</p></div>
+    <div class="lq-de-tai"><span>ÁP DỤNG TRONG ĐỒ ÁN</span><b>MRI đa mặt phẳng + nhãn yếu từ báo cáo</b>
+      <p>12 bất thường · chỉ 58 / 4.407 ca có nhãn bác sĩ · 9 ngôn ngữ báo cáo</p></div>
+    <p class="gc">Chi tiết từng nghiên cứu và tài liệu trích dẫn: báo cáo, mục 1.7.</p>
+  </div>
+  {chan()}
+</section>'''
+
+
+def slide_dinov2() -> str:
+    heads = [("1", "Sagittal", "ViT-S/14 · 224 px · 384 chiều"),
+             ("2", "Coronal", "ViT-S/14 · 224 px · 384 chiều"),
+             ("3", "Axial", "ViT-S/14 · 224 px · 384 chiều"),
+             ("4", "Cả 3 mặt phẳng", "ViT-S/14 · 224 px · 384 chiều"),
+             ("5", "Cả 3 mặt phẳng", "ViT-B/14 · 336 px · 768 chiều")]
+    dong = "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in heads)
+    ghi_chu = ("Ở giai đoạn 1, backbone là DINOv2, phần trích đặc trưng ảnh. Đóng băng nghĩa là giữ nguyên trọng số "
+               "của nó. Head là phần mạng nhỏ được huấn luyện phía sau: gộp đặc trưng các lát bằng attention riêng "
+               "từng bệnh và dự đoán 12 điểm. Năm head là năm cấu hình: ba head nhìn riêng Sagittal, Coronal, Axial "
+               "với ViT-S/14; head thứ tư nhìn cả ba bằng ViT-S/14; head thứ năm nhìn cả ba bằng ViT-B/14. Mỗi head "
+               "được chạy với ba seed, tức ba lần khởi tạo, rồi gộp hạng khi chấm. Số epoch cố định là chín; nhãn LLM "
+               "giúp tận dụng các ca chưa có nhãn bác sĩ. 58 ca bác sĩ chia năm fold kiểm định chéo theo ca.")
+    return f'''<section class="slide" data-ghi-chu="{h.escape(ghi_chu)}" data-k="c4">
+  <span class="eyebrow">4 · Giai đoạn 1: DINOv2</span>
+  <h2>5 head: mỗi head nhận feature nào?</h2>
+  <div class="kt-moi">
+    <div class="kt-luot">
+      <div><b>Ảnh MRI</b><span>Chuẩn hoá theo series<br>Chọn lát ở 3 mặt phẳng</span></div>
+      <div><b>Backbone: DINOv2</b><span>Biến mỗi lát thành vector<br>Giữ nguyên trọng số</span></div>
+      <div class="kt-hoc"><b>Head được huấn luyện</b><span>Gộp lát bằng attention<br>Dự đoán riêng 12 bệnh</span></div>
+      <div><b>Gộp khi chấm</b><span>Trung bình thứ hạng<br>của các head và seed</span></div>
+    </div>
+    <div class="hai kt-duoi">
+      <div class="the"><h3>Năm cấu hình head</h3><table class="head-bang"><thead><tr><th>Head</th><th>Nhìn mặt phẳng nào?</th><th>Đặc trưng đầu vào</th></tr></thead><tbody>{dong}</tbody></table></div>
+      <div class="the head-giai-thich"><h3>Head là gì?</h3>
+        <p>Phần mạng nhỏ phía sau backbone: <b>gộp đặc trưng các lát → dự đoán bệnh.</b></p>
+        <p><b>Cả 5 head đều dự đoán đủ 12 bệnh.</b> Chúng khác mặt phẳng và bộ đặc trưng đầu vào.</p>
+        <div class="head-chot">5 cấu hình × 3 seed · 9 epoch cố định</div>
+        <p class="gc">Nhãn LLM đối chiếu bác sĩ: AUC <span id="s4-llm"></span>. 58 ca bác sĩ chia 5 fold kiểm định chéo.</p>
+      </div>
+    </div>
+  </div>
+  {chan()}
+</section>'''
+
+
+def slide_cnn() -> str:
+    ghi_chu = ("Giai đoạn 2 huấn luyện toàn bộ backbone và head trên MRI. Cửa sổ 2.5D là ba lát lân cận trong chuỗi "
+               "đã lấy mẫu, ghép thành ba kênh ảnh. Backbone EfficientNet-B3 hoặc EfficientNetV2-B2 trích đặc trưng, "
+               "khởi tạo từ ImageNet. Head phía sau cộng thông tin mặt phẳng, dùng attention gộp cửa sổ riêng từng "
+               "bệnh, rồi lớp phân loại cho 12 logit. Sigmoid đổi chúng thành điểm từ không đến một; tổng 12 điểm "
+               "không cần bằng một. Mỗi ca sau tiền xử lý có ba mặt phẳng, mỗi mặt phẳng 24 lát 256 pixel. Huấn luyện "
+               "lấy tám cửa sổ mỗi mặt phẳng để tiết kiệm bộ nhớ, suy luận dùng đủ 72 cửa sổ. Hai CNN đầu tiên được "
+               "gộp theo hạng để chấm; bản cuối mở rộng thành sáu CNN. Cách huấn luyện ở slide tiếp sau phần attention.")
+    return f'''<section class="slide" data-ghi-chu="{h.escape(ghi_chu)}" data-k="c13">
+  <span class="eyebrow">7 · Giai đoạn 2: CNN 2.5D</span>
+  <h2>CNN 2.5D: từ cửa sổ ảnh tới 12 dự đoán</h2>
+  <div class="cnn-moi">
+    <div class="cnn-luot">
+      <div class="the"><span class="muc-nho">01 · ĐẦU VÀO</span><h3>Cửa sổ 2.5D</h3>
+        <div class="cnn-lat"><i>Lát trước</i><i>Lát giữa</i><i>Lát sau</i></div>
+        <p>Ba lát lân cận → ba kênh ảnh cho CNN 2D.</p><span class="gc">Mỗi cửa sổ: 3 × 256 × 256.</span></div>
+      <div class="the"><span class="muc-nho">02 · BACKBONE</span><h3>EfficientNet</h3>
+        <div class="cnn-model"><b>B3</b><span>hoặc</span><b>V2-B2</b></div>
+        <p>Trích đặc trưng từ mỗi cửa sổ.</p><span class="gc">Khởi tạo ImageNet; huấn luyện toàn bộ trên MRI.</span></div>
+      <div class="the"><span class="muc-nho">03 · HEAD</span><h3>Attention + phân loại</h3>
+        <p>Gộp đặc trưng các cửa sổ, riêng cho từng bệnh.</p><div class="cnn-dau-ra">12 logit → sigmoid → 12 điểm</div>
+        <span class="gc">Một ca có thể có nhiều bệnh; tổng điểm không cần bằng 1.</span></div>
+    </div>
+    <div class="hai cnn-thong-so">
+      <div class="the"><b>Khối ảnh của một ca</b><span>3 mặt phẳng × 24 lát × 256 × 256</span><p class="gc">Ưu tiên series nhạy dịch; chuẩn hoá phân vị 1–99 theo cả series.</p></div>
+      <div class="the"><b>Số cửa sổ dùng trong mạng</b><span>Train: 3 × 8 = 24 · Suy luận: 3 × 24 = 72</span><p class="gc">Mỗi lát làm tâm một cửa sổ khi suy luận; lặp lát tại biên.</p></div>
+    </div>
+    <p class="giai-nghia"><b>Backbone</b> trích đặc trưng; <b>head</b> gộp và dự đoán. Giai đoạn 2 huấn luyện cả hai phần.</p>
   </div>
   {chan()}
 </section>'''
 
 
 def slide_attention() -> str:
-    """Cong thuc 3.1-3.4 cua bao cao (muc 3.4)."""
-    ct = [("Đặc trưng cửa sổ k", "f<sub>k</sub> = LayerNorm( E(x<sub>k</sub>) + e<sub>p(k)</sub> )"),
-          ("Điểm chú ý, 12 bệnh cùng lúc", "s<sub>k</sub> = U · tanh( W f<sub>k</sub> + b ) + c"),
-          ("Softmax theo cửa sổ, riêng bệnh l", "a<sub>k,l</sub> = exp(s<sub>k,l</sub>) / Σ<sub>j</sub> exp(s<sub>j,l</sub>)"),
-          ("Gộp rồi dự đoán", "g<sub>l</sub> = Σ<sub>k</sub> a<sub>k,l</sub> f<sub>k</sub>,&nbsp;&nbsp; p<sub>l</sub> = σ( w<sub>l</sub> · g<sub>l</sub> + b<sub>l</sub> )")]
-    o = "".join(f'<div><span>{t}</span><code class="ct">{c}</code></div>' for t, c in ct)
-    ghi_chu = ("Đây là phần đầu attention của giai đoạn 2. Mỗi cửa sổ 2.5D qua EfficientNet thành một vector, cộng vector "
-               "nhúng của mặt phẳng. Một mạng nhỏ hai lớp cho điểm chú ý của 12 bệnh cùng lúc, rồi softmax lấy theo chiều "
-               "cửa sổ, riêng cho từng bệnh. Khác với attention pooling gốc, mỗi bệnh có một cột trọng số và một vector "
-               "riêng, nên lát quan trọng của bệnh phổ biến không lấn lát của bệnh hiếm. Hàm mất mát là binary "
-               "cross-entropy trên nhãn mềm. Trọng số a này cũng là thứ web demo dùng để chỉ lát mô hình chú ý.")
+    ghi_chu = ("Head là phần gộp đặc trưng và dự đoán phía sau backbone. Mỗi cửa sổ qua EfficientNet thành vector "
+               "f, cộng nhúng mặt phẳng rồi chuẩn hoá. Mạng nhỏ hai lớp chấm điểm s cho từng bệnh; softmax theo chiều "
+               "cửa sổ tạo trọng số a. Mỗi bệnh có một bộ trọng số riêng, dùng để cộng các vector thành g của chính "
+               "bệnh đó. Lớp tuyến tính rồi sigmoid tạo điểm p. Softmax ở đây phân phối chú ý giữa các cửa sổ; sigmoid "
+               "tạo điểm riêng cho 12 bệnh. Mặt phẳng thiếu được mask nên trọng số bằng 0. Trọng số chú ý chỉ ra cửa "
+               "sổ được dùng nhiều, chưa chứng minh vị trí tổn thương. Loss huấn luyện là BCE với logits trên nhãn mềm.")
     return f'''<section class="slide" data-ghi-chu="{h.escape(ghi_chu)}" data-k="attention">
   <span class="eyebrow">7 · Giai đoạn 2: CNN 2.5D</span>
-  <h2>Attention riêng từng bệnh: mỗi bệnh tự chọn lát của mình</h2>
-  <div class="hai" style="min-height:0">
-    <div class="the ct-the">{o}</div>
-    <div class="the"><span class="tt">Đọc công thức</span>
-      <ul class="ds" style="font-size:27px; gap:20px">
-        <li><b>K cửa sổ mỗi ca:</b> huấn luyện 3 × 8 = 24, suy luận 3 × 24 = 72 (mỗi lát làm tâm một cửa sổ).</li>
-        <li><b>Mỗi bệnh một cột trọng số riêng:</b> xác suất bệnh l chỉ phụ thuộc vector gộp của chính nó, nên bệnh phổ biến không lấn bệnh hiếm.</li>
-        <li><b>Mặt phẳng thiếu</b> nhận điểm −∞ trước softmax, trọng số bằng 0.</li>
-        <li><b>Mất mát:</b> binary cross-entropy trên nhãn mềm (nhãn LLM chia 100).</li>
-      </ul></div>
+  <h2>Attention: weight riêng cho từng bệnh</h2>
+  <div class="att-moi">
+    <div class="hai">
+      <div class="the ct-the">
+        <div><span>01 · Backbone mô tả cửa sổ ảnh</span>
+          <code class="ct">f<sub>k</sub> = LayerNorm( E(x<sub>k</sub>) + e<sub>p(k)</sub> )</code></div>
+        <div><span>02 · Head chấm điểm, softmax theo cửa sổ</span>
+          <code class="ct">s<sub>k</sub> = MLP(f<sub>k</sub>)<br>a<sub>k,l</sub> = softmax<sub>k</sub>(s<sub>k,l</sub>)</code></div>
+        <div><span>03 · Gộp riêng từng bệnh, rồi sigmoid</span>
+          <code class="ct">g<sub>l</sub> = Σ<sub>k</sub> a<sub>k,l</sub> f<sub>k</sub><br>p<sub>l</sub> = σ( w<sub>l</sub> · g<sub>l</sub> + b<sub>l</sub> )</code></div>
+      </div>
+      <div class="the att-giai-thich">
+        <h3>Các ký hiệu cần hiểu</h3>
+        <div><b>f<sub>k</sub> · Đặc trưng</b><p>Vector mô tả cửa sổ thứ k; có thêm thông tin mặt phẳng.</p></div>
+        <div><b>a<sub>k,l</sub> · Mức chú ý</b><p>Trọng số cửa sổ k cho bệnh l; tổng trên các cửa sổ bằng 1.</p></div>
+        <div><b>g<sub>l</sub> → p<sub>l</sub> · Dự đoán</b><p>Vector gộp riêng của bệnh l → điểm trong khoảng 0–1.</p></div>
+        <p class="gc">MLP: mạng nhỏ hai lớp, lớp ẩn 256. σ: sigmoid. k: cửa sổ; l: bệnh.</p>
+      </div>
+    </div>
+    <div class="giai-nghia"><b>Softmax:</b> chia chú ý giữa các cửa sổ. <b>Sigmoid:</b> cho điểm riêng từng bệnh.
+      Mặt phẳng thiếu có trọng số 0; attention chưa phải khoanh vùng tổn thương.</div>
   </div>
   {chan()}
 </section>'''
@@ -452,7 +536,8 @@ def slide_giao_thuc(hang: str) -> str:
   <div style="display:grid; gap:44px; min-height:0; align-content:start">
     <div class="ong">{hang}
     </div>
-    <div class="luu-y"><b>Rút kinh nghiệm từ lần đo lại</b><p>Ở giai đoạn 1, chọn epoch theo điểm của chính các ca đang chấm làm điểm lạc quan: 0,811 đo lại chỉ còn 0,764. Ở giai đoạn 2, số epoch, trọng số EMA và cách gộp các CNN đều chốt trước; khoảng tin cậy tính bằng bootstrap 2.000 lần.</p></div>
+    <div class="luu-y"><b>Rút kinh nghiệm từ lần đo lại</b><p>Ở giai đoạn 1, chọn epoch theo điểm của chính các ca đang chấm làm điểm lạc quan: 0,811 đo lại chỉ còn 0,764. Ở giai đoạn 2, số epoch, trọng số EMA và cách gộp các CNN đều chốt trước; khoảng tin cậy tính bằng bootstrap 2.000 lần.</p>
+      <p><b>Loss:</b> BCEWithLogits trên soft label · <b>Optimizer:</b> AdamW · <b>EMA:</b> 0,999</p></div>
   </div>
   {chan()}
 </section>'''
@@ -512,39 +597,61 @@ def slide_phan_tich_ca(D: dict) -> str:
 
 
 def slide_gioi_han() -> str:
-    ghi_chu = ("Giới hạn đầu tiên là 58 ca: khoảng tin cậy vẫn rộng, và tập này lệch so với toàn bộ dữ liệu vì không ca "
-               "nào lành. 58 ca không vào huấn luyện ở giai đoạn 2 nhưng đã dùng để kiểm định chéo ở giai đoạn 1 và được "
-               "xem nhiều lần khi phát triển, nên đây là đánh giá nội bộ. Chọn CNN làm kết quả chính thay vì bản gộp "
-               "50/50 là chọn một trong hai sau khi thấy điểm; chênh 0,033 nên kết luận không đổi, nhưng nhóm ghi rõ. "
-               "Nhãn huấn luyện là nhãn LLM, chỉ khớp bác sĩ khoảng 81% số ô, và mô hình có thể học lối tắt theo hãng "
-               "máy mà nhóm chưa đo.")
+    cac_y = [
+        ("01 · TẬP ĐÁNH GIÁ", "Chỉ 58 ca", "Không có ca hoàn toàn lành; trung bình 4,1 bệnh/ca. Khoảng tin cậy còn rộng."),
+        ("02 · TÍNH ĐỘC LẬP", "Đánh giá nội bộ", "58 ca đã được xem khi phát triển; giai đoạn 1 dùng kiểm định chéo. Chưa có tập test độc lập."),
+        ("03 · CHẤT LƯỢNG NHÃN", "Nhãn LLM có nhiễu", "Khớp bác sĩ khoảng 81% số ô. Điểm dự đoán chưa được hiệu chỉnh xác suất."),
+        ("04 · KIỂM CHỨNG KIẾN TRÚC", "Chưa làm ablation", "Chưa tách đóng góp của 2.5D và attention; chưa đo ảnh hưởng của lối tắt theo hãng máy."),
+    ]
+    the = "".join(f'<div class="the"><span class="muc-nho">{a}</span><h3>{b}</h3><p>{c}</p></div>' for a, b, c in cac_y)
+    ghi_chu = ("Nhóm nêu bốn giới hạn. Tập bác sĩ chỉ có 58 ca, không có ca hoàn toàn lành nên kết quả chưa đại diện "
+               "cho toàn bộ dữ liệu. Tập này không vào train giai đoạn 2 nhưng đã dùng kiểm định chéo ở giai đoạn 1 và "
+               "được xem khi phát triển, nên đây là đánh giá nội bộ. Nhãn LLM có nhiễu và xác suất chưa hiệu chỉnh. "
+               "Nhóm cũng chưa ablation, tức bỏ từng thành phần để đo đóng góp riêng của 2.5D và attention, hoặc đo "
+               "ảnh hưởng của hãng máy. Việc chọn CNN thay bản gộp 50/50 sau khi xem điểm cũng được ghi rõ; chênh lệch "
+               "là 0,033 trên tập này. Mô hình hiện phục vụ nghiên cứu, chưa được kiểm chứng cho sử dụng lâm sàng.")
     return f'''<section class="slide" data-ghi-chu="{h.escape(ghi_chu)}" data-k="gioi_han">
   <span class="eyebrow">9 · Giới hạn và hướng tiếp</span>
-  <h2>Điều bài này chưa làm được</h2>
-  <div class="the" style="align-self:start; padding:38px 44px">
-    <ul class="ds" style="font-size:30px; gap:26px">
-      <li><b>58 ca là trần cứng.</b> Khoảng tin cậy rộng khoảng 0,06–0,09, và tập này lệch: không ca nào lành, trung bình 4,1 bệnh mỗi ca.</li>
-      <li><b>58 ca đã được xem nhiều lần</b> khi phát triển (giai đoạn 1 dùng để kiểm định chéo): đây là đánh giá nội bộ, không phải test độc lập.</li>
-      <li><b>Chọn CNN thay bản gộp 50/50</b> là chọn 1 trong 2 sau khi xem điểm. Chênh 0,033 nên kết luận không đổi, nhưng ghi rõ.</li>
-      <li><b>Nhãn huấn luyện là nhãn LLM</b>, khớp bác sĩ khoảng 81% số ô. Xác suất chưa hiệu chỉnh; mô hình có thể học lối tắt theo hãng máy, chưa đo được ảnh hưởng.</li>
-    </ul></div>
+  <h2>Giới hạn: kết quả hiện là đánh giá nội bộ</h2>
+  <div class="gh-moi"><div class="gh-luoi">{the}</div>
+    <p class="gc gh-minh-bach">Lựa chọn CNN thay bản gộp 50/50 sau khi xem điểm được ghi rõ trong báo cáo. Chưa đánh giá lâm sàng độc lập.</p>
+  </div>
   {chan()}
 </section>'''
 
 
 def slide_huong_tiep() -> str:
-    the = [("01", "Tập kiểm tra lớn hơn, độc lập", "Có nhãn bác sĩ, chưa từng xem khi phát triển, để phân xử các chênh lệch nhỏ cỡ 0,01."),
-           ("02", "Độ phân giải và số lát cao hơn", "Cho tổn thương nhỏ; viêm màng hoạt dịch (0,718) và thoái hoá khoang ngoài (0,840) còn yếu nhất."),
-           ("03", "Thêm seed và backbone rồi gộp", "6 CNN hơn 2 CNN +0,011; mỗi mô hình thêm khoảng 3 giờ GPU miễn phí.")]
-    o = "".join(f'<div class="b"><span class="so">{s}</span><b>{t}</b><span>{m}</span></div>' for s, t, m in the)
-    ghi_chu = ("Hướng tiếp theo, xếp theo thứ tự nên làm. Quan trọng nhất là một tập kiểm tra có nhãn lớn hơn và độc lập, "
-               "vì với 58 ca thì các chênh lệch cỡ 0,01 chưa phân xử được. Sau đó tăng độ phân giải và số lát cho các tổn "
-               "thương nhỏ, rồi thêm seed và backbone để gộp.")
+    cac_y = [
+        ("01", "Tập kiểm tra độc lập", "Bổ sung ca có nhãn bác sĩ, gồm cả ca hoàn toàn lành và đa dạng hãng máy.", "Ưu tiên cao nhất"),
+        ("02", "Hiệu chỉnh và chọn ngưỡng", "Hiệu chỉnh xác suất, chọn ngưỡng riêng từng bệnh trên tập tách biệt; đánh giá độ nhạy và độ đặc hiệu.", "Để diễn giải đầu ra"),
+        ("03", "Kiểm chứng rồi cải thiện mô hình", "Ablation 2.5D, attention; thử thêm số lát, độ phân giải và các backbone hoặc seed khác.", "Đo đóng góp từng thay đổi"),
+    ]
+    hang = "".join(f'<div class="ht-hang"><span class="ht-so">{a}</span><div><h3>{b}</h3><span>{d}</span></div><p>{c}</p></div>'
+                   for a, b, c, d in cac_y)
+    ghi_chu = ("Ba hướng phát triển theo thứ tự ưu tiên. Trước tiên là tập kiểm tra lớn hơn, độc lập, có ca hoàn toàn "
+               "lành và đa dạng hãng máy. Thứ hai là hiệu chỉnh xác suất và chọn ngưỡng riêng từng bệnh trên tập phát "
+               "triển tách biệt, rồi đánh giá trên tập test độc lập. Cuối cùng là ablation: bỏ từng thành phần để đo "
+               "đóng góp, sau đó thử thêm số lát, độ phân giải, backbone và seed. Đây là hướng đề xuất, chưa phải các "
+               "thí nghiệm nhóm đã hoàn thành; không khẳng định tăng độ phân giải sẽ cải thiện mọi bệnh.")
     return f'''<section class="slide" data-ghi-chu="{h.escape(ghi_chu)}" data-k="huong_tiep">
   <span class="eyebrow">9 · Giới hạn và hướng tiếp</span>
-  <h2>Hướng tiếp, theo thứ tự nên làm</h2>
-  <div class="qt ht">{o}</div>
+  <h2>Ba hướng phát triển theo thứ tự ưu tiên</h2>
+  <div class="ht-moi">{hang}</div>
   {chan()}
+</section>'''
+
+
+def slide_cam_on(tt: dict) -> str:
+    ten = " · ".join(h.escape(sv["ten"]) for sv in tt["sinh_vien"])
+    ghi_chu = "Nhóm em xin cảm ơn quý thầy trong hội đồng đã lắng nghe. Nhóm em xin nhận các câu hỏi và góp ý ạ."
+    return f'''<section class="slide toi" data-ghi-chu="{h.escape(ghi_chu)}" data-k="cam_on">
+  <div class="goc"><div>RSNA KNEE · PBL6</div><div>PHÁT HIỆN BẤT THƯỜNG ĐẦU GỐI TRÊN MRI</div></div>
+  <div class="cam-on"><span class="cam-nhan">CẢM ƠN HỘI ĐỒNG</span>
+    <h1>Cảm ơn quý thầy<br>đã lắng nghe</h1>
+    <p>Nhóm xin nhận câu hỏi và góp ý.</p>
+    <div class="cam-ten">{ten}</div>
+  </div>
+  <div class="goc"><div>MRI đa mặt phẳng · Nhãn yếu từ báo cáo · CNN 2.5D</div><div class="trang"></div></div>
 </section>'''
 
 
@@ -751,12 +858,95 @@ code.ct sub { font-size:0.62em; }
 .qt.wk-luot code { font:inherit; white-space:nowrap; color:var(--muc); background:none; border:0; padding:0; }
 """
 
+CSS_THEM += """
+/* Các slide được biên tập cho máy chiếu: khối nội dung cố định, chữ thân >= 25 px. */
+.muc-nho { font:500 20px/1.35 var(--f-so); letter-spacing:0.06em; color:var(--muc-3); }
+.giai-nghia { font-size:25px; line-height:1.45; color:var(--muc-2); padding:18px 24px; border-left:5px solid var(--chinh); background:#eaf1f8; }
+.giai-nghia b { color:var(--muc); }
+.lq-moi, .kt-moi, .cnn-moi, .att-moi, .gh-moi { display:grid; align-content:start; gap:26px; min-height:0; }
+.lq-moi > .hai { align-items:stretch; }
+.lq-nhanh { padding:30px 34px; gap:22px; min-height:355px; }
+.lq-nhanh h3 { font-size:35px; line-height:1.25; }
+.lq-nhanh p { font-size:28px; line-height:1.45; color:var(--muc-2); }
+.lq-nhanh p.gc, .lq-moi > .gc { font-size:23px; color:var(--muc-3); }
+.lq-diem { display:flex; align-items:center; gap:28px; padding:18px 0; border-top:1px solid var(--ke); border-bottom:1px solid var(--ke); }
+.lq-diem b { color:var(--chinh); font-size:44px; white-space:nowrap; }
+.lq-diem span { font-size:25px; color:var(--muc-2); }
+.lq-chuoi { display:flex; flex-wrap:wrap; gap:10px; }
+.lq-chuoi span { font-size:22px; padding:6px 12px; border:1px solid var(--ke); border-radius:6px; background:var(--nen); }
+.lq-de-tai { border-left:6px solid var(--phu); padding:20px 28px; display:grid; gap:8px; background:#e8f5ef; }
+.lq-de-tai > span { color:#117653; font:500 19px var(--f-so); letter-spacing:0.08em; }
+.lq-de-tai b { font-size:34px; }
+.lq-de-tai p { font-size:27px; color:var(--muc-2); }
+.kt-luot { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:34px; }
+.kt-luot > div { position:relative; display:grid; gap:12px; align-content:start; background:var(--mat); border:1.5px solid var(--ke); border-radius:9px; padding:24px; min-height:168px; }
+.kt-luot b { font-size:28px; line-height:1.25; }
+.kt-luot span { font-size:24px; line-height:1.4; color:var(--muc-2); }
+.kt-luot > div:not(:last-child)::after { content:"→"; position:absolute; right:-29px; top:60px; font-size:28px; color:var(--muc-2); }
+.kt-luot .kt-hoc { border-color:var(--chinh); box-shadow:inset 4px 0 var(--chinh); }
+.kt-duoi { grid-template-columns:1.15fr 1fr; gap:30px; align-items:stretch; }
+.kt-duoi h3 { font-size:31px; }
+.head-bang { font-size:23px; }
+.head-bang th { font-size:20px; }
+.head-bang td { padding:10px 12px 10px 0; }
+.head-bang th:first-child, .head-bang td:first-child { width:70px; }
+.head-giai-thich { gap:18px; }
+.head-giai-thich p { font-size:26px; line-height:1.45; color:var(--muc-2); }
+.head-giai-thich p.gc { font-size:22px; }
+.head-chot { color:var(--chinh); font-size:25px; border-top:1px solid var(--ke); padding-top:16px; }
+.cnn-luot { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px; }
+.cnn-luot .the { position:relative; gap:22px; padding:28px 30px; min-height:320px; }
+.cnn-luot .the:not(:last-child)::after { content:"→"; position:absolute; right:-31px; top:130px; font-size:30px; color:var(--muc-2); }
+.cnn-luot h3 { font-size:34px; line-height:1.2; }
+.cnn-luot p { font-size:27px; line-height:1.4; color:var(--muc-2); }
+.cnn-luot .gc { font-size:23px; }
+.cnn-lat { display:flex; gap:10px; }
+.cnn-lat i { padding:18px 12px; flex:1; text-align:center; background:#d9e7f6; border:1px solid #a6c5e8; border-radius:5px; font-style:normal; font-size:22px; color:#155397; }
+.cnn-lat i:nth-child(2) { background:#2a78d6; color:white; }
+.cnn-model { display:flex; gap:22px; align-items:center; color:var(--chinh); }
+.cnn-model b { font-size:45px; }
+.cnn-model span { font-size:24px; color:var(--muc-3); }
+.cnn-dau-ra { font-size:25px; color:var(--chinh); border-top:1px solid var(--ke); padding-top:14px; }
+.cnn-thong-so { gap:30px; }
+.cnn-thong-so .the { gap:8px; padding:22px 28px; }
+.cnn-thong-so b { font-size:26px; }
+.cnn-thong-so span { font-size:29px; color:var(--chinh); }
+.cnn-thong-so .gc { font-size:22px; }
+.att-moi .hai { align-items:stretch; gap:32px; }
+.att-moi .ct-the { gap:26px; padding:28px 32px; }
+.att-moi .ct-the > div { gap:12px; }
+.att-moi code.ct { font-size:35px; line-height:1.35; }
+.att-giai-thich { gap:24px; padding:30px 34px; }
+.att-giai-thich h3 { font-size:32px; }
+.att-giai-thich > div { display:grid; gap:8px; }
+.att-giai-thich b { font-size:29px; color:var(--chinh); }
+.att-giai-thich p { font-size:26px; line-height:1.4; color:var(--muc-2); }
+.att-giai-thich p.gc { font-size:23px; padding-top:16px; border-top:1px solid var(--ke); }
+.gh-luoi { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:26px; }
+.gh-luoi .the { min-height:240px; padding:28px 32px; gap:14px; }
+.gh-luoi h3 { font-size:39px; line-height:1.2; }
+.gh-luoi p { font-size:28px; line-height:1.45; color:var(--muc-2); }
+.gh-minh-bach { border-left:5px solid var(--cu); padding:12px 22px; font-size:24px; color:var(--muc-2); }
+.ht-moi { display:grid; gap:24px; align-content:start; }
+.ht-hang { display:grid; grid-template-columns:76px 490px minmax(0,1fr); gap:28px; align-items:center; padding:30px 34px; min-height:180px; border:1.5px solid var(--ke); border-radius:10px; background:var(--mat); }
+.ht-hang:first-child { border-color:var(--phu); box-shadow:inset 5px 0 var(--phu); }
+.ht-so { font-size:48px; color:var(--chinh); font-variant-numeric:tabular-nums; }
+.ht-hang h3 { font-size:33px; line-height:1.25; }
+.ht-hang > div > span { display:block; margin-top:10px; font-size:22px; color:var(--muc-3); }
+.ht-hang p { font-size:28px; line-height:1.45; color:var(--muc-2); }
+.cam-on { display:grid; gap:30px; align-content:center; position:relative; padding-left:70px; }
+.cam-on .cam-nhan { font:500 22px var(--f-so); letter-spacing:0.15em; color:#7fb6f5; }
+.slide.toi .cam-on h1 { max-width:none; font-size:120px; line-height:1.08; }
+.cam-on > p { font-size:36px; color:var(--phim-chu); }
+.cam-ten { width:max-content; max-width:100%; margin-top:30px; padding-top:22px; border-top:1px solid #46576a; font-size:27px; color:var(--phim-mo); }
+"""
+
 # Slide noi dung dồn len tren, trong 150-520 px o nua duoi (do 28/11): phong noi dung (zoom) toi muc lon nhat
 # con vua khung, chua >= 70 px toi chan trang va khong tran le phai; toi da 1,4 lan. Chay sau khi JS ve xong
 # bieu do (data-xong). Slide anh chup/ROC/phan tich ca da day, slide toi (bia, ket luan) giu nguyen.
 VUA_KHUNG = """<script>
 (() => {
-  const BO = ["web", "roc", "phan_tich_ca"], TRAN = 1812, DEM = 70;
+  const BO = ["web", "roc", "phan_tich_ca", "lien_quan", "c4", "c13", "attention", "gioi_han", "huong_tiep"], TRAN = 1812, DEM = 70;
   const TRAN_ZOOM = { huong_tiep: 1.6, giao_thuc: 1.6, gioi_han: 1.5 };   // slide it chu: cho phong hon
   const do_la = (sec, chan) => {
     const r0 = sec.getBoundingClientRect(); let day = 0, phai = 0;
@@ -834,7 +1024,7 @@ def main() -> None:
            "eda": lambda: slide_eda(D, T), "quy_trinh": slide_quy_trinh, "tien_xu_ly": lambda: slide_tien_xu_ly(T),
            "attention": slide_attention, "giao_thuc": lambda: slide_giao_thuc(hang_gt), "roc": lambda: slide_roc(D),
            "phan_tich_ca": lambda: slide_phan_tich_ca(D), "web_kien_truc": slide_web_kien_truc, "web": lambda: slide_web(ANH_WEB),
-           "gioi_han": slide_gioi_han, "huong_tiep": slide_huong_tiep}
+           "gioi_han": slide_gioi_han, "huong_tiep": slide_huong_tiep, "cam_on": lambda: slide_cam_on(tt)}
     hien = [bia(tt, logo_tu_mau(tt["mau_docx"]))]
     for g in GIU:
         s = moi[g]() if isinstance(g, str) else (gd2 if g == 13 else sua_slide(cu[g - 1]))
@@ -846,7 +1036,8 @@ def main() -> None:
     if sorted(i for _, r, _ in NGUOI_NOI for i in r) != list(range(1, len(hien) + 1)):
         raise SystemExit(f"NGUOI_NOI khong chia dung {len(hien)} slide: sua NGUOI_NOI")
     # slide ket luan: ghi chu cap nhat 0.896
-    hien[-1] = re.sub(r'data-ghi-chu="[^"]*"', f'data-ghi-chu="{h.escape(GHI_CHU_KET)}"', hien[-1], count=1)
+    hien[-2] = re.sub(r'data-ghi-chu="[^"]*"', f'data-ghi-chu="{h.escape(GHI_CHU_KET)}"', hien[-2], count=1)
+    hien[-2] = hien[-2].replace("CẢM ƠN · HỎI ĐÁP", "PHÁT HIỆN BẤT THƯỜNG ĐẦU GỐI TRÊN MRI")
     an = [re.sub(r'^<section class="slide[^"]*"', '<div hidden data-bo="1"', s).replace("</section>", "</div>")
           for i, s in enumerate(cu, 1) if i not in GIU and i != 1]
     an.append(re.sub(r'^<section class="slide[^"]*"', '<div hidden data-bo="1"', cu[0]).replace("</section>", "</div>")
@@ -866,6 +1057,12 @@ def main() -> None:
     # Ghi chu GD2 cu noi ca phan giao thuc (nay o slide sau): bo cau cuoi
     than = thay_dung_mot(than, " Giao thức chốt trước: 12 epoch, trọng số EMA ở epoch cuối, 58 ca bác sĩ không bao giờ vào train.\"",
                          " Cách huấn luyện được chốt trước, ở slide sau.\"")
+    # Bien tap lai kien truc sau cac phep thay legacy; giu id JS can dien so lieu.
+    for khoa, html_moi in (("c4", slide_dinov2()), ("c13", slide_cnn())):
+        mau = rf'<section class="slide[^\"]*"[^>]*data-k="{khoa}"[^>]*>.*?</section>'
+        than, n_thay = re.subn(mau, lambda _: html_moi, than, flags=re.S)
+        if n_thay != 1:
+            raise SystemExit(f"Khong tim thay dung mot slide {khoa} de bien tap")
     # Xu ly tung nut chu/ghi chu, khong doi thuoc tinh width, du lieu D hay cu phap JS.
     for m in list(re.finditer(r'data-ghi-chu="[^"]*"|>[^<>]+<', than)):
         tim = m.group(0)
@@ -937,11 +1134,41 @@ def main() -> None:
     # chu do JS dien (chan trang, dong phu slide ket luan) cung thong nhat thuat ngu
     trang_html = (trang_html.replace("58 ca gold", "58 ca bác sĩ").replace("tự gắn", "tự gán").replace("Tự gắn", "Tự gán")
                   .replace("điểm gold", "điểm ca bác sĩ").replace("CA GOLD`", "CA BÁC SĨ`"))
+    # Thuật ngữ trên slide và speaker notes giữ tiếng Anh theo yêu cầu chủ project.
+    # Thay cả chuỗi JS tạo nhãn biểu đồ; không sửa số liệu hay identifier.
+    for cu, moi in (
+        ("đóng băng", "frozen"), ("Đóng băng", "Frozen"), ("ĐÓNG BĂNG", "FROZEN"),
+        ("hàm mất mát", "loss function"), ("Hàm mất mát", "Loss function"),
+        ("Mất mát", "Loss"), ("mất mát", "loss"),
+        ("huấn luyện", "train"), ("Huấn luyện", "Train"),
+        ("kiểm định chéo", "cross-validation"),
+        ("vector đặc trưng", "feature vector"), ("Đặc trưng", "Feature"), ("đặc trưng", "feature"),
+        ("nhúng mặt phẳng", "plane embedding"),
+        ("trọng số chú ý", "attention weight"), ("Trọng số chú ý", "Attention weight"),
+        ("Mức chú ý", "Attention weight"), ("mức chú ý", "attention weight"),
+        ("điểm chú ý", "attention score"),
+        ("trọng số EMA", "EMA weights"), ("Trọng số EMA", "EMA weights"),
+        ("trọng số", "weight"), ("Trọng số", "Weight"),
+        ("Hiệu chỉnh xác suất", "Calibration"), ("hiệu chỉnh xác suất", "calibration"),
+        ("Hiệu chỉnh và chọn ngưỡng", "Calibration và chọn threshold"), ("ngưỡng", "threshold"),
+    ):
+        trang_html = trang_html.replace(cu, moi)
+    trang_html = trang_html.replace(
+        "DINOv2 yếu hơn quá xa nên chỉ thêm nhiễu.",
+        "Phép gộp này không cải thiện kết quả trên tập đánh giá.")
+    trang_html = trang_html.replace(
+        "Nhưng CNN học từ nhãn tự gán vẫn tốt ngang", "CNN: chưa thấy khác biệt rõ giữa hai nguồn nhãn")
+    trang_html = trang_html.replace(
+        'CNN nhãn công khai <span class="so">${f(g2.gop_2_cnn_cong_khai.auc, 3)}</span>.`;',
+        'CNN nhãn công khai <span class="so">${f(g2.gop_2_cnn_cong_khai.auc, 3)}</span>. KTC hiệu số [${f(D.cuoi.so_sanh.gop_2_cnn_tu_gan.ci[0], 3)}; +${f(D.cuoi.so_sanh.gop_2_cnn_tu_gan.ci[1], 3)}] chứa 0.`;')
     RA.mkdir(parents=True, exist_ok=True)
     trang_html = thay_dung_mot(trang_html, "</html>", VUA_KHUNG + "</html>")
     trang = RA / "slide.html"
     trang.write_text(trang_html, encoding="utf-8")
     print(f"{len(hien)} slide -> {trang.relative_to(REPO)}")
+
+    if "--html-only" in sys.argv:
+        return
 
     spec = importlib.util.spec_from_file_location("xuat70", REPO / "scripts" / "70_xuat_bao_cao.py")
     m70 = importlib.util.module_from_spec(spec)

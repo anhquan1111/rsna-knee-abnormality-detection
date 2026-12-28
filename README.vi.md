@@ -4,15 +4,17 @@ Dự đoán 12 bất thường đầu gối từ MRI đa mặt phẳng, trong đ
 
 Toàn bộ pipeline tự dựng từ file DICOM thô tới dự đoán, không dùng lại checkpoint của người khác. Dự án làm trong khuôn khổ PBL.
 
-*[English version →](README.md)* · **Báo cáo bảo vệ:** `reports/pbl6/Bao_Cao_PBL6.pdf` · **Slide bảo vệ (26 trang):** `reports/pbl6/slide/Slide_PBL6.pptx` · **Tóm tắt để trình bày:** [`TRINH_BAY.md`](TRINH_BAY.md)
+*[English version →](README.md)* · **Báo cáo bảo vệ:** `reports/pbl6/Bao_Cao_PBL6.pdf` · **Slide bảo vệ (27 trang):** `reports/pbl6/slide/Slide_PBL6.pptx` · **Tóm tắt để trình bày:** [`TRINH_BAY.md`](TRINH_BAY.md)
 
 ## Mở web và trình diễn bằng file ZIP
+
+Bộ slide PBL6 hiện có **27 trang**: Tuân nói 1–12, Quân nói 13–27 (trang 27 cảm ơn và hỏi đáp). Giữ thuật ngữ kỹ thuật tiếng Anh như frozen backbone, head, attention, loss, train, fine-tune, sigmoid và softmax; phần giải nghĩa viết bằng tiếng Việt.
 
 | Cổng | Địa chỉ trên máy | Dùng để làm gì |
 |---|---|---|
 | **8790** | <http://127.0.0.1:8790/> | Web demo: chọn ca mẫu hoặc tải ảnh DICOM, chạy mô hình và xem kết quả |
 | **8791** | <http://127.0.0.1:8791/Bao_Cao_PBL6.pdf> | Đọc báo cáo PBL6 |
-| **8791** | <http://127.0.0.1:8791/slide/slide.html> | Xem bộ 26 slide; PDF ở `/slide/Slide_PBL6.pdf` |
+| **8791** | <http://127.0.0.1:8791/slide/slide.html> | Xem bộ 27 slide; PDF ở `/slide/Slide_PBL6.pdf` |
 
 `127.0.0.1` là máy đang dùng; số phía sau dấu `:` là cổng của dịch vụ. Các địa chỉ chỉ mở được khi máy chủ tương ứng đang chạy. Hai dịch vụ chỉ nghe trên `127.0.0.1`.
 
@@ -43,7 +45,7 @@ Khi chọn **ca mẫu**, web kèm nhãn bác sĩ để đối chiếu. Khi gửi
 
 Web lấy **trung bình xác suất 5 CNN**. Kết quả chính trong báo cáo lấy **trung bình hạng 6 CNN trên 58 ca**. Hai cách đều đạt macro AUC khoảng 0,896 trên tập đánh giá nội bộ; các ca mẫu được chọn để minh hoạ, không đại diện cho toàn bộ tập.
 
-Tài liệu học tại máy: `reports/pbl6/Hiểu báo cáo.md` (toàn bộ đồ án), `reports/pbl6/Quân.md` (slide 13–26), `reports/pbl6/Tuân.md` (slide 1–12). Thư mục PBL6 và dữ liệu ZIP không đưa vào Git. Bộ cũ `reports/slide/slide.html` cùng khung `reports/bao_cao/` vẫn là đầu vào của script dựng báo cáo/slide PBL6; cần giữ để dựng lại.
+Tài liệu học tại máy: `reports/pbl6/Hiểu báo cáo.md` (toàn bộ đồ án), `reports/pbl6/Quân.md` (slide 13–27), `reports/pbl6/Tuân.md` (slide 1–12). Thư mục PBL6 và dữ liệu ZIP không đưa vào Git. Bộ cũ `reports/slide/slide.html` cùng khung `reports/bao_cao/` vẫn là đầu vào của script dựng báo cáo/slide PBL6; cần giữ để dựng lại.
 
 ---
 
@@ -331,7 +333,9 @@ Phiên bản **ghim trong `uv.lock`**. Nhiều con số trong tài liệu gắn 
 | Chấm bộ gộp theo epoch cố định, kèm nhiều seed (~1 phút) | `python scripts/48_do_theo_epoch.py --cham` | máy |
 | Thêm một seed | `python scripts/48_do_theo_epoch.py --ten <thanh phan> --epochs 9 --seed 7` | máy |
 | **Xuất báo cáo trực quan** | `python scripts/70_xuat_bao_cao.py` → `reports/bao_cao_pbl.html` | máy |
-| **Xuất slide** (15 slide PNG 4K + PPTX có ghi chú thuyết trình + PDF) | `python scripts/70_xuat_bao_cao.py --slide` → `reports/slide/` | máy, cần Chrome/Edge |
+| **Xuất slide nền** (21 slide, đầu vào của PBL6) | `python scripts/70_xuat_bao_cao.py --slide` → `reports/slide/` | máy, cần Chrome/Edge |
+| **Xuất slide bảo vệ PBL6** (27 slide PNG 4K + PDF + PPTX có speaker notes) | `.venv/bin/python scripts/72_xuat_slide_pbl6.py` → `reports/pbl6/slide/` | máy, Chrome headless |
+| Xem nhanh HTML trước khi xuất PBL6 | `.venv/bin/python scripts/72_xuat_slide_pbl6.py --html-only` | máy |
 | Chấm bộ gộp theo giao thức cũ (~20 giây) | `python scripts/47_evaluate_ensemble.py` | máy |
 | Đóng gói asset cho suy luận offline | `python scripts/49_pack_submission_assets.py` | máy |
 | Notebook suy luận offline | dán `scripts/50_kaggle_submit.py` | **Kaggle, Internet OFF** |
